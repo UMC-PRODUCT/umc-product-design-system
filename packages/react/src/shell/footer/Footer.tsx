@@ -24,6 +24,7 @@ export type FooterItem = {
 }
 
 export type FooterItemGroup = {
+  prefix?: ReactNode
   links: FooterItem[]
 }
 
@@ -287,6 +288,11 @@ function FooterEntry({ item }: { item: FooterItem }) {
 function FooterEntryGroup({ group }: { group: FooterItemGroup }) {
   return (
     <span className="umc-footer__item-group">
+      {group.prefix ? (
+        <>
+          <span className="umc-footer__text">{group.prefix}</span>{" "}
+        </>
+      ) : null}
       {group.links.map((link, index) => (
         <Fragment key={index}>
           {index > 0 && (

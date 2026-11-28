@@ -16,8 +16,9 @@ const ITEM_COLUMNS: FooterColumn[] = [
     title: "Product",
     items: [
       {
+        prefix: "UMC",
         links: [
-          { label: "UMC iOS", href: "/ios" },
+          { label: "iOS", href: "/ios" },
           { label: "Android", href: "/android" },
         ],
       },

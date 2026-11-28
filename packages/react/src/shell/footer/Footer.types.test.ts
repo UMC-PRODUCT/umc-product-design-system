@@ -21,7 +21,7 @@ describe("FooterProps", () => {
       NonNullable<FooterProps["columns"]>[number]["items"][number]
     >().toEqualTypeOf<
       | { label: ReactNode; href?: string }
-      | { links: { label: ReactNode; href?: string }[] }
+      | { prefix?: ReactNode; links: { label: ReactNode; href?: string }[] }
     >()
   })
 

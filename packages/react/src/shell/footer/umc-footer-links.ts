@@ -18,9 +18,10 @@ export const UMC_FOOTER_COLUMNS: FooterColumn[] = [
     title: "Product",
     items: [
       {
+        prefix: "UMC",
         links: [
           {
-            label: "UMC iOS",
+            label: "iOS",
             href: "https://apps.apple.com/kr/app/umc/id6759412446",
           },
           {

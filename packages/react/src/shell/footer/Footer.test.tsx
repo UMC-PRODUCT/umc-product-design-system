@@ -58,7 +58,7 @@ describe("Footer", () => {
     ).toBeInTheDocument()
   })
 
-  it("links 묶음은 한 항목 안에 링크를 나란히 그리고 구분자는 읽지 않는다", () => {
+  it("links 묶음은 prefix 글자 뒤에 링크를 나란히 그리고 구분자는 읽지 않는다", () => {
     render(
       <Footer
         columns={[
@@ -66,8 +66,9 @@ describe("Footer", () => {
             title: "Product",
             items: [
               {
+                prefix: "UMC",
                 links: [
-                  { label: "UMC iOS", href: "https://apps.example/ios" },
+                  { label: "iOS", href: "https://apps.example/ios" },
                   { label: "Android", href: "https://apps.example/android" },
                 ],
               },
@@ -79,7 +80,12 @@ describe("Footer", () => {
 
     const productList = screen.getByRole("list", { name: "Product" })
     const groupItem = within(productList).getByRole("listitem")
-    expect(within(groupItem).getAllByRole("link")).toHaveLength(2)
+    expect(
+      within(groupItem)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["iOS", "Android"])
+    expect(within(groupItem).getByText("UMC").closest("a")).toBeNull()
     expect(
       within(groupItem).getByRole("link", { name: "Android" }),
     ).toHaveAttribute("href", "https://apps.example/android")
@@ -97,7 +103,7 @@ describe("Footer", () => {
       "href",
       "https://university.neordinary.com/about/umc-product",
     )
-    expect(screen.getByRole("link", { name: "UMC iOS" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "iOS" })).toHaveAttribute(
       "href",
       "https://apps.apple.com/kr/app/umc/id6759412446",
     )
@@ -206,7 +212,7 @@ describe("Footer", () => {
   })
 
   it("title과 copyright를 바꿔 그린다", () => {
-    render(<Footer title="UMC" copyright="© UMC" />)
+    render(<Footer title="UMC" copyright="© UMC" columns={[]} />)
 
     expect(screen.getByText("UMC")).toBeInTheDocument()
     expect(screen.getByText("© UMC")).toBeInTheDocument()
