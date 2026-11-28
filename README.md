@@ -140,10 +140,10 @@ pnpm up "@umc-product/*" --latest
 
 **화면 변화**
 
-| 대상                                                             | 변경사항                                                                     | 변경&nbsp;전&nbsp;→&nbsp;변경&nbsp;후 | 보기 |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------- | ---- |
-| 빨강 100 단계(Red-100)를 쓰는 연한 빨강 면                       | 한 단계 진한 분홍이 됩니다                                                   | `#ffe7e5` → `#fed7d7`                 |      |
-| 회색 토스트 배경(Toast Neutral, Warning, Service Notice Neutral) | 반투명 진회색이 불투명한 회색이 됩니다 (`rgba(63, 65, 65, 0.8)` → `#606262`) |                                       |      |
+| 대상                                                             | 변경사항                               | 변경&nbsp;전&nbsp;→&nbsp;변경&nbsp;후 | 보기                                                                                                                                                                                                                                                                                                                                        |
+| ---------------------------------------------------------------- | -------------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 빨강 100 단계(Red-100)를 쓰는 연한 빨강 면                       | 한 단계 진한 분홍이 됩니다             | `#ffe7e5` → `#fed7d7`                 | [Button](https://design.university.neordinary.com/components/actions/button/) · [IconButton](https://design.university.neordinary.com/components/actions/icon-button/) · [Tag](https://design.university.neordinary.com/components/display/tag/) · [NumberBadge](https://design.university.neordinary.com/components/display/badge/) · 외 1 |
+| 회색 토스트 배경(Toast Neutral, Warning, Service Notice Neutral) | 반투명 진회색이 불투명한 회색이 됩니다 | `#3f4141` 80% → `#606262`             | [Toast](https://design.university.neordinary.com/components/overlay/toast/)                                                                                                                                                                                                                                                                 |
 
 전문과 대응표: [react](packages/react/CHANGELOG.md#0150-2026-11-29) · [design-tokens](packages/design-tokens/CHANGELOG.md#0150-2026-11-29)
 

@@ -8,8 +8,8 @@
 
 ### Patch Changes
 
-- dbe0250: **화면 변화** 빨강 100 단계(Red-100)를 쓰는 연한 빨강 면: 한 단계 진한 분홍이 됩니다 (`#ffe7e5` → `#fed7d7`). Toast Error에만 따로 쓰던 색을 Red-100으로 시스템화하고 기존 Red-100 값은 새 `--umc-color-red-75`(`#ffe7e5`)로 옮겼습니다. `--umc-color-red-100`이 바뀌면서 `--umc-color-fill-error-medium-100`, `--umc-color-border-error-weaker-100`도 같은 값이 됩니다. 화면에서는 Button의 Red Fill 비활성 글자와 Red Weak 배경, IconButton의 Error Weak 누름 배경, Tag와 NumberBadge의 Error Weak 배경, Dialog의 Error 확인 버튼 배경이 진해집니다. 이전 색을 그대로 쓰려면 `--umc-color-red-75`로 바꿉니다.
-- fe883d0: **화면 변화** 회색 토스트 배경(Toast Neutral, Warning, Service Notice Neutral): 반투명 진회색이 불투명한 회색이 됩니다 (`rgba(63, 65, 65, 0.8)` → `#606262`). 세 타입의 배경은 이제 `--umc-color-fill-neutral-inverse-strong-600` 토큰을 씁니다. Error 토스트 배경은 `#fed7d7` 그대로이고 직접 적던 값 대신 `--umc-color-fill-error-medium-100`을 씁니다.
+- dbe0250: **화면 변화** 빨강 100 단계(Red-100)를 쓰는 연한 빨강 면: 한 단계 진한 분홍이 됩니다 (`#ffe7e5` → `#fed7d7`). Toast Error에만 따로 쓰던 색을 Red-100으로 시스템화하고 기존 Red-100 값은 새 `--umc-color-red-75`(`#ffe7e5`)로 옮겼습니다. `--umc-color-red-100`이 바뀌면서 `--umc-color-fill-error-medium-100`, `--umc-color-border-error-weaker-100`도 같은 값이 됩니다. 화면에서는 `Button`의 Red Fill 비활성 글자와 Red Weak 배경, `IconButton`의 Error Weak 누름 배경, `Tag`와 `NumberBadge`의 Error Weak 배경, `Dialog`의 Error 확인 버튼 배경이 진해집니다. 이전 색을 그대로 쓰려면 `--umc-color-red-75`로 바꿉니다.
+- fe883d0: **화면 변화** 회색 토스트 배경(Toast Neutral, Warning, Service Notice Neutral): 반투명 진회색이 불투명한 회색이 됩니다 (`#3f4141` 80% → `#606262`). `Toast`의 세 타입 배경은 이제 `--umc-color-fill-neutral-inverse-strong-600` 토큰을 씁니다. Error 토스트 배경은 `#fed7d7` 그대로이고 직접 적던 값 대신 `--umc-color-fill-error-medium-100`을 씁니다.
 - Updated dependencies [dbe0250]
   - @umc-product/design-tokens@0.15.0
   - @umc-product/icons@0.15.0
