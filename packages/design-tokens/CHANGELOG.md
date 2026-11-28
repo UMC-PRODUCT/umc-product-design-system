@@ -36,7 +36,7 @@ No changes in this release.
 
 ### Minor Changes
 
-- f65950f: 간격과 버튼 모서리 토큰(Spacing, Radius): 피그마 Token 컬렉션에 새로 생긴 변수가 CSS 변수로 들어옵니다 (없음 → 7개 추가). 2026-10-30에 받은 Token 컬렉션 내보내기를 반영했습니다. 새 변수는 `--umc-spacing-40`, `--umc-spacing-padding-40`, `--umc-spacing-padding-48`, `--umc-spacing-gap-40`, `--umc-spacing-margin-20`, `--umc-spacing-margin-40`, `--umc-radius-button-8`입니다. 기존 토큰의 이름과 값은 그대로이고 아직 이 변수를 쓰는 컴포넌트는 없습니다.
+- f65950f: 간격과 버튼 모서리 토큰(Spacing, Radius): 디자인 Token 컬렉션에 새로 생긴 변수가 CSS 변수로 들어옵니다 (없음 → 7개 추가). 2026-10-30에 받은 Token 컬렉션 내보내기를 반영했습니다. 새 변수는 `--umc-spacing-40`, `--umc-spacing-padding-40`, `--umc-spacing-padding-48`, `--umc-spacing-gap-40`, `--umc-spacing-margin-20`, `--umc-spacing-margin-40`, `--umc-radius-button-8`입니다. 기존 토큰의 이름과 값은 그대로이고 아직 이 변수를 쓰는 컴포넌트는 없습니다.
 
 ## 0.10.0 (2026-10-26)
 
@@ -54,7 +54,7 @@ No changes in this release.
 
 ### Minor Changes
 
-- c5001c6: **깨지는 변경** 피그마에 14px 캡션 `Caption/1-Regular`가 생기면서 기존 캡션 스타일의 번호가 한 칸씩 밀렸고, 토큰 이름도 피그마 이름을 따릅니다. 같은 이름이 다른 크기를 가리키게 되어 빌드 오류 없이 글자 크기만 달라지니, 올리기 전에 앱에서 `caption-` 이름을 찾아 바꿔 주세요. 3→4, 2→3, 1→2 순서로 바꿔야 한 이름을 두 번 고치지 않습니다.
+- c5001c6: **깨지는 변경** 디자인에 14px 캡션 `Caption/1-Regular`가 생기면서 기존 캡션 스타일의 번호가 한 칸씩 밀렸고, 토큰 이름도 디자인 이름을 따릅니다. 같은 이름이 다른 크기를 가리키게 되어 빌드 오류 없이 글자 크기만 달라지니, 올리기 전에 앱에서 `caption-` 이름을 찾아 바꿔 주세요. 3→4, 2→3, 1→2 순서로 바꿔야 한 이름을 두 번 고치지 않습니다.
 
   | 스타일                                        | 전                                                        | 후                                                        |
   | --------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
@@ -95,6 +95,6 @@ No changes in this release.
 
 - fa621e0: 첫 배포입니다.
 
-  - `@umc-product/design-tokens`: 피그마 3기 변수를 옮긴 토큰입니다. 컬러(semantic 152, primitive 78), 텍스트 스타일 48, 그림자 5, spacing 44, radius 17, 그리드와 레이아웃을 CSS 변수, Tailwind v4 유틸리티, vanilla-extract 객체로 냅니다. `tailwind.css`는 Tailwind 기본 팔레트를 지웁니다.
+  - `@umc-product/design-tokens`: 디자인 변수를 옮긴 토큰입니다. 컬러(semantic 152, primitive 78), 텍스트 스타일 48, 그림자 5, spacing 44, radius 17, 그리드와 레이아웃을 CSS 변수, Tailwind v4 유틸리티, vanilla-extract 객체로 냅니다. `tailwind.css`는 Tailwind 기본 팔레트를 지웁니다.
   - `@umc-product/icons`: 아이콘 65종(thin, regular, fill), 픽토그램 11종, UMC 로고입니다.
   - `@umc-product/react`: Base UI 기반 컴포넌트 47종입니다(버튼 2, 폼 입력 11, 선택 10, 표시 9, 오버레이와 피드백 6, 앱 셸 9).

@@ -10,7 +10,7 @@ import {
   FormQuestionTypeListDefault,
 } from "../../../../components/react/questionnaire/FormQuestionToolbarExamples.tsx"
 
-피그마 `Form/Question Toolbar`와 `.primitive/Form/Question Type List`를 구현했습니다. 접힌 툴바에는 더하기 버튼([FloatingActionButton](../../actions/floating-action-button/))만 있습니다. 버튼을 누르면 왼쪽에 질문 유형 버튼이 열리고 더하기 버튼은 닫기로 바뀝니다. 유형을 누르면 `onTypeSelect`가 그 값을 넘깁니다. 새 질문을 만들고 그 질문으로 포커스를 옮기는 일은 앱이 맡습니다.
+접힌 툴바에는 더하기 버튼([FloatingActionButton](../../actions/floating-action-button/))만 있습니다. 버튼을 누르면 왼쪽에 질문 유형 버튼이 열리고 더하기 버튼은 닫기로 바뀝니다. 유형을 누르면 `onTypeSelect`가 그 값을 넘깁니다. 새 질문을 만들고 그 질문으로 포커스를 옮기는 일은 앱이 맡습니다.
 
 ```tsx
 import { CheckboxIcon, RadioIcon, TextLineIcon } from "@umc-product/icons"
@@ -31,7 +31,7 @@ const questionTypes = [
 
 ## 유형 목록은 앱이 넘깁니다
 
-어떤 질문 유형을 둘지는 서비스마다 다릅니다. 지원서에는 포트폴리오 질문이 있고, 설문에는 없을 수 있습니다. 그래서 디자인 시스템은 유형을 정해 두지 않고 `items`로 받습니다. 항목마다 값(`value`), 라벨(`label`), 아이콘(`icon`)을 넘깁니다. 피그마가 쓰는 아이콘은 아래와 같습니다.
+어떤 질문 유형을 둘지는 서비스마다 다릅니다. 지원서에는 포트폴리오 질문이 있고, 설문에는 없을 수 있습니다. 그래서 디자인 시스템은 유형을 정해 두지 않고 `items`로 받습니다. 항목마다 값(`value`), 라벨(`label`), 아이콘(`icon`)을 넘깁니다. 기본 아이콘은 아래와 같습니다.
 
 | 유형           | 아이콘                      |
 | -------------- | --------------------------- |
@@ -55,7 +55,7 @@ const questionTypes = [
 
 ## 모든 변형
 
-피그마 `Form/Question Toolbar` 변형 2개와 `.primitive/Form/Question Type Item` 변형 2개를 그렸습니다. 항목 하나만 그리는 컴포넌트가 없어서, 항목 변형은 항목이 하나뿐인 목록으로 그렸습니다.
+`Form/Question Toolbar` 변형 2개와 `Form/Question Type Item` 변형 2개를 모두 그렸습니다. 항목 하나만 그리는 컴포넌트가 없어서 항목 변형은 항목이 하나뿐인 목록으로 그렸습니다.
 
 <FormQuestionToolbarAllVariants />
 
@@ -103,4 +103,4 @@ type FormQuestionTypeOption = {
 
 - 좁은 화면에서는 유형 묶음이 부모 폭에 맞춰 줄고 가로로 스크롤됩니다.
 - 항목은 64px 정사각형이고 라벨은 11px(`label-7-medium`)입니다. 라벨이 길면 칸을 넘치니 다섯 글자 안팎으로 씁니다.
-- 펼친 툴바의 닫기 아이콘은 피그마에서 팔레트에 없는 색(#544F4B)입니다. 코드는 더하기 아이콘과 같은 회색을 씁니다.
+- 펼친 툴바의 닫기 아이콘은 더하기 아이콘과 같은 회색입니다.

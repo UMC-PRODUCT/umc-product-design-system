@@ -1,6 +1,6 @@
 ---
 title: Radio
-description: 여러 항목 중 하나를 고르는 라디오 컨트롤입니다. 피그마 Radio Button의 Child Item을 옮겼습니다.
+description: 여러 항목 중 하나를 고르는 라디오 컨트롤입니다.
 ---
 
 import Aside from "../../../../components/Aside.astro"
@@ -10,7 +10,7 @@ import {
   RadioStates,
 } from "../../../../components/react/selection/RadioExamples.tsx"
 
-피그마 `Radio Button`을 `RadioGroup`과 `Radio`로 옮겼습니다. 하나만 고르는 상태와 화살표 키 이동, 폼 제출은 Base UI `RadioGroup`이 맡습니다.
+`RadioGroup`과 `Radio`로 구성됩니다. 하나만 고르는 상태와 화살표 키 이동, 폼 제출은 Base UI `RadioGroup`이 맡습니다.
 
 <Aside type="caution" title="쓰기 전에">
   단일 선택이라도 [Checkbox](../checkbox/)나 [OptionButtonGroup](../option-button-group/)이 더 알맞은 경우가 많습니다. Radio는 선택 원 컨트롤만 제공하므로 라벨은 앱에서 붙입니다.
@@ -35,7 +35,7 @@ import { Radio, RadioGroup } from "@umc-product/react"
 
 ## 라벨 붙이기
 
-`Radio`는 원 하나만 그립니다. 각 `Radio`를 `<label>`로 감싸면 라벨을 눌러도 고를 수 있고 화면 낭독기가 라벨을 이름으로 읽습니다. 라벨을 화면에 두지 않으면 `aria-label`을 주세요. `RadioGroup`은 항목을 세로 목록으로 놓고 8px 간격을 둡니다. 피그마 설명의 "리스트 형식"을 따른 기본값이라, 가로로 놓으려면 `className`으로 바꿉니다.
+`Radio`는 원 하나만 그립니다. 각 `Radio`를 `<label>`로 감싸면 라벨을 눌러도 고를 수 있고 화면 낭독기가 라벨을 이름으로 읽습니다. 라벨을 화면에 두지 않으면 `aria-label`을 주세요. `RadioGroup`은 항목을 세로 목록으로 놓고 8px 간격을 둡니다. 가로로 놓으려면 `className`으로 바꿉니다.
 
 ## 상태
 
@@ -50,7 +50,7 @@ import { Radio, RadioGroup } from "@umc-product/react"
 
 ## 모든 변형
 
-피그마 `Radio Button` 변형 5개를 그렸습니다.
+변형 5개를 모두 그렸습니다.
 
 <RadioAllVariants client:visible />
 

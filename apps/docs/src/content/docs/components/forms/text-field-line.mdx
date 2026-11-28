@@ -12,7 +12,7 @@ import {
   TextFieldLinePassword,
 } from "../../../../components/react/forms/TextFieldLineExamples.tsx"
 
-피그마 `Text Field/Line`과 그 안의 `Text Field/Line/Field`(`Type=Text`, `Type=Password`)를 구현했습니다. 테두리 상자 대신 2px 밑줄과 22px Semibold 글자를 써서 이름이나 제목처럼 한 화면에 하나뿐인 값을 크게 받을 때 씁니다. 상자 모양은 [TextFieldBox](../text-field-box/)입니다. 네이티브 `input` 속성과 `ref`를 그대로 받습니다.
+테두리 상자 대신 2px 밑줄과 22px Semibold 글자를 써서 이름이나 제목처럼 한 화면에 하나뿐인 값을 크게 받을 때 씁니다. 상자 모양은 [TextFieldBox](../text-field-box/)입니다. 네이티브 `input` 속성과 `ref`를 그대로 받습니다.
 
 ```tsx
 import { TextFieldLine } from "@umc-product/react"
@@ -22,13 +22,13 @@ import { TextFieldLine } from "@umc-product/react"
 
 ## 기본
 
-위아래 16px 여백이 컴포넌트에 들어 있습니다(피그마 `Text Field/Line` 프레임). 레이블은 밑줄 칸에 바로 붙고(피그마 `Label+Text Field` 묶음), 밑줄 칸과 도움말 사이는 6px입니다. 레이블과 도움말은 다른 필드와 달리 왼쪽 4px 여백 없이 밑줄의 왼쪽 끝에 맞춥니다.
+위아래 16px 여백이 컴포넌트에 들어 있습니다. 레이블은 밑줄 칸에 바로 붙고, 밑줄 칸과 도움말 사이는 6px입니다. 레이블과 도움말은 다른 필드와 달리 왼쪽 4px 여백 없이 밑줄의 왼쪽 끝에 맞춥니다.
 
 <TextFieldLineDefault client:visible />
 
 ## 값이 있을 때
 
-값이 있으면 지우기 버튼이 나타납니다. 지우기 버튼은 탭 순서에서 빠지고, 누르면 값을 비운 뒤 입력으로 포커스를 돌려 줍니다. 캐럿은 `teal-400`으로 상자 모양(`teal-500`)보다 한 단계 옅습니다(피그마 값).
+값이 있으면 지우기 버튼이 나타납니다. 지우기 버튼은 탭 순서에서 빠지고, 누르면 값을 비운 뒤 입력으로 포커스를 돌려 줍니다. 캐럿은 `teal-400`으로 상자 모양(`teal-500`)보다 한 단계 옅습니다.
 
 <TextFieldLineFilled client:visible />
 
@@ -40,7 +40,7 @@ import { TextFieldLine } from "@umc-product/react"
 
 ## 오류
 
-피그마 `Error=True`는 밑줄을 hover와 포커스에서만 `red-500`으로 바꾸고, 평소 밑줄은 회색 그대로입니다. 도움말은 `Field` 규칙대로 빨갛게 바뀌고 레이블 색은 그대로입니다. 포커스 전에도 밑줄로 오류를 보여 줄지는 디자인 확인 목록(폼 27번)에 물어 두었습니다.
+오류 상태에서 밑줄은 hover와 포커스에서만 `red-500`으로 바뀌고 평소 밑줄은 회색 그대로입니다. 도움말은 `Field` 규칙대로 빨갛게 바뀌고 레이블 색은 그대로입니다.
 
 <TextFieldLineInvalid client:visible />
 
@@ -50,7 +50,7 @@ import { TextFieldLine } from "@umc-product/react"
 
 ## 모든 변형
 
-피그마 `Text Field/Line` 변형 10개를 그렸습니다. 칸(`Text Field/Line/Field`)의 변형 13개는 [TextFieldLineField](../text-field-line-field/#모든-변형)에 있습니다. 칸에 마우스를 올리면 코드가 보이고, hover와 포커스 같은 상태는 켜 둔 모습입니다.
+`Text Field/Line` 변형 10개를 그렸습니다. 칸(`Text Field/Line/Field`)의 변형 13개는 [TextFieldLineField](../text-field-line-field/#모든-변형)에 있습니다. 칸에 마우스를 올리면 코드가 보입니다. hover와 포커스 같은 상태는 켜 둔 모습입니다.
 
 <TextFieldLineAllVariants client:visible />
 

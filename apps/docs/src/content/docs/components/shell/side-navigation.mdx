@@ -9,7 +9,7 @@ import {
   SideNavigationWithSlot,
 } from "../../../../components/react/shell/SideNavigationExamples.tsx"
 
-피그마 `Web/Side Navigation`을 구현했습니다. 부모 폭을 채우므로 사이드바 칸의 폭(`--umc-layout-sidebar-width`, 216px)은 레이아웃이 정합니다. 항목은 링크 하나로 끝나는 메뉴와 하위 메뉴를 펼치는 그룹 두 종류입니다.
+부모 폭을 채우므로 사이드바 칸의 폭(`--umc-layout-sidebar-width`, 216px)은 레이아웃이 정합니다. 항목은 링크 하나로 끝나는 메뉴와 하위 메뉴를 펼치는 그룹 두 종류입니다.
 
 ```tsx
 import { SideNavigation, type SideNavigationItem } from "@umc-product/react"
@@ -46,7 +46,7 @@ export function AdminSidebar({ pathname }: { pathname: string }) {
 
 ## 폭
 
-피그마의 너비가 Fill이라 부모 폭을 그대로 채웁니다. 관리자 화면에서는 사이드바 칸을 `--umc-layout-sidebar-width`(216px)로 정합니다. 본문과 같은 flex 행에 놓을 때는 줄어들지 않게 `shrink-0`도 함께 줍니다. 폭을 정하지 않으면 내비게이션이 행 전체로 늘어나 본문이 밀려납니다.
+부모 폭을 그대로 채웁니다. 관리자 화면에서는 사이드바 칸을 `--umc-layout-sidebar-width`(216px)로 정합니다. 본문과 같은 flex 행에 놓을 때는 줄어들지 않게 `shrink-0`도 함께 줍니다. 폭을 정하지 않으면 내비게이션이 행 전체로 늘어나 본문이 밀려납니다.
 
 ```tsx
 <div className="flex min-h-screen">
@@ -63,12 +63,12 @@ Tailwind를 쓰지 않는 앱은 감싸는 요소에 `width: var(--umc-layout-si
 
 ## 슬롯
 
-`slot`은 메뉴 위 자리입니다. 서비스마다 맥락에 맞는 요소를 넣고, 필요 없으면 `slot`을 넘기지 않습니다. 피그마 예시는 메뉴를 거르는 검색 필드(`SearchField`)와, 워크스페이스·계정 뷰·관리 권한처럼 작업 맥락을 바꾸는 `ContextSwitcher`입니다. 슬롯 영역의 좌우 패딩은 32px, 16px입니다.
+`slot`은 메뉴 위 자리입니다. 서비스마다 맥락에 맞는 요소를 넣고, 필요 없으면 `slot`을 넘기지 않습니다. 예시로 메뉴를 거르는 검색 필드(`SearchField`)와, 워크스페이스·계정 뷰·관리 권한처럼 작업 맥락을 바꾸는 `ContextSwitcher`를 넣습니다. 슬롯 영역의 좌우 패딩은 32px, 16px입니다.
 
 <SideNavigationWithSlot client:visible />
 
 - 기수는 슬롯에 넣지 않습니다. 기수는 헤더의 프로필 메뉴에서 고르도록 디자인하고 있습니다.
-- 메뉴 위 제목(`title`, 피그마의 서브 타이틀)도 필요할 때만 넘깁니다.
+- 메뉴 위 제목(`title`)도 필요할 때만 넘깁니다.
 
 ## 선택과 펼침
 
@@ -83,7 +83,7 @@ Tailwind를 쓰지 않는 앱은 감싸는 요소에 `width: var(--umc-layout-si
 
 ## 모든 변형
 
-피그마 `Web/Side Navigation` 2개, `Menu Item` 6개, `Submenu Item` 2개를 그렸습니다. 선택된 메뉴 항목은 피그마처럼 하위 메뉴를 펼친 모습입니다. 칸에 마우스를 올리면 코드가 보이고, hover 같은 상태는 켜 둔 모습입니다.
+`Web/Side Navigation` 2개, `Menu Item` 6개, `Submenu Item` 2개를 모두 그렸습니다. 선택된 메뉴 항목은 하위 메뉴를 펼친 모습입니다. 칸에 마우스를 올리면 코드가 보입니다. hover 같은 상태는 켜 둔 모습입니다.
 
 <SideNavigationAllVariants client:visible />
 

@@ -14,7 +14,7 @@ import {
   DialogWeakExample,
 } from "../../../../components/react/overlay/DialogExamples.tsx"
 
-피그마 `Web/Dialog`를 옮긴 컴포넌트로, 웹 화면에 씁니다. 모바일 앱 화면에는 [AppDialog](../app-dialog/)를 씁니다. 목록에서 여러 항목을 고르거나 긴 글을 보여 줄 때는 [Panel](../panel/)을 씁니다. 내부에서는 Base UI AlertDialog를 씁니다.
+`Dialog`는 웹 화면에 씁니다. 모바일 앱 화면에는 [AppDialog](../app-dialog/)를 씁니다. 목록에서 여러 항목을 고르거나 긴 글을 보여 줄 때는 [Panel](../panel/)을 씁니다. 내부에서는 Base UI AlertDialog를 씁니다.
 
 ```tsx
 import { Dialog } from "@umc-product/react"
@@ -31,17 +31,17 @@ import { Dialog } from "@umc-product/react"
 
 ## 외형 미리보기
 
-피그마 `Web/Dialog`의 기본 모양과 에러 색에 아이콘을 더한 모양을 고정해 그린 미리보기입니다.
+기본 모양과 에러 색에 아이콘을 더한 모양을 고정해 그린 미리보기입니다.
 
 <DialogStaticPreview />
 
 ## 버튼 스타일
 
-`cancelLabel`을 넘기면 취소와 확인 버튼 두 개가 오른쪽에 나란히 놓입니다(피그마 `Fill`). 두 버튼은 `Button`의 xs 크기를 40px 높이로 씁니다.
+`cancelLabel`을 넘기면 취소와 확인 버튼 두 개가 오른쪽에 나란히 놓입니다(표의 `Fill`). 두 버튼은 `Button`의 xs 크기를 40px 높이로 씁니다.
 
 <DialogFillExample client:visible />
 
-`cancelLabel`을 생략하면 확인 텍스트 버튼 하나만 남습니다(피그마 `Weak`). 알림을 읽었다는 확인만 받을 때 씁니다.
+`cancelLabel`을 생략하면 확인 텍스트 버튼 하나만 남습니다(표의 `Weak`). 알림을 읽었다는 확인만 받을 때 씁니다.
 
 <DialogWeakExample client:visible />
 
@@ -55,7 +55,7 @@ import { Dialog } from "@umc-product/react"
 | `neutral` | `fill` `neutral` | `neutral`              | 기본 색     |
 | `error`   | `weak` `red`     | 빨강                   | 빨강        |
 
-피그마의 `Warning` 상태는 빨간 에러 색입니다. 주황 경고 색과 헷갈리지 않게 코드에서는 `color="error"`라고 부릅니다. 삭제처럼 되돌릴 수 없는 결정을 물을 때 씁니다.
+표의 `Warning`은 빨간 에러 색입니다. 주황 경고 색과 헷갈리지 않게 코드에서는 `color="error"`라고 부릅니다. 삭제처럼 되돌릴 수 없는 결정을 물을 때 씁니다.
 
 <DialogErrorExample client:visible />
 
@@ -63,13 +63,13 @@ import { Dialog } from "@umc-product/react"
 
 `icon`에 넘긴 그래픽은 제목 앞 24px 자리에 그립니다. 화면 낭독기는 이 자리를 건너뛰므로 전할 뜻은 제목에 담습니다. 아이콘 색은 `color`를 따르고, 그래픽에 `className`으로 색을 주면 그 색이 우선합니다.
 
-| 피그마 Status Graphic | 코드                                                                |
-| --------------------- | ------------------------------------------------------------------- |
-| Success               | `<CheckPictogram size={24} />`                                      |
-| Construction          | `<UnderConstructionPictogram size={24} />`                          |
-| Warning Circle        | `<WarningIcon weight="fill" className="text-icon-warning" />`       |
-| Error Circle          | `<WarningIcon weight="fill" className="text-icon-error" />`         |
-| Error Triangle        | `<WarningTriangleIcon weight="fill" className="text-icon-error" />` |
+| Status Graphic | 코드                                                                |
+| -------------- | ------------------------------------------------------------------- |
+| Success        | `<CheckPictogram size={24} />`                                      |
+| Construction   | `<UnderConstructionPictogram size={24} />`                          |
+| Warning Circle | `<WarningIcon weight="fill" className="text-icon-warning" />`       |
+| Error Circle   | `<WarningIcon weight="fill" className="text-icon-error" />`         |
+| Error Triangle | `<WarningTriangleIcon weight="fill" className="text-icon-error" />` |
 
 <DialogStatusGraphicVariants />
 

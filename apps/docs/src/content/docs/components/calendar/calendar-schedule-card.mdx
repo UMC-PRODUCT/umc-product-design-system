@@ -9,7 +9,7 @@ import {
   CalendarScheduleCardStates,
 } from "../../../../components/react/calendar/CalendarScheduleCardExamples.tsx"
 
-피그마 `Calendar/Schedule Card`를 옮긴 일정 카드입니다. 회차("1차"), 일정 이름, 시작과 끝을 한 장에 담고, 일정이 지났는지에 따라 모양이 바뀝니다. [Calendar](../calendar/)와 함께 쓰지만 서로 이어지지 않은 컴포넌트라, 어떤 일정을 어떤 순서로 보여 줄지는 앱이 정합니다.
+회차("1차"), 일정 이름, 시작과 끝을 한 장에 담은 일정 카드입니다. 일정이 지났는지에 따라 모양이 바뀝니다. [Calendar](../calendar/)와 함께 쓰지만 서로 이어지지 않은 컴포넌트라, 어떤 일정을 어떤 순서로 보여 줄지는 앱이 정합니다.
 
 ```tsx
 import { CalendarScheduleCard } from "@umc-product/react"
@@ -27,11 +27,11 @@ import { CalendarScheduleCard } from "@umc-product/react"
 
 ## 상태
 
-| `status`     | 피그마         | 모양                           |
-| ------------ | -------------- | ------------------------------ |
-| `"upcoming"` | 예정 일정      | 회색 바탕, 청록 회차           |
-| `"ongoing"`  | 진행 중인 일정 | 연한 청록 바탕, 굵은 청록 글자 |
-| `"past"`     | 지난 일정      | 회색 글자와 체크 표시          |
+| `status`     | 모양                           |
+| ------------ | ------------------------------ |
+| `"upcoming"` | 회색 바탕, 청록 회차           |
+| `"ongoing"`  | 연한 청록 바탕, 굵은 청록 글자 |
+| `"past"`     | 회색 글자와 체크 표시          |
 
 상태가 색으로만 드러나지 않도록, 카드 안에 "진행 중인 일정" 같은 글자를 화면 낭독기용으로 담습니다. 체크 표시는 꾸밈이라 누를 수 없습니다.
 
@@ -45,7 +45,7 @@ import { CalendarScheduleCard } from "@umc-product/react"
 
 ## 모든 변형
 
-피그마 `Calendar/Schedule Card` 변형 3개를 그렸습니다.
+변형 3개를 모두 그렸습니다.
 
 <CalendarScheduleCardAllVariants />
 

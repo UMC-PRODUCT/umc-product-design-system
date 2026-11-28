@@ -7,3 +7,6 @@ coverage
 .DS_Store
 storybook-static
 *storybook.log
+
+AGENTS.md
+CLAUDE.md

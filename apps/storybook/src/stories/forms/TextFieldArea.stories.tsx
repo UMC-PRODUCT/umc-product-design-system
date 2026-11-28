@@ -13,7 +13,7 @@ const meta = {
   decorators: [withWidth(360)],
   parameters: componentParameters(
     "TextFieldArea",
-    "단문형 입력 칸입니다. 피그마 `Text Field/ Input Box`의 `Type=Text Area`로, 주소처럼 짧은 글을 여러 줄로 받을 때 씁니다. 공지처럼 긴 글은 TextArea를 씁니다.",
+    "단문형 입력 칸으로, 주소처럼 짧은 글을 여러 줄로 받을 때 씁니다. 공지처럼 긴 글은 TextArea를 씁니다.",
   ),
   argTypes: {
     label: textControl,
