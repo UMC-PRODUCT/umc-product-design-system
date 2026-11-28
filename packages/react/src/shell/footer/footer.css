@@ -159,11 +159,17 @@
   }
 
   .umc-footer__link {
-    text-decoration-line: underline;
+    text-decoration-line: none;
     text-decoration-style: solid;
     text-decoration-thickness: from-font;
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
+  }
+
+  @media (hover: hover) {
+    .umc-footer__link:hover {
+      text-decoration-line: underline;
+    }
   }
 
   .umc-footer__link:focus-visible,
