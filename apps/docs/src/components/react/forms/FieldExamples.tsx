@@ -121,15 +121,15 @@ export function FieldWithInfo() {
 }
 
 const LABEL_DEFAULT_ONLY =
-  "피그마 Text Field/Box와 Line이 오류와 비활성에서도 Default 레이블을 써서 이 색은 쓰지 않습니다"
+  "입력 상자는 오류와 비활성 상태에서도 기본 레이블 색을 써서 이 색은 쓰지 않습니다"
 
 const CAPTION_DISABLED_UNUSED =
-  "피그마 Text Field/Box와 Line이 비활성에서도 Default 도움말을 써서 이 색은 쓰지 않습니다"
+  "입력 상자는 비활성 상태에서도 기본 도움말 색을 써서 이 색은 쓰지 않습니다"
 
 function FieldLabelCell({ variant }: { variant: FigmaVariant }) {
   if (variant.props["Caption"] === "True") {
     return (
-      <NotImplemented reason="레이블 옆 회색 보조 문구는 쓰임새를 확인할 때까지 넣지 않았습니다" />
+      <NotImplemented reason="레이블 옆 회색 보조 문구는 제공하지 않습니다" />
     )
   }
   if (variant.props["State"] !== "Default") {

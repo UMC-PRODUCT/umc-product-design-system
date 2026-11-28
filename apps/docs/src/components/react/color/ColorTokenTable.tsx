@@ -27,7 +27,7 @@ export function ColorTokenTable({ rows }: ColorTokenTableProps) {
         <thead>
           <tr>
             <th>색</th>
-            <th>피그마 변수와 코드 이름</th>
+            <th>디자인 변수와 코드 이름</th>
             <th>값</th>
           </tr>
         </thead>
@@ -48,7 +48,7 @@ export function ColorTokenTable({ rows }: ColorTokenTableProps) {
                 </div>
                 {row.codeSyntax === null ? null : (
                   <div className="umc-sub">
-                    Dev Mode <code>{row.codeSyntax}</code>
+                    코드 표기 <code>{row.codeSyntax}</code>
                   </div>
                 )}
               </td>

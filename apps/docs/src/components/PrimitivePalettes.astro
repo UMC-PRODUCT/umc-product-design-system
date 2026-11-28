@@ -24,7 +24,7 @@ const figmaGroupOf = (tokens: readonly (typeof primitives)[number][]) => {
     [...palettes].map(([palette, tokens]) => (
       <section>
         <p class="umc-palette-name">
-          {palette} <span class="umc-sub">피그마 {figmaGroupOf(tokens)}</span>
+          {palette} <span class="umc-sub">디자인 변수 {figmaGroupOf(tokens)}</span>
         </p>
         <ul class="umc-palette-row">
           {tokens.map((token) => (
