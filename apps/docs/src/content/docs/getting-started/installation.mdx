@@ -11,7 +11,7 @@ import Aside from "../../../components/Aside.astro"
 
 | 패키지                       | 내용                                                | 의존                   |
 | ---------------------------- | --------------------------------------------------- | ---------------------- |
-| `@umc-product/design-tokens` | 피그마 토큰을 CSS 변수와 Tailwind v4 유틸리티로     | 없음                   |
+| `@umc-product/design-tokens` | 디자인 토큰을 CSS 변수와 Tailwind v4 유틸리티로     | 없음                   |
 | `@umc-product/icons`         | 아이콘 66종, 픽토그램 12종, 로고 2종 React 컴포넌트 | React 19               |
 | `@umc-product/react`         | Base UI 위에 만든 컴포넌트와 미리 빌드한 CSS        | React 19, 위 두 패키지 |
 
@@ -175,7 +175,7 @@ export default defineConfig({
 
 ## 주의할 점
 
-- **Tailwind 기본 팔레트를 지웁니다.** `bg-teal-500`은 피그마 `Teal-500`이고, 피그마에 없는 기본 색 클래스는 생기지 않습니다. 앱 색을 더하는 방법과 import 순서는 [Tailwind CSS에서 쓰기](../tailwind/#기본-팔레트와-앱-색)에 있습니다.
+- **Tailwind 기본 팔레트를 지웁니다.** `bg-teal-500`은 UMC `Teal-500`이고, UMC 팔레트에 없는 기본 색 클래스는 생기지 않습니다. 앱 색을 더하는 방법과 import 순서는 [Tailwind CSS에서 쓰기](../tailwind/#기본-팔레트와-앱-색)에 있습니다.
 - **토큰 덮어쓰기는 레이어 밖에서 합니다.** 토큰은 `@layer umc.tokens`에 선언되어 있어서 `@layer base` 안에서 `--umc-*`를 바꾸면 적용되지 않습니다.
 - **브레이크포인트 토큰은 아직 없습니다.** 토큰이 생기기 전까지 앱의 기존 브레이크포인트를 씁니다.
 

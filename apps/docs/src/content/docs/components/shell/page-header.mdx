@@ -9,7 +9,7 @@ import {
   PageHeaderSimple,
 } from "../../../../components/react/shell/PageHeaderExamples.tsx"
 
-피그마 `Web/Page Header`를 구현했습니다. 브레드크럼, 제목, 설명 순서로 쌓이고 브레드크럼과 설명은 생략할 수 있습니다. 제목은 `h1`입니다.
+브레드크럼, 제목, 설명 순서로 쌓이고 브레드크럼과 설명은 생략할 수 있습니다. 제목은 `h1`입니다.
 
 ```tsx
 import { PageHeader } from "@umc-product/react"
@@ -42,11 +42,11 @@ export function ApplicantListPage() {
 
 - 마지막 항목은 현재 페이지로 보고 링크 없이 `aria-current="page"`를 답니다. `href`를 넘겨도 링크로 만들지 않습니다.
 - 앞 항목을 헤더 메뉴, 사이드 내비게이션과 맞추는 규칙은 [WorkFrame](../work-frame/#헤더-사이드-내비게이션-브레드크럼-맞추기)에 있습니다.
-- 구분자는 피그마 `.primitive/Web/Breadcrumbs/Separator`의 벡터를 그대로 그립니다. 아이콘 패키지의 `ChevronRightIcon`보다 작습니다.
+- 구분자는 아이콘 패키지의 `ChevronRightIcon`보다 작습니다.
 
 ## 모든 변형
 
-피그마 `.primitive/Web/Breadcrumbs/Item` 변형 2개를 그렸습니다. 칸에 마우스를 올리면 코드가 보이고, hover 같은 상태는 켜 둔 모습입니다.
+변형 2개를 모두 그렸습니다. 칸에 마우스를 올리면 코드가 보입니다. hover 같은 상태는 켜 둔 모습입니다.
 
 <PageHeaderAllVariants client:visible />
 

@@ -11,7 +11,7 @@ import {
   FormSectionSortable,
 } from "../../../../components/react/questionnaire/FormSectionExamples.tsx"
 
-피그마 `Form/Question Section`과 `.primitive/Form/Section Control`을 구현했습니다. `variant="static"`은 늘 쓰는 묶음이라 탭 모양 제목만 있습니다. `variant="toggle"`은 "섹션 사용" 스위치로 묶음을 켜고 끕니다. 묶음 안에는 [FormQuestionEditor](../form-question-editor/)와 [FormQuestionToolbar](../form-question-toolbar/)를 넣습니다.
+`variant="static"`은 늘 쓰는 묶음이라 탭 모양 제목만 있습니다. `variant="toggle"`은 "섹션 사용" 스위치로 묶음을 켜고 끕니다. 묶음 안에는 [FormQuestionEditor](../form-question-editor/)와 [FormQuestionToolbar](../form-question-toolbar/)를 넣습니다.
 
 ```tsx
 import { FormSection } from "@umc-product/react"
@@ -119,7 +119,7 @@ function EmptyDropZone({ sectionId, enabled, dragging }: EmptyDropZoneProps) {
 
 ## 모든 변형
 
-피그마 `.primitive/Form/Section Control` 변형 3개와 `Form/Question Section` 변형 9개를 그렸습니다. 머리만 그리는 컴포넌트가 따로 없어서, Section Control 칸은 본문이 빈 섹션으로 그렸습니다.
+`Form/Section Control` 변형 3개와 `Form/Question Section` 변형 9개를 모두 그렸습니다. 머리만 그리는 컴포넌트가 따로 없어서 Section Control 칸은 본문이 빈 섹션으로 그렸습니다.
 
 <FormSectionControlAllVariants />
 
@@ -155,6 +155,6 @@ function EmptyDropZone({ sectionId, enabled, dragging }: EmptyDropZoneProps) {
 ## 알아 둘 점
 
 - 제목이 길면 줄을 바꿉니다. 탭 머리는 곡선을 아래에 맞춘 채 위로 늘어납니다.
-- 탭 오른쪽 곡선은 피그마 벡터를 그대로 옮긴 SVG입니다.
-- "섹션 사용" 글자는 피그마 변수 이름이 15px인데 값이 14px입니다. 값을 따라 `body-3-regular`(14px)를 썼습니다.
-- `static` 섹션은 끌 수 없습니다. 피그마에 끈 공통 문항 변형이 없습니다.
+- 탭 오른쪽 곡선은 SVG로 그립니다.
+- "섹션 사용" 글자는 `body-3-regular`(14px)입니다.
+- `static` 섹션은 끌 수 없습니다.
