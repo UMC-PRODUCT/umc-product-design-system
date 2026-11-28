@@ -103,8 +103,8 @@
     },
     {
       "specId": "footer-dark-hero-text",
-      "node": "6402:114456",
-      "variant": "Property 1=Dark, Type=Hero 안의 글자 UMC APP",
+      "node": "6402:114459",
+      "variant": "Property 1=Dark, Type=Hero 안의 글자 리크루팅 서비스",
       "target": ".umc-footer__text",
       "expected": {
         "color": "#fbfcfc",
@@ -180,7 +180,7 @@
         "border-top-left-radius": "999px"
       },
       "figmaDiffers": {
-        "width": "피그마 Footer icon-facebook과 Footer icon-instagram은 37×36px이다. 원이 찌그러지지 않게 세 아이콘 모두 36×36px로 그린다"
+        "width": "피그마 Footer icon-instagram은 37×36px이다. 원이 찌그러지지 않게 네 아이콘 모두 36×36px로 그린다"
       }
     },
     {
@@ -221,12 +221,15 @@
     },
     {
       "specId": "footer-gray-hero-social-link",
-      "node": "6402:114867",
-      "variant": "Property 1=Gray, Type=Hero 안의 Footer icon-facebook",
+      "node": "6402:114868",
+      "variant": "Property 1=Gray, Type=Hero 안의 Footer icon-instagram",
       "target": ".umc-footer__social-link",
       "expected": {
         "background-color": "#7e7f7f80",
         "color": "#f1f1f2"
+      },
+      "figmaDiffers": {
+        "background-color": "Light·Gray 변형에서 Instagram·YouTube 원 배경은 50%, LinkedIn·카카오톡 채널(6618:35695, 6618:35640)은 70%다. 코드는 모드마다 한 값으로 그려 Light·Gray는 모두 50%다"
       }
     },
     {
@@ -286,15 +289,15 @@
     },
     {
       "specId": "footer-light-default-social-link",
-      "node": "6404:115748",
-      "variant": "Property 1=Light, Type=Default 안의 Footer icon-facebook",
+      "node": "6404:115749",
+      "variant": "Property 1=Light, Type=Default 안의 Footer icon-instagram",
       "target": ".umc-footer__social-link",
       "expected": {
         "background-color": "#7e7f7f80",
         "color": "#ffffff"
       },
       "figmaDiffers": {
-        "color": "Light · Hero(6402:115505)의 소셜 로고는 #f1f1f2이고 Light · Default는 흰색이다. 코드는 Light 두 변형 모두 흰색으로 그린다"
+        "color": "Light · Hero(6402:115506)의 소셜 로고와 모든 변형의 LinkedIn·카카오톡 채널 로고는 #f1f1f2이고 Light · Default의 Instagram·YouTube는 흰색이다. 코드는 Light 두 변형의 로고를 모두 흰색으로 그린다"
       }
     }
   ]

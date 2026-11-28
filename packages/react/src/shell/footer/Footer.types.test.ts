@@ -16,15 +16,18 @@ describe("FooterProps", () => {
     >()
   })
 
-  it("열 항목의 href는 없어도 된다", () => {
+  it("열 항목은 href가 없어도 되는 글자이거나 그런 글자의 묶음이다", () => {
     expectTypeOf<
       NonNullable<FooterProps["columns"]>[number]["items"][number]
-    >().toEqualTypeOf<{ label: ReactNode; href?: string }>()
+    >().toEqualTypeOf<
+      | { label: ReactNode; href?: string }
+      | { links: { label: ReactNode; href?: string }[] }
+    >()
   })
 
-  it("소셜 플랫폼은 피그마에 있는 세 가지만 받는다", () => {
+  it("소셜 플랫폼은 피그마에 있는 네 가지만 받는다", () => {
     expectTypeOf<FooterSocialLink["platform"]>().toEqualTypeOf<
-      "facebook" | "instagram" | "youtube"
+      "instagram" | "youtube" | "linkedin" | "kakao"
     >()
   })
 

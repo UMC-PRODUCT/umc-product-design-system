@@ -12,6 +12,7 @@
     --umc-footer-social-size: 36px;
     --umc-footer-social-gap: 11px;
     --umc-footer-social-opacity: 0.7;
+    --umc-footer-kakao-offset-y: 1px;
     --umc-footer-glow-top: -513.84px;
     --umc-footer-glow-left: -410.84px;
     --umc-footer-light-bg: #f4f7f6;
@@ -146,7 +147,9 @@
   }
 
   .umc-footer__link,
-  .umc-footer__text {
+  .umc-footer__text,
+  .umc-footer__item-group,
+  .umc-footer__separator {
     color: var(--umc-footer-link-fg);
     font-family: var(--umc-typography-body-1-regular-font-family);
     font-size: var(--umc-typography-body-1-regular-font-size);
@@ -254,6 +257,10 @@
   .umc-footer__social-glyph {
     display: block;
     flex-shrink: 0;
+  }
+
+  .umc-footer__social-glyph[data-platform="kakao"] {
+    translate: 0 var(--umc-footer-kakao-offset-y);
   }
 
   .umc-footer__social-play {

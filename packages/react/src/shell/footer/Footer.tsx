@@ -1,9 +1,18 @@
 "use client"
 
-import { useId, type ComponentPropsWithRef, type ReactNode } from "react"
+import {
+  Fragment,
+  useId,
+  type ComponentPropsWithRef,
+  type ReactNode,
+} from "react"
 
 import { cx } from "../../internal/cx.ts"
 import { useLinkComponent } from "../link-provider/LinkProvider.tsx"
+import {
+  UMC_FOOTER_COLUMNS,
+  UMC_FOOTER_SOCIAL_LINKS,
+} from "./umc-footer-links.ts"
 
 export type FooterVariant = "default" | "hero"
 
@@ -14,12 +23,17 @@ export type FooterItem = {
   href?: string
 }
 
-export type FooterColumn = {
-  title: ReactNode
-  items: FooterItem[]
+export type FooterItemGroup = {
+  links: FooterItem[]
 }
 
-export type FooterSocialPlatform = "facebook" | "instagram" | "youtube"
+export type FooterColumn = {
+  title: ReactNode
+  items: Array<FooterItem | FooterItemGroup>
+}
+
+export type FooterSocialPlatform =
+  "instagram" | "youtube" | "linkedin" | "kakao"
 
 export type FooterSocialLink = {
   platform: FooterSocialPlatform
@@ -49,10 +63,13 @@ type FooterContentProps = {
 const DEFAULT_TITLE = "University MakeUs Challenge"
 
 const SOCIAL_LABELS: Readonly<Record<FooterSocialPlatform, string>> = {
-  facebook: "Facebook",
   instagram: "Instagram",
   youtube: "YouTube",
+  linkedin: "LinkedIn",
+  kakao: "카카오톡 채널",
 }
+
+const ITEM_GROUP_SEPARATOR = " / "
 
 const LOGO_WIDTH = 63.6364
 const LOGO_HEIGHT = 20
@@ -71,11 +88,6 @@ const GLOW_STROKE_WIDTH = 325.377
 const GLOW_BLUR = 116.067
 const GLOW_FILTER_ORIGIN = -1.52588e-5
 
-const FACEBOOK_WIDTH = 10.077
-const FACEBOOK_HEIGHT = 18.956
-const FACEBOOK_PATH =
-  "M9.416 10.583L9.939 7.178H6.672V4.968C6.672 4.037 7.128 3.128 8.592 3.128H10.077V0.23C10.077 0.23 8.729 0 7.44 0C4.75 0 2.99 1.63 2.99 4.583V7.178H0V10.583H2.99V18.956H6.672V10.583H9.416Z"
-
 const INSTAGRAM_SIZE = 18.5202
 const INSTAGRAM_FRAME_PATH =
   "M9.26 0C6.745 0 6.43 0.00999976 5.442 0.0559998C4.457 0.101 3.783 0.257 3.194 0.486C2.586 0.723 2.069 1.04 1.554 1.554C1.04 2.069 0.723 2.586 0.486 3.194C0.257 3.784 0.101 4.457 0.0559998 5.442C0.0109998 6.43 0 6.745 0 9.26C0 11.775 0.00999976 12.09 0.0559998 13.078C0.101 14.064 0.257 14.737 0.486 15.326C0.723 15.935 1.04 16.451 1.554 16.966C2.069 17.481 2.586 17.797 3.194 18.034C3.784 18.263 4.457 18.419 5.442 18.464C6.43 18.509 6.745 18.52 9.26 18.52C11.775 18.52 12.09 18.51 13.078 18.464C14.063 18.419 14.737 18.263 15.326 18.034C15.934 17.797 16.451 17.481 16.966 16.966C17.48 16.451 17.797 15.935 18.034 15.326C18.263 14.736 18.419 14.064 18.464 13.078C18.509 12.09 18.52 11.775 18.52 9.26C18.52 6.745 18.51 6.43 18.464 5.442C18.419 4.457 18.263 3.783 18.034 3.194C17.797 2.586 17.48 2.069 16.966 1.554C16.451 1.04 15.934 0.723 15.326 0.486C14.736 0.257 14.063 0.101 13.078 0.0559998C12.09 0.00999976 11.775 0 9.26 0ZM9.26 1.669C11.732 1.669 12.025 1.679 13.002 1.723C13.905 1.763 14.395 1.915 14.722 2.041C15.153 2.209 15.462 2.41 15.786 2.734C16.11 3.058 16.311 3.367 16.479 3.799C16.605 4.125 16.756 4.615 16.797 5.519C16.842 6.495 16.851 6.788 16.851 9.26C16.851 11.733 16.842 12.025 16.797 13.002C16.757 13.905 16.605 14.395 16.479 14.722C16.311 15.153 16.109 15.462 15.786 15.786C15.462 16.11 15.153 16.311 14.721 16.479C14.395 16.605 13.905 16.756 13.001 16.797C12.026 16.842 11.733 16.851 9.26 16.851C6.787 16.851 6.494 16.842 5.518 16.797C4.615 16.757 4.125 16.605 3.798 16.479C3.367 16.311 3.058 16.109 2.734 15.786C2.41 15.462 2.209 15.153 2.041 14.721C1.915 14.395 1.764 13.905 1.723 13.001C1.678 12.025 1.669 11.733 1.669 9.26C1.669 6.788 1.678 6.495 1.723 5.518C1.763 4.615 1.915 4.125 2.041 3.798C2.209 3.367 2.411 3.058 2.734 2.734C3.058 2.41 3.367 2.209 3.799 2.041C4.125 1.915 4.615 1.764 5.519 1.723C6.495 1.678 6.788 1.669 9.26 1.669Z"
@@ -88,6 +100,17 @@ const YOUTUBE_FRAME_PATH =
   "M20.65 2.35308C20.35 1.35308 19.65 0.653083 18.75 0.453083C17.55 -0.0469171 5.75 -0.246917 2.35 0.453083C1.35 0.753083 0.65 1.45308 0.45 2.35308C-0.15 4.75308 -0.15 9.95308 0.45 12.4531C0.65 13.3531 1.35 14.0531 2.15 14.3531C4.55 14.9531 15.95 14.9531 18.55 14.3531C19.55 14.0531 20.25 13.3531 20.45 12.4531C21.05 9.85308 21.15 4.95308 20.65 2.35308ZM8.41 10.5531V4.35308L13.81 7.45308L8.41 10.5531Z"
 const YOUTUBE_PLAY_PATH =
   "M8.41016 10.5516L13.8102 7.45156L8.41016 4.35156V10.5516Z"
+
+const LINKEDIN_SIZE = 20.6111
+const LINKEDIN_ORIGIN_X = 8.5
+const LINKEDIN_ORIGIN_Y = 7
+const LINKEDIN_PATH =
+  "M29.1111 27.6111H24.8762V20.3981C24.8762 18.4204 24.1247 17.3153 22.5594 17.3153C20.8566 17.3153 19.9669 18.4654 19.9669 20.3981V27.6111H15.8856V13.8704H19.9669V15.7212C19.9669 15.7212 21.1941 13.4506 24.11 13.4506C27.0245 13.4506 29.1111 15.2304 29.1111 18.9113V27.6111ZM11.0167 12.0711C9.6265 12.0711 8.5 10.9358 8.5 9.53557C8.5 8.13534 9.6265 7 11.0167 7C12.4069 7 13.5327 8.13534 13.5327 9.53557C13.5327 10.9358 12.4069 12.0711 11.0167 12.0711ZM8.90927 27.6111H13.165V13.8704H8.90927V27.6111Z"
+
+const KAKAO_WIDTH = 23.0191
+const KAKAO_HEIGHT = 24.3479
+const KAKAO_PATH =
+  "M11.5104 0C5.15352 0 0 4.76679 0 10.6472C0 14.9892 1.81798 17.0627 4.30928 18.9532L4.32136 18.9584V24.0549C4.32136 24.2949 4.59587 24.433 4.78924 24.2897L9.15376 21.0474L9.24699 21.0889C9.97901 21.2235 10.7352 21.2943 11.5087 21.2943C17.8655 21.2943 23.0191 16.5275 23.0191 10.6472C23.0191 4.76679 17.8673 0 11.5104 0ZM7.65173 13.3439C8.78084 13.3439 9.74594 12.6689 10.036 11.6243H11.7055C11.298 13.6322 9.73385 14.9495 7.65345 14.9495C5.23467 14.9495 3.31655 13.1454 3.31655 10.6351C3.31655 8.12478 5.23467 6.32062 7.65345 6.32062C9.7563 6.32062 11.3291 7.66381 11.7176 9.70623H10.0533C9.79946 8.59611 8.80156 7.90379 7.65345 7.90379C6.02712 7.90379 4.94462 9.06398 4.94462 10.6368C4.94462 12.2096 6.17559 13.3474 7.65345 13.3474M18.6476 14.7838H17.118V11.3343C17.118 10.5401 16.6553 10.1137 15.944 10.1137C15.1498 10.1137 14.6405 10.5988 14.6405 11.5829V14.7838H13.1108V6.34651H14.6405V9.51977C15.0082 8.96212 15.6004 8.68934 16.4067 8.68934C17.0593 8.68934 17.5928 8.90342 18.0071 9.34194C18.4336 9.78047 18.6476 10.3726 18.6476 11.1444V14.7838Z"
 
 const currentYear = () => new Date().getFullYear()
 
@@ -155,25 +178,6 @@ function FooterGlow() {
 
 function SocialGlyph({ platform }: { platform: FooterSocialPlatform }) {
   switch (platform) {
-    case "facebook":
-      return (
-        <svg
-          className="umc-footer__social-glyph"
-          width={FACEBOOK_WIDTH}
-          height={FACEBOOK_HEIGHT}
-          viewBox={`0 0 ${FACEBOOK_WIDTH} ${FACEBOOK_HEIGHT}`}
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <path
-            d={FACEBOOK_PATH}
-            fillRule="evenodd"
-            clipRule="evenodd"
-            fill="currentColor"
-          />
-        </svg>
-      )
     case "instagram":
       return (
         <svg
@@ -214,6 +218,40 @@ function SocialGlyph({ platform }: { platform: FooterSocialPlatform }) {
           <path className="umc-footer__social-play" d={YOUTUBE_PLAY_PATH} />
         </svg>
       )
+    case "linkedin":
+      return (
+        <svg
+          className="umc-footer__social-glyph"
+          width={LINKEDIN_SIZE}
+          height={LINKEDIN_SIZE}
+          viewBox={`${LINKEDIN_ORIGIN_X} ${LINKEDIN_ORIGIN_Y} ${LINKEDIN_SIZE} ${LINKEDIN_SIZE}`}
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path
+            d={LINKEDIN_PATH}
+            fillRule="evenodd"
+            clipRule="evenodd"
+            fill="currentColor"
+          />
+        </svg>
+      )
+    case "kakao":
+      return (
+        <svg
+          className="umc-footer__social-glyph"
+          data-platform="kakao"
+          width={KAKAO_WIDTH}
+          height={KAKAO_HEIGHT}
+          viewBox={`0 0 ${KAKAO_WIDTH} ${KAKAO_HEIGHT}`}
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <path d={KAKAO_PATH} fill="currentColor" />
+        </svg>
+      )
   }
 }
 
@@ -234,8 +272,40 @@ function FooterCopyright({ copyright }: { copyright: ReactNode }) {
   )
 }
 
-function FooterColumnList({ column }: { column: FooterColumn }) {
+function FooterEntry({ item }: { item: FooterItem }) {
   const Link = useLinkComponent()
+
+  if (!item.href) return <span className="umc-footer__text">{item.label}</span>
+
+  return (
+    <Link href={item.href} className="umc-footer__link">
+      {item.label}
+    </Link>
+  )
+}
+
+function FooterEntryGroup({ group }: { group: FooterItemGroup }) {
+  return (
+    <span className="umc-footer__item-group">
+      {group.links.map((link, index) => (
+        <Fragment key={index}>
+          {index > 0 && (
+            <span className="umc-footer__separator" aria-hidden="true">
+              {ITEM_GROUP_SEPARATOR}
+            </span>
+          )}
+          <FooterEntry item={link} />
+        </Fragment>
+      ))}
+    </span>
+  )
+}
+
+const isItemGroup = (
+  item: FooterItem | FooterItemGroup,
+): item is FooterItemGroup => "links" in item
+
+function FooterColumnList({ column }: { column: FooterColumn }) {
   const titleId = useId()
 
   return (
@@ -246,12 +316,10 @@ function FooterColumnList({ column }: { column: FooterColumn }) {
       <ul className="umc-footer__items" aria-labelledby={titleId}>
         {column.items.map((item, index) => (
           <li key={index} className="umc-footer__item">
-            {item.href ? (
-              <Link href={item.href} className="umc-footer__link">
-                {item.label}
-              </Link>
+            {isItemGroup(item) ? (
+              <FooterEntryGroup group={item} />
             ) : (
-              <span className="umc-footer__text">{item.label}</span>
+              <FooterEntry item={item} />
             )}
           </li>
         ))}
@@ -339,8 +407,8 @@ function DefaultContent({
 export function Footer({
   variant = "default",
   mode = "light",
-  columns = [],
-  socialLinks = [],
+  columns = UMC_FOOTER_COLUMNS,
+  socialLinks = UMC_FOOTER_SOCIAL_LINKS,
   title = DEFAULT_TITLE,
   copyright = `© ${currentYear()} UMC Product All rights reserved.`,
   className,

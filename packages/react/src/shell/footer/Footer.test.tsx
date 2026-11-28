@@ -58,8 +58,73 @@ describe("Footer", () => {
     ).toBeInTheDocument()
   })
 
-  it("열이 없으면 내비게이션을 그리지 않는다", () => {
+  it("links 묶음은 한 항목 안에 링크를 나란히 그리고 구분자는 읽지 않는다", () => {
+    render(
+      <Footer
+        columns={[
+          {
+            title: "Product",
+            items: [
+              {
+                links: [
+                  { label: "UMC iOS", href: "https://apps.example/ios" },
+                  { label: "Android", href: "https://apps.example/android" },
+                ],
+              },
+            ],
+          },
+        ]}
+      />,
+    )
+
+    const productList = screen.getByRole("list", { name: "Product" })
+    const groupItem = within(productList).getByRole("listitem")
+    expect(within(groupItem).getAllByRole("link")).toHaveLength(2)
+    expect(
+      within(groupItem).getByRole("link", { name: "Android" }),
+    ).toHaveAttribute("href", "https://apps.example/android")
+    expect(groupItem).toHaveTextContent("UMC iOS / Android")
+    expect(groupItem.querySelector(".umc-footer__separator")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    )
+  })
+
+  it("columns를 넘기지 않으면 UMC 서비스 링크 열을 그린다", () => {
     render(<Footer />)
+
+    expect(screen.getByRole("link", { name: "UMC PRODUCT" })).toHaveAttribute(
+      "href",
+      "https://university.neordinary.com/about/umc-product",
+    )
+    expect(screen.getByRole("link", { name: "UMC iOS" })).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/kr/app/umc/id6759412446",
+    )
+    expect(
+      screen.getByRole("link", { name: "UMC PRODUCT 카카오 채널" }),
+    ).toHaveAttribute("href", "https://pf.kakao.com/_MDxhqX")
+    expect(
+      screen.queryByRole("link", { name: "리크루팅 서비스" }),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole("link", { name: "UMC Operation" }),
+    ).not.toBeInTheDocument()
+  })
+
+  it("socialLinks를 넘기지 않으면 UMC 소셜 링크 넷을 그린다", () => {
+    render(<Footer />)
+
+    const social = screen.getByRole("list", { name: "소셜 미디어" })
+    expect(
+      within(social)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["Instagram", "YouTube", "LinkedIn", "UMC 카카오톡 채널"])
+  })
+
+  it("열이 없으면 내비게이션을 그리지 않는다", () => {
+    render(<Footer columns={[]} />)
 
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument()
   })
@@ -68,18 +133,18 @@ describe("Footer", () => {
     render(
       <Footer
         socialLinks={[
-          { platform: "facebook", href: "https://facebook.example" },
-          { platform: "youtube", href: "https://youtube.example" },
+          { platform: "linkedin", href: "https://linkedin.example" },
+          { platform: "kakao", href: "https://kakao.example" },
         ]}
       />,
     )
 
     const social = screen.getByRole("list", { name: "소셜 미디어" })
     expect(
-      within(social).getByRole("link", { name: "Facebook" }),
-    ).toHaveAttribute("href", "https://facebook.example")
+      within(social).getByRole("link", { name: "LinkedIn" }),
+    ).toHaveAttribute("href", "https://linkedin.example")
     expect(
-      within(social).getByRole("link", { name: "YouTube" }),
+      within(social).getByRole("link", { name: "카카오톡 채널" }),
     ).toBeInTheDocument()
   })
 
@@ -102,7 +167,7 @@ describe("Footer", () => {
   })
 
   it("소셜 링크가 없으면 목록을 그리지 않는다", () => {
-    render(<Footer />)
+    render(<Footer socialLinks={[]} />)
 
     expect(
       screen.queryByRole("list", { name: "소셜 미디어" }),

@@ -11,40 +11,32 @@ import {
   FooterVariants,
 } from "../../../../components/react/shell/FooterExamples.tsx"
 
-피그마 `Footer`를 구현했습니다. UMC 로고와 `University MakeUs Challenge`, 저작권 문구, 소셜 링크, 링크 열을 한 묶음으로 그립니다. 링크 열은 `columns`로 넘기고, 링크는 `LinkProvider`에 등록한 링크 컴포넌트로 그립니다. 루트 요소는 `footer`입니다.
+피그마 `Footer`를 구현했습니다. UMC 로고와 `University MakeUs Challenge`, 저작권 문구, 소셜 링크, 링크 열을 한 묶음으로 그립니다. `columns`와 `socialLinks`를 넘기지 않으면 노션 `UMC 서비스 목록`에 정리한 UMC 서비스 링크와 소셜 링크를 그립니다. 링크는 `LinkProvider`에 등록한 링크 컴포넌트로 그리고, 루트 요소는 `footer`입니다.
 
 ```tsx
-import { Footer, LinkProvider, type FooterColumn } from "@umc-product/react"
+import { Footer, LinkProvider } from "@umc-product/react"
 import Link from "next/link"
-
-const columns: FooterColumn[] = [
-  {
-    title: "About",
-    items: [
-      { label: "UMC PRODUCT", href: "/product" },
-      { label: "중앙사무국", href: "/office" },
-    ],
-  },
-  {
-    title: "Product",
-    items: [
-      { label: "데모데이 매칭 서비스", href: "/matching" },
-      { label: "리크루팅 서비스" },
-    ],
-  },
-]
 
 export function AppFooter() {
   return (
     <LinkProvider component={Link}>
-      <Footer
-        columns={columns}
-        socialLinks={[
-          { platform: "instagram", href: "https://www.instagram.com/" },
-        ]}
-      />
+      <Footer />
     </LinkProvider>
   )
+}
+```
+
+서비스에 맞게 열을 바꾸려면 내보낸 기본값 `UMC_FOOTER_COLUMNS`와 `UMC_FOOTER_SOCIAL_LINKS`를 고쳐서 넘깁니다.
+
+```tsx
+import { Footer, UMC_FOOTER_COLUMNS } from "@umc-product/react"
+
+const columns = UMC_FOOTER_COLUMNS.filter(
+  (column) => column.title !== "Policies",
+)
+
+export function AppFooter() {
+  return <Footer columns={columns} />
 }
 ```
 
@@ -66,13 +58,15 @@ export function AppFooter() {
 
 ## 링크와 일반 글자
 
-`href`가 있는 항목은 밑줄 링크, 없는 항목은 밑줄 없는 글자로 그립니다. 아직 운영하지 않는 서비스처럼 이동할 곳이 없는 항목은 `href`를 빼서 글자로 남깁니다.
+`href`가 있는 항목은 밑줄 링크, 없는 항목은 밑줄 없는 글자로 그립니다. 아직 운영하지 않는 서비스처럼 이동할 곳이 없는 항목은 `href`를 빼서 글자로 남깁니다. 기본값에서는 배포 전인 리크루팅 서비스와 링크가 정해지지 않은 UMC Operation이 글자입니다.
+
+한 줄에 링크를 여러 개 두려면 항목을 `links`로 묶습니다. `UMC iOS / Android`처럼 링크 사이에 `/`를 넣어 그리고, 화면 낭독기는 `/`를 건너뛰고 링크만 읽습니다.
 
 <FooterItems client:visible />
 
 ## 소셜 링크
 
-`socialLinks`의 `platform`은 `facebook`, `instagram`, `youtube` 중 하나입니다. 원 안에 플랫폼 로고를 그리고, 화면 낭독기에는 플랫폼 이름(Facebook, Instagram, YouTube)을 읽어 줍니다. 다른 이름을 읽히려면 `label`을 넘깁니다. 소셜 링크를 넘기지 않으면 아이콘 줄을 그리지 않습니다.
+`socialLinks`의 `platform`은 `instagram`, `youtube`, `linkedin`, `kakao` 중 하나입니다. 원 안에 플랫폼 로고를 그리고, 화면 낭독기에는 플랫폼 이름(Instagram, YouTube, LinkedIn, 카카오톡 채널)을 읽어 줍니다. 다른 이름을 읽히려면 `label`을 넘깁니다. 기본값의 카카오톡 채널은 UMC 중앙 채널이라 `UMC 카카오톡 채널`로 읽습니다. 빈 배열을 넘기면 아이콘 줄을 그리지 않습니다.
 
 ## 모든 변형
 
@@ -86,8 +80,8 @@ export function AppFooter() {
 | ------------- | ----------------------------- | --------------------------------------------- | --------------------------------------- |
 | `variant`     | `"default" \| "hero"`         | `"default"`                                   | 배치                                    |
 | `mode`        | `"light" \| "gray" \| "dark"` | `"light"`                                     | 배경 톤                                 |
-| `columns`     | `FooterColumn[]`              | `[]`                                          | 링크 열. 비면 열 묶음을 그리지 않음     |
-| `socialLinks` | `FooterSocialLink[]`          | `[]`                                          | 소셜 링크. 비면 아이콘 줄을 그리지 않음 |
+| `columns`     | `FooterColumn[]`              | `UMC_FOOTER_COLUMNS`                          | 링크 열. 비면 열 묶음을 그리지 않음     |
+| `socialLinks` | `FooterSocialLink[]`          | `UMC_FOOTER_SOCIAL_LINKS`                     | 소셜 링크. 비면 아이콘 줄을 그리지 않음 |
 | `title`       | `ReactNode`                   | `"University MakeUs Challenge"`               | 로고 아래 제목                          |
 | `copyright`   | `ReactNode`                   | `"© <올해> UMC Product All rights reserved."` | 저작권 문구                             |
 | `className`   | `string`                      | 없음                                          | 루트 요소에 붙일 클래스                 |
@@ -96,10 +90,10 @@ export function AppFooter() {
 
 ### FooterColumn
 
-| 필드    | 타입           | 설명      |
-| ------- | -------------- | --------- |
-| `title` | `ReactNode`    | 열 제목   |
-| `items` | `FooterItem[]` | 열의 항목 |
+| 필드    | 타입                                   | 설명      |
+| ------- | -------------------------------------- | --------- |
+| `title` | `ReactNode`                            | 열 제목   |
+| `items` | `Array<FooterItem \| FooterItemGroup>` | 열의 항목 |
 
 ### FooterItem
 
@@ -108,13 +102,19 @@ export function AppFooter() {
 | `label` | `ReactNode` | 항목 글자                                 |
 | `href`  | `string`    | 이동할 주소. 없으면 밑줄 없는 글자로 그림 |
 
+### FooterItemGroup
+
+| 필드    | 타입           | 설명                                |
+| ------- | -------------- | ----------------------------------- |
+| `links` | `FooterItem[]` | 한 줄에 `/`로 나눠 그릴 링크나 글자 |
+
 ### FooterSocialLink
 
-| 필드       | 타입                                     | 설명                                        |
-| ---------- | ---------------------------------------- | ------------------------------------------- |
-| `platform` | `"facebook" \| "instagram" \| "youtube"` | 원 안에 그릴 플랫폼 로고                    |
-| `href`     | `string`                                 | 이동할 주소                                 |
-| `label`    | `string`                                 | 화면 낭독기가 읽을 이름. 기본은 플랫폼 이름 |
+| 필드       | 타입                                                | 설명                                        |
+| ---------- | --------------------------------------------------- | ------------------------------------------- |
+| `platform` | `"instagram" \| "youtube" \| "linkedin" \| "kakao"` | 원 안에 그릴 플랫폼 로고                    |
+| `href`     | `string`                                            | 이동할 주소                                 |
+| `label`    | `string`                                            | 화면 낭독기가 읽을 이름. 기본은 플랫폼 이름 |
 
 ## 알아 둘 점
 
