@@ -1,6 +1,6 @@
 # @umc-product/react
 
-UMC 디자인 시스템의 React 컴포넌트입니다. 포커스 이동, 키보드, ARIA는 Base UI가 맡고, 모양은 미리 빌드한 CSS가 그립니다. 컴포넌트마다 쓰는 법과 props, 피그마 변형 전체는 [문서](https://umc-product.github.io/umc-product-design-system/components/actions/button/)에 있습니다.
+UMC 디자인 시스템의 React 컴포넌트입니다. 포커스 이동, 키보드, ARIA는 Base UI가 맡고, 모양은 미리 빌드한 CSS가 그립니다. 컴포넌트마다 쓰는 법과 props, 모든 변형은 [문서](https://umc-product.github.io/umc-product-design-system/components/actions/button/)에 있습니다.
 
 ## 설치
 
