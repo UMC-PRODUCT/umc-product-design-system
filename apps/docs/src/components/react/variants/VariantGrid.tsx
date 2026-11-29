@@ -8,6 +8,7 @@ import {
   type VariantProps,
   type VariantSetKey,
 } from "./figma-variants.ts"
+import { variantLabels } from "./variant-labels.ts"
 
 type AxisValues = Readonly<Record<string, readonly string[]>>
 
@@ -75,6 +76,13 @@ export function VariantGrid({
   render,
 }: VariantGridProps) {
   const set = variantSet(key)
+  const labels = variantLabels(key)
+  const axesLabel = (axes: readonly string[]) =>
+    axes.map(labels.axis).join(" · ")
+  const comboText = (axes: readonly string[], combo: Combo) =>
+    combo
+      .map((value, index) => labels.value(axes[index] ?? "", value))
+      .join(" · ")
   const variants = set.variants
     .map((variant) => withDerivedAxes(variant, derivedAxes))
     .filter((variant) => matchesFilter(variant.props, only))
@@ -90,8 +98,7 @@ export function VariantGrid({
   return (
     <div className="umc-variant-grid not-content" data-figma-set={key}>
       <p className="umc-variant-grid__source">
-        피그마 {set.file !== undefined && `${set.file} › `}
-        <code>{set.name}</code> · {scope}
+        <code>{labels.setName(set.name)}</code> · {scope}
       </p>
       {combosOf(variants, sections, rank).map((sectionCombo) => {
         const sectionVariants = variants.filter((variant) =>
@@ -120,7 +127,10 @@ export function VariantGrid({
             {sections.length > 0 && (
               <p className="umc-variant-grid__caption">
                 {sections
-                  .map((axis, index) => `${axis}=${sectionCombo[index]}`)
+                  .map(
+                    (axis, index) =>
+                      `${labels.axis(axis)}=${labels.value(axis, sectionCombo[index] ?? "")}`,
+                  )
                   .join(", ")}
               </p>
             )}
@@ -129,13 +139,13 @@ export function VariantGrid({
                 <thead>
                   <tr>
                     <th scope="col" className="umc-variant-grid__corner">
-                      {[comboLabel(rows), comboLabel(columns)]
+                      {[axesLabel(rows), axesLabel(columns)]
                         .filter(Boolean)
                         .join(" \\ ")}
                     </th>
                     {columnCombos.map((columnCombo) => (
                       <th scope="col" key={comboLabel(columnCombo)}>
-                        {comboLabel(columnCombo)}
+                        {comboText(columns, columnCombo)}
                       </th>
                     ))}
                   </tr>
@@ -143,7 +153,7 @@ export function VariantGrid({
                 <tbody>
                   {rowCombos.map((rowCombo) => (
                     <tr key={comboLabel(rowCombo)}>
-                      <th scope="row">{comboLabel(rowCombo)}</th>
+                      <th scope="row">{comboText(rows, rowCombo)}</th>
                       {columnCombos.map((columnCombo) => {
                         const variant = cellOf(rowCombo, columnCombo)
                         return variant ? (
@@ -158,7 +168,7 @@ export function VariantGrid({
                           <td
                             key={comboLabel(columnCombo)}
                             className="umc-variant-grid__empty"
-                            title="피그마에 없는 조합"
+                            title="제공하지 않는 조합"
                           >
                             —
                           </td>

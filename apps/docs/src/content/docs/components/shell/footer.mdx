@@ -1,0 +1,126 @@
+---
+title: Footer
+description: 서비스 맨 아래에 놓는 UMC 소개, 서비스와 정책 링크, 연락처, 소셜 링크 묶음입니다. 랜딩 페이지용 Hero와 일반 서비스용 Default가 있습니다.
+---
+
+import {
+  FooterAllVariants,
+  FooterItems,
+  FooterModes,
+  FooterPreview,
+  FooterVariants,
+} from "../../../../components/react/shell/FooterExamples.tsx"
+
+UMC 서비스 화면 맨 아래에 놓는 푸터로, 로고와 `University MakeUs Challenge`, 저작권 문구, 소셜 링크, 링크 열을 한 묶음으로 보여 줍니다. `columns`와 `socialLinks`를 넘기지 않으면 UMC 서비스 링크와 공식 소셜 채널이 기본으로 들어갑니다. 링크는 `LinkProvider`에 등록한 링크 컴포넌트로 그리며 루트 요소는 `footer`입니다.
+
+```tsx
+import { Footer, LinkProvider } from "@umc-product/react"
+import Link from "next/link"
+
+export function AppFooter() {
+  return (
+    <LinkProvider component={Link}>
+      <Footer />
+    </LinkProvider>
+  )
+}
+```
+
+서비스에 맞게 열을 바꾸려면 기본값인 `UMC_FOOTER_COLUMNS`와 `UMC_FOOTER_SOCIAL_LINKS`를 가져와 고친 뒤 넘깁니다.
+
+```tsx
+import { Footer, UMC_FOOTER_COLUMNS } from "@umc-product/react"
+
+const columns = UMC_FOOTER_COLUMNS.filter(
+  (column) => column.title !== "Policies",
+)
+
+export function AppFooter() {
+  return <Footer columns={columns} />
+}
+```
+
+## 기본
+
+<FooterPreview client:visible />
+
+## 변형
+
+`variant="hero"`는 랜딩 페이지처럼 주목도가 큰 페이지에 씁니다. 링크 열이 위에 오고 로고와 제목, 저작권 문구, 소셜 링크가 아래에 놓입니다. 일반 서비스 화면에는 기본값인 `variant="default"`를 쓰는데, 로고와 소셜 링크가 위로 가고 링크 열이 아래로 내려갑니다. 화면 낭독기도 보이는 순서대로 읽습니다.
+
+<FooterVariants client:visible />
+
+## 모드
+
+`mode`는 배경 톤을 고릅니다. `light`(기본)는 연한 회색, `gray`는 중간 회색이며 `dark`는 진한 청록 배경 위에 청록 빛 번짐을 깝니다. 글자와 로고, 소셜 아이콘 색도 모드를 따라 바뀝니다.
+
+<FooterModes client:visible />
+
+## 링크와 일반 글자
+
+`href`가 있는 항목은 링크로, 없는 항목은 일반 글자로 그립니다. 링크는 마우스를 올렸을 때만 밑줄이 생기고, 키보드로 이동하면 포커스 외곽선이 보입니다. 아직 운영하지 않는 서비스처럼 이동할 곳이 없으면 `href`를 빼서 글자로 남깁니다. 기본값에서는 리크루팅 서비스와 UMC Operation이 글자입니다.
+
+한 줄에 링크를 여러 개 두려면 항목을 `links`로 묶습니다. 링크 사이에 `/`가 들어가며 화면 낭독기는 `/`를 읽지 않습니다. 링크 앞에 공통으로 붙는 글자는 `prefix`로 넘기는데, 기본값의 `UMC iOS / Android`도 `UMC`를 `prefix`로 두어 `iOS`와 `Android`만 링크입니다.
+
+<FooterItems client:visible />
+
+## 소셜 링크
+
+`socialLinks`의 `platform`은 `instagram`, `youtube`, `linkedin`, `kakao` 중 하나입니다. 원 안에 플랫폼 로고를 그리고 화면 낭독기에는 플랫폼 이름(Instagram, YouTube, LinkedIn, 카카오톡 채널)을 읽어 줍니다. 다른 이름이 필요하면 `label`을 넘기세요. 기본값의 카카오톡 채널은 UMC 중앙 채널이어서 `UMC 카카오톡 채널`로 읽힙니다. 빈 배열을 넘기면 아이콘 줄이 사라집니다.
+
+## 모든 변형
+
+배치 두 가지(`variant`)와 모드 세 가지(`mode`)를 조합한 여섯 가지 모양입니다. 칸에 마우스를 올리면 코드가 보입니다.
+
+<FooterAllVariants client:visible />
+
+## props
+
+| prop          | 타입                          | 기본값                                        | 설명                                    |
+| ------------- | ----------------------------- | --------------------------------------------- | --------------------------------------- |
+| `variant`     | `"default" \| "hero"`         | `"default"`                                   | 배치                                    |
+| `mode`        | `"light" \| "gray" \| "dark"` | `"light"`                                     | 배경 톤                                 |
+| `columns`     | `FooterColumn[]`              | `UMC_FOOTER_COLUMNS`                          | 링크 열. 비면 열 묶음을 그리지 않음     |
+| `socialLinks` | `FooterSocialLink[]`          | `UMC_FOOTER_SOCIAL_LINKS`                     | 소셜 링크. 비면 아이콘 줄을 그리지 않음 |
+| `title`       | `ReactNode`                   | `"University MakeUs Challenge"`               | 로고 아래 제목                          |
+| `copyright`   | `ReactNode`                   | `"© <올해> UMC Product All rights reserved."` | 저작권 문구                             |
+| `className`   | `string`                      | 없음                                          | 루트 요소에 붙일 클래스                 |
+
+나머지 `footer` 속성은 루트 요소에 넘깁니다.
+
+### FooterColumn
+
+| 필드    | 타입                                   | 설명      |
+| ------- | -------------------------------------- | --------- |
+| `title` | `ReactNode`                            | 열 제목   |
+| `items` | `Array<FooterItem \| FooterItemGroup>` | 열의 항목 |
+
+### FooterItem
+
+| 필드    | 타입        | 설명                                        |
+| ------- | ----------- | ------------------------------------------- |
+| `label` | `ReactNode` | 항목 글자                                   |
+| `href`  | `string`    | 이동할 주소. 없으면 링크가 아닌 글자로 그림 |
+
+### FooterItemGroup
+
+| 필드     | 타입           | 설명                                |
+| -------- | -------------- | ----------------------------------- |
+| `prefix` | `ReactNode`    | 링크 앞에 붙는 글자. 링크가 아님    |
+| `links`  | `FooterItem[]` | 한 줄에 `/`로 나눠 그릴 링크나 글자 |
+
+### FooterSocialLink
+
+| 필드       | 타입                                                | 설명                                        |
+| ---------- | --------------------------------------------------- | ------------------------------------------- |
+| `platform` | `"instagram" \| "youtube" \| "linkedin" \| "kakao"` | 원 안에 그릴 플랫폼 로고                    |
+| `href`     | `string`                                            | 이동할 주소                                 |
+| `label`    | `string`                                            | 화면 낭독기가 읽을 이름. 기본은 플랫폼 이름 |
+
+## 알아 둘 점
+
+- 폭은 부모를 꽉 채웁니다. 링크 열은 오른쪽에 붙고 폭이 모자라면 다음 줄로 넘어가 왼쪽부터 채웁니다.
+- 좌우 여백(60px, 56px)과 링크 열 간격(120px)은 1440px 화면 기준이며, 화면이 좁아지면 여백은 20px, 열 간격은 32px까지 줄어듭니다.
+- `title`은 HTML `title` 속성이 아니라 로고 아래 제목입니다.
+- 저작권 문구 기본값의 연도는 렌더링할 때 정합니다. 서버와 브라우저의 연도가 달라도 hydration 경고가 나지 않습니다.
+- 링크 글자는 자간이 -5%로, 본문 텍스트 스타일보다 좁습니다.

@@ -12,7 +12,7 @@ import {
   PaginationBarPreview,
 } from "../../../../components/react/PaginationBarExamples.tsx"
 
-피그마 `페이지네이션 바`를 구현했습니다. 소개 랜딩의 사용 설명서 슬라이드 아래에서 쓰던 로컬 컴포넌트를 공용으로 올린 것입니다. 유리처럼 비치는 막대 안에 이전·다음 화살표와 슬라이드 수만큼의 점을 놓고, 현재 점은 알약 모양으로 늘립니다. 번호형 `Pagination`과 같은 `totalPages`, `page`, `onPageChange`를 쓰므로 화면 폭에 따라 둘을 바꿔 끼울 수 있습니다.
+유리처럼 비치는 막대 안에 이전·다음 화살표와 슬라이드 수만큼의 점을 놓고, 현재 점은 알약 모양으로 늘립니다. 번호형 `Pagination`과 같은 `totalPages`, `page`, `onPageChange`를 쓰므로 화면 폭에 따라 둘을 바꿔 끼울 수 있습니다.
 
 ```tsx
 import { PaginationBar } from "@umc-product/react"
@@ -78,15 +78,15 @@ useEffect(() => {
 
 ## 모든 변형
 
-피그마 `페이지 네이션`(점 묶음) 변형 9개입니다. 현재 슬라이드 위치마다 하나씩입니다.
+`Pagination Bar/Dots`(점 묶음) 변형 9개입니다. 현재 슬라이드 위치마다 하나씩입니다.
 
 <PaginationBarDotRowAllVariants />
 
-점 하나(`페이지 네이션 버튼`)의 변형 2개입니다. 점은 따로 내보내지 않으므로 그 점이 보이는 `PaginationBar`로 그렸습니다.
+점 하나(`Pagination Bar/Dot`)의 변형 2개입니다. 점은 따로 내보내지 않으므로 그 점이 보이는 `PaginationBar`로 그렸습니다.
 
 <PaginationBarDotAllVariants />
 
-화살표(`페이지네이션 버튼`)의 변형 4개입니다. 왼쪽 Default는 첫 슬라이드의 비활성 모습이고, Hover 칸은 마우스를 올린 상태를 켜 둔 모습입니다.
+화살표(`Pagination Bar/Arrow`)의 변형 4개입니다. 왼쪽 Default는 첫 슬라이드의 비활성 모습이고 Hover 칸은 마우스를 올린 상태를 켜 둔 모습입니다.
 
 <PaginationBarArrowAllVariants />
 
@@ -114,6 +114,6 @@ useEffect(() => {
 ## 알아 둘 점
 
 - 막대 배경은 뒤를 21px 흐리게 비추므로 사진이나 그라데이션 위에 놓아야 유리 느낌이 납니다.
-- 점은 슬라이드 수만큼 늘어납니다. 피그마는 9개까지만 그려져 있어 그보다 많으면 폭이 그만큼 넓어집니다.
-- 화살표 색(`#9ca3a3`, `#f6f7f7`, `#404443`)과 링 색은 3기 토큰에 없는 값이라 컴포넌트 변수로 씁니다.
-- 밝은 배경용 모양은 피그마에 없어 어두운 모양만 있습니다.
+- 점은 슬라이드 수만큼 늘어납니다. 9개까지만 디자인됐고 그보다 많으면 폭이 그만큼 넓어집니다.
+- 화살표 색(`#9ca3a3`, `#f6f7f7`, `#404443`)과 링 색은 디자인 토큰에 없는 값이라 컴포넌트 변수로 씁니다.
+- 밝은 배경용 모양은 없어 어두운 모양만 있습니다.

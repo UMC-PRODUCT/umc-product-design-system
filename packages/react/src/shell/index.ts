@@ -81,3 +81,18 @@ export {
   ErrorPageContainer,
   type ErrorPageContainerProps,
 } from "./error-page-container/ErrorPageContainer.tsx"
+export {
+  Footer,
+  type FooterColumn,
+  type FooterItem,
+  type FooterItemGroup,
+  type FooterMode,
+  type FooterProps,
+  type FooterSocialLink,
+  type FooterSocialPlatform,
+  type FooterVariant,
+} from "./footer/Footer.tsx"
+export {
+  UMC_FOOTER_COLUMNS,
+  UMC_FOOTER_SOCIAL_LINKS,
+} from "./footer/umc-footer-links.ts"

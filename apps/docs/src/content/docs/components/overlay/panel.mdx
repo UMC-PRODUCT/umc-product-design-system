@@ -9,7 +9,7 @@ import {
   PanelStaticPreview,
 } from "../../../../components/react/overlay/PanelExamples.tsx"
 
-피그마 `Web/Panel`을 옮긴 컴포넌트로, 모바일의 [BottomSheet](../bottom-sheet/)가 하는 일을 웹 화면에서 맡습니다. 확인 한 번으로 끝나는 짧은 질문은 [Dialog](../dialog/)로 묻고, 여러 항목을 고르거나 긴 글을 보여 줄 때 Panel을 씁니다. 내부에서는 Base UI Dialog를 씁니다.
+모바일의 [BottomSheet](../bottom-sheet/)가 하는 일을 웹 화면에서 맡습니다. 확인 한 번으로 끝나는 짧은 질문은 [Dialog](../dialog/)로 묻고, 여러 항목을 고르거나 긴 글을 보여 줄 때 Panel을 씁니다. 내부에서는 Base UI Dialog를 씁니다.
 
 ```tsx
 import { BottomSheetActions, Panel, PanelCloseButton } from "@umc-product/react"
@@ -34,7 +34,7 @@ import { BottomSheetActions, Panel, PanelCloseButton } from "@umc-product/react"
 
 ## 외형 미리보기
 
-피그마 예시 화면인 모집 공고 복제를 기본 폭 512px에 고정해 그린 미리보기입니다.
+모집 공고 복제 화면을 기본 폭 512px에 고정해 그린 미리보기입니다.
 
 <PanelStaticPreview client:visible />
 
@@ -50,7 +50,7 @@ Panel은 위에서부터 머리, 본문, 아래쪽 영역으로 나뉩니다.
 | 조작 영역 | `control`              | 고정   | 고른 항목 요약이나 초기화처럼 본문과 함께 바뀌는 조작 |
 | 버튼 영역 | `actions`              | 고정   | `BottomSheetActions`를 넘깁니다                       |
 
-`headSlot`은 패널 위에서 20px, 오른쪽에서 16px 안쪽에 놓이고 제목과는 16px 간격을 둡니다. 닫기 버튼으로 `PanelCloseButton`(피그마 Head Slot의 기본 내용인 24px 닫기 아이콘 버튼)을 넘기면 누를 때 패널이 닫히고 `onOpenChange(false)`가 불립니다. `headSlot`을 생략하면 머리에는 제목과 설명만 그립니다.
+`headSlot`은 패널 위에서 20px, 오른쪽에서 16px 안쪽에 놓이고 제목과는 16px 간격을 둡니다. 닫기 버튼으로 `PanelCloseButton`(24px 닫기 아이콘 버튼)을 넘기면 누를 때 패널이 닫히고 `onOpenChange(false)`가 불립니다. `headSlot`을 생략하면 머리에는 제목과 설명만 그립니다.
 
 `control`과 `actions`를 둘 다 생략하면 아래쪽 영역을 그리지 않습니다. 버튼 영역은 BottomSheet와 같은 `BottomSheetActions`라서 레이아웃 다섯 가지를 그대로 고를 수 있습니다.
 

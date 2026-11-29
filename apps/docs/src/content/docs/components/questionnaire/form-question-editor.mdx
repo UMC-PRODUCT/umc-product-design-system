@@ -13,7 +13,7 @@ import {
   FormQuestionEditorQuestionEnabled,
 } from "../../../../components/react/questionnaire/FormQuestionEditorExamples.tsx"
 
-피그마 `Form/Question Editor`와 `Form/Question`의 편집(Edit) 모드를 구현했습니다. `FormQuestionEditor`는 카드와 왼쪽 강조선, 이동 손잡이, 필수 항목과 삭제 도구를 그리는 틀입니다. 안쪽 질문은 `FormEditableQuestion`이 그립니다. 제목과 설명이 입력 칸이고, 답 칸 자리(`children`)에는 응답자가 보게 될 칸의 미리보기를 넣습니다.
+`FormQuestionEditor`는 카드와 왼쪽 강조선, 이동 손잡이, 필수 항목과 삭제 도구를 그리는 틀입니다. 안쪽 질문은 `FormEditableQuestion`이 그립니다. 제목과 설명이 입력 칸이고 답 칸 자리(`children`)에는 응답자가 보게 될 칸의 미리보기를 넣습니다.
 
 ```tsx
 import {
@@ -70,11 +70,11 @@ import {
 
 ## 필수 항목
 
-"필수 항목" 체크와 제목 뒤 `*` 표시는 같은 `required` 값을 따릅니다. 피그마 설명이 둘을 늘 함께 바꾸라고 해서 값 하나로 묶었습니다. 체크하면 체크박스가 브랜드색으로 바뀌고, `onRequiredChange`가 새 값을 넘깁니다. `onRequiredChange`를 넘기지 않으면 체크박스는 읽기 전용이고, `onDelete`를 넘기지 않으면 삭제 버튼을 그리지 않습니다. 지울 수 없는 공통 질문에 씁니다.
+"필수 항목" 체크와 제목 뒤 `*` 표시는 같은 `required` 값을 따릅니다. 둘은 늘 함께 바뀌므로 값 하나로 묶었습니다. 체크하면 체크박스가 브랜드색으로 바뀌고, `onRequiredChange`가 새 값을 넘깁니다. `onRequiredChange`를 넘기지 않으면 체크박스는 읽기 전용이고 `onDelete`를 넘기지 않으면 삭제 버튼을 그리지 않습니다. 지울 수 없는 공통 질문에 씁니다.
 
 ## 질문 사용 스위치
 
-`questionEnabled`에 값을 넘기면 활성 상태의 도구에 "질문 사용" 스위치가 생깁니다. 넘기지 않으면 스위치가 없습니다. 피그마의 `Show 질문 사용` 속성과 같은 역할입니다. 스위치를 끈 질문을 어떻게 다룰지는 앱이 정합니다. 끈 질문을 흐리게 보이려고 `disabled`를 주면 스위치까지 사라져 다시 켤 수 없습니다. `disabled`는 기간이나 권한 때문에 아무것도 고칠 수 없을 때만 씁니다.
+`questionEnabled`에 값을 넘기면 활성 상태의 도구에 "질문 사용" 스위치가 생깁니다. 넘기지 않으면 스위치가 없습니다. 스위치를 끈 질문을 어떻게 다룰지는 앱이 정합니다. 끈 질문을 흐리게 보이려고 `disabled`를 주면 스위치까지 사라져 다시 켤 수 없습니다. `disabled`는 기간이나 권한 때문에 아무것도 고칠 수 없을 때만 씁니다.
 
 <FormQuestionEditorQuestionEnabled client:visible />
 
@@ -143,14 +143,14 @@ function SortableQuestion({ question }: { question: Question }) {
 
 `FormEditableQuestion`은 [FormQuestion](../form-question/)의 편집 모드 짝입니다. 머리 모양은 같고 제목과 설명이 입력 칸입니다.
 
-- 제목이 비어 있으면 번호가 연한 청록으로 바뀝니다. 피그마의 Empty 상태입니다.
+- 제목이 비어 있으면 번호가 연한 청록으로 바뀝니다.
 - 입력 칸의 이름은 기본으로 "질문 제목", "질문 설명"입니다. 질문이 여럿이면 `titleProps`와 `descriptionProps`에 번호를 넣은 `aria-label`을 넘겨 주세요.
 - 답 칸 미리보기로 글 질문에는 `TextArea`를 `readOnly`로 넣습니다. 선택 질문에는 [FormChoiceListEditor](../form-choice-list-editor/)를, 첨부 질문에는 [FormAttachmentField](../form-attachment-field/)를 `preview`로 넣습니다.
 - 선택 목록을 넣은 질문은 제목과 답 사이가 16px, 나머지는 12px입니다.
 
 ## 모든 변형
 
-피그마 `Form/Question Editor` 변형 4개와 `Form/Question`의 편집 모드 변형 10개를 그렸습니다. 응답과 읽기 전용 변형은 [FormQuestion](../form-question/#모든-변형)에 있습니다.
+`Form/Question Editor` 변형 4개와 `Form/Question`의 편집 모드 변형 10개를 모두 그렸습니다. 응답과 읽기 전용 변형은 [FormQuestion](../form-question/#모든-변형)에 있습니다.
 
 <FormQuestionEditorAllVariants />
 
@@ -195,6 +195,6 @@ function SortableQuestion({ question }: { question: Question }) {
 
 ## 알아 둘 점
 
-- 손잡이 색(#D9D9D9, #BFBFBF)과 기본 상태의 아래 여백 38px은 3기 변수에 없어 피그마 값을 그대로 썼습니다.
-- 피그마는 편집 화면을 900px 폭으로만 그렸습니다. 좁은 화면에서는 긴 제목과 보기가 한 줄 입력 칸 안에서 잘리고, 칸 안에서 가로로 움직여 읽습니다.
-- 피그마 기본 상태에는 손잡이 자리가 없고 위 여백이 32px입니다. 코드는 늘 손잡이 자리를 비워 두어, 상태가 바뀌어도 질문이 같은 자리에 있습니다. 질문의 위치는 피그마와 같습니다.
+- 손잡이 색(#D9D9D9, #BFBFBF)과 기본 상태의 아래 여백 38px은 디자인 토큰에 없는 값이라 그대로 씁니다.
+- 좁은 화면에서는 긴 제목과 보기가 한 줄 입력 칸 안에서 잘리고, 칸 안에서 가로로 움직여 읽습니다.
+- 코드는 늘 손잡이 자리를 비워 두어, 상태가 바뀌어도 질문이 같은 자리에 있습니다.

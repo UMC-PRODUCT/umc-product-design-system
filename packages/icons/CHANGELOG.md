@@ -1,5 +1,9 @@
 # @umc-product/icons
 
+## 0.15.0 (2026-11-29)
+
+No changes in this release.
+
 ## 0.14.2 (2026-11-09)
 
 No changes in this release.
@@ -52,19 +56,19 @@ No changes in this release.
 
 ### Minor Changes
 
-- b0b4317: `UmcSymbolLogo`를 추가합니다. 피그마 `Logo`의 `Type=도형 마크`(140:44)로, `UmcLogo`처럼 `height`를 받고 `currentColor`로 칠합니다. 피그마가 두 로고를 `Logo` 한 세트로 묶어서 `logoCatalog`의 `UmcLogo` 피그마 이름이 `Logo (Type=워터마크)`로 바뀌었습니다. 그림과 컴포넌트 이름은 그대로입니다.
+- b0b4317: `UmcSymbolLogo`를 추가합니다. 디자인 `Logo`의 `Type=도형 마크`(140:44)로, `UmcLogo`처럼 `height`를 받고 `currentColor`로 칠합니다. 디자인에서 두 로고를 `Logo` 한 세트로 묶어서 `logoCatalog`의 `UmcLogo` 디자인 이름이 `Logo (Type=워터마크)`로 바뀌었습니다. 그림과 컴포넌트 이름은 그대로입니다.
 
 ## 0.6.0 (2026-10-20)
 
 ### Minor Changes
 
-- ab5413a: 아이콘 `TextLineIcon`을 더합니다. 피그마 `Icon/Text_Line`을 옮긴 가로줄 두 개 아이콘입니다. 다른 아이콘처럼 굵기 세 가지(thin, regular, fill)를 `weight`로 고르고, 기본 굵기는 regular입니다.
+- ab5413a: 아이콘 `TextLineIcon`을 더합니다. 가로줄 두 개 아이콘입니다. 다른 아이콘처럼 굵기 세 가지(thin, regular, fill)를 `weight`로 고르고, 기본 굵기는 regular입니다.
 
 ## 0.5.0 (2026-10-18)
 
 ### Minor Changes
 
-- 08a21f3: 픽토그램 `BlankDocumentPictogram`을 더합니다. 피그마 `Pictogram/Blank Document`를 옮긴 빈 문서 그림입니다. 다른 픽토그램처럼 `currentColor`로 그리고, 기본 색은 TealGrey-300(`#cccccc`)입니다.
+- 08a21f3: 픽토그램 `BlankDocumentPictogram`을 더합니다. 빈 문서 그림입니다. 다른 픽토그램처럼 `currentColor`로 그리고, 기본 색은 TealGrey-300(`#cccccc`)입니다.
 
 ## 0.4.0 (2026-10-17)
 
@@ -76,9 +80,9 @@ No changes in this release.
 
 ### Patch Changes
 
-- 53776ec: **화면 변화** `ResetIcon`의 화살표가 시계 방향에서 시계 반대 방향으로 바뀝니다(Thin, Regular, Fill 모두). 피그마가 되돌리기 뜻에 맞게 그림을 바꿨습니다.
+- 53776ec: **화면 변화** `ResetIcon`의 화살표가 시계 방향에서 시계 반대 방향으로 바뀝니다(Thin, Regular, Fill 모두). 디자인에서 되돌리기 뜻에 맞게 그림을 바꿨습니다.
 
-  **화면 변화** `LocationIcon` Fill의 피그마 프레임이 19×24.51에서 24×24로 바로잡혀, 비율을 지켜 줄여 넣던 보정을 뺐습니다. 같은 `size`에서 Regular, Thin과 같은 크기로 보입니다.
+  **화면 변화** `LocationIcon` Fill의 디자인 프레임이 19×24.51에서 24×24로 바로잡혀, 비율을 지켜 줄여 넣던 보정을 뺐습니다. 같은 `size`에서 Regular, Thin과 같은 크기로 보입니다.
 
 ## 0.2.0 (2026-10-13)
 
@@ -94,6 +98,6 @@ No changes in this release.
 
 - fa621e0: 첫 배포입니다.
 
-  - `@umc-product/design-tokens`: 피그마 3기 변수를 옮긴 토큰입니다. 컬러(semantic 152, primitive 78), 텍스트 스타일 48, 그림자 5, spacing 44, radius 17, 그리드와 레이아웃을 CSS 변수, Tailwind v4 유틸리티, vanilla-extract 객체로 냅니다. `tailwind.css`는 Tailwind 기본 팔레트를 지웁니다.
+  - `@umc-product/design-tokens`: 디자인 변수를 옮긴 토큰입니다. 컬러(semantic 152, primitive 78), 텍스트 스타일 48, 그림자 5, spacing 44, radius 17, 그리드와 레이아웃을 CSS 변수, Tailwind v4 유틸리티, vanilla-extract 객체로 냅니다. `tailwind.css`는 Tailwind 기본 팔레트를 지웁니다.
   - `@umc-product/icons`: 아이콘 65종(thin, regular, fill), 픽토그램 11종, UMC 로고입니다.
   - `@umc-product/react`: Base UI 기반 컴포넌트 47종입니다(버튼 2, 폼 입력 11, 선택 10, 표시 9, 오버레이와 피드백 6, 앱 셸 9).
