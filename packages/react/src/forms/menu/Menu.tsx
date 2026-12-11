@@ -68,6 +68,10 @@ export function Menu({
   const supportsLeadingIcon = LEADING_ICON_SIZES.has(size)
   const menuItems = items.map((item, index) => {
     const leadingIcon = supportsLeadingIcon ? item.leadingIcon : undefined
+    const hasLeadingIcon =
+      leadingIcon !== undefined &&
+      leadingIcon !== null &&
+      typeof leadingIcon !== "boolean"
     return (
       <BaseUIMenu.Item
         key={index}
@@ -76,9 +80,9 @@ export function Menu({
         className="umc-dropdown-item"
         data-size={size}
         data-layout={layout}
-        data-leading-icon={presence(leadingIcon !== undefined)}
+        data-leading-icon={presence(hasLeadingIcon)}
       >
-        {leadingIcon !== undefined && (
+        {hasLeadingIcon && (
           <span className="umc-dropdown-item__leading-icon" aria-hidden="true">
             {leadingIcon}
           </span>

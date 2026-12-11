@@ -183,4 +183,24 @@ describe("Menu", () => {
     await screen.findByRole("menuitem", { name: "저장" })
     expect(screen.queryByTestId("icon")).toBeNull()
   })
+
+  it("leadingIcon이 null이나 false이면 아이콘 칸을 만들지 않는다", async () => {
+    const user = userEvent.setup()
+    render(
+      <Menu
+        trigger={<button>메뉴</button>}
+        size="md"
+        items={[
+          { label: "저장", leadingIcon: null },
+          { label: "공유", leadingIcon: false },
+        ]}
+      />,
+    )
+    await user.click(screen.getByText("메뉴"))
+    for (const name of ["저장", "공유"]) {
+      const item = await screen.findByRole("menuitem", { name })
+      expect(item).not.toHaveAttribute("data-leading-icon")
+      expect(item.querySelector(".umc-dropdown-item__leading-icon")).toBeNull()
+    }
+  })
 })
