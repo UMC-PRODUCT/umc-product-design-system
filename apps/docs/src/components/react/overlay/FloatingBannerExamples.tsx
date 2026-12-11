@@ -30,7 +30,7 @@ const ACTION_STYLES: Readonly<Record<string, FloatingBannerActionStyle>> = {
   Tertiary: "tertiary",
 }
 
-function SlotPlaceholder() {
+function renderSlotPlaceholder() {
   return (
     <div
       aria-hidden="true"
@@ -51,7 +51,7 @@ function BannerOfStyle({
       description={DESCRIPTION}
       confirmLabel={CONFIRM_LABEL}
     >
-      <SlotPlaceholder />
+      {renderSlotPlaceholder()}
     </FloatingBanner>
   ) : (
     <FloatingBanner
@@ -61,7 +61,7 @@ function BannerOfStyle({
       confirmLabel={CONFIRM_LABEL}
       cancelLabel={CANCEL_LABEL}
     >
-      <SlotPlaceholder />
+      {renderSlotPlaceholder()}
     </FloatingBanner>
   )
 }
