@@ -3,6 +3,8 @@
 import { Menu as BaseUIMenu } from "@base-ui/react"
 import type { ReactElement, ReactNode } from "react"
 
+import { rendersSomething } from "../../internal/renders-something.ts"
+
 export type MenuItemDef = {
   label: ReactNode
   caption?: ReactNode
@@ -68,10 +70,7 @@ export function Menu({
   const supportsLeadingIcon = LEADING_ICON_SIZES.has(size)
   const menuItems = items.map((item, index) => {
     const leadingIcon = supportsLeadingIcon ? item.leadingIcon : undefined
-    const hasLeadingIcon =
-      leadingIcon !== undefined &&
-      leadingIcon !== null &&
-      typeof leadingIcon !== "boolean"
+    const hasLeadingIcon = rendersSomething(leadingIcon)
     return (
       <BaseUIMenu.Item
         key={index}

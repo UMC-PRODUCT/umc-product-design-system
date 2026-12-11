@@ -130,14 +130,15 @@ describe("Fab", () => {
     expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false")
   })
 
-  it("icon이 null이나 false이면 아이콘 칸을 만들지 않는다", () => {
+  it("icon이 null, false, 빈 문자열이면 아이콘 칸을 만들지 않는다", () => {
     render(
       <>
         <Fab icon={null}>저장</Fab>
         <Fab icon={false}>공유</Fab>
+        <Fab icon="">복제</Fab>
       </>,
     )
-    for (const name of ["저장", "공유"]) {
+    for (const name of ["저장", "공유", "복제"]) {
       const button = screen.getByRole("button", { name })
       expect(button).not.toHaveAttribute("data-leading-icon")
       expect(button.querySelector(".umc-fab__icon")).toBeNull()

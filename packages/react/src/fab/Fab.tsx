@@ -3,6 +3,7 @@ import type { ComponentPropsWithRef, ReactNode } from "react"
 
 import type { AccessibleName } from "../internal/accessible-name.ts"
 import { cx } from "../internal/cx.ts"
+import { rendersSomething } from "../internal/renders-something.ts"
 
 export type FabColor = "white" | "primary"
 
@@ -72,8 +73,7 @@ export function Fab({
   ...props
 }: FabProps) {
   const hasLabel = children !== undefined
-  const hasIcon =
-    icon !== undefined && icon !== null && typeof icon !== "boolean"
+  const hasIcon = rendersSomething(icon)
   const iconOnly = expanded === true || !hasLabel
   const visibleIcon = expanded ? <CloseIcon /> : hasIcon ? icon : undefined
 
