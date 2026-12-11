@@ -98,11 +98,37 @@
       "nodeId": "3060:95765",
       "kind": "icon",
       "componentName": "Icon/Calendar",
-      "variantName": "Weight=Fill",
+      "variantName": "Weight=Thin",
       "files": [
         {
           "file": "svg/3060-95765.svg",
-          "sha256": "8956b60ebaef40f44db52c8354726fc0892ae9616353ef100b6a413fd55d703c"
+          "sha256": "392aac82528802721ae215176dce1eaee0f5612ab91d1ffa01610ac0645fc5b4"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6704:28806",
+      "kind": "icon",
+      "componentName": "Icon/Calendar",
+      "variantName": "Weight=Regular",
+      "files": [
+        {
+          "file": "svg/6704-28806.svg",
+          "sha256": "31fcc34b3531fe17642191365f8b274032dbceb842e733101ff06a68fc18a0ac"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6704:28820",
+      "kind": "icon",
+      "componentName": "Icon/Calendar",
+      "variantName": "Weight=fill",
+      "files": [
+        {
+          "file": "svg/6704-28820.svg",
+          "sha256": "f5eea703c4baa46a337c93f4eba0f4643221604e06ebf44281c81c5a8c33649d"
         }
       ],
       "status": "ok"

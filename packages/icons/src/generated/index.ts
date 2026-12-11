@@ -166,7 +166,7 @@ export const iconCatalog = [
   { name: "AddCircleIcon", figmaName: "Icon/Add/Circle", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: AddCircleIcon },
   { name: "AddIcon", figmaName: "Icon/Add", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: AddIcon },
   { name: "BoldIcon", figmaName: "Icon/Bold", defaultWeight: "fill", weights: ["fill"], component: BoldIcon },
-  { name: "CalendarIcon", figmaName: "Icon/Calendar", defaultWeight: "fill", weights: ["fill"], component: CalendarIcon },
+  { name: "CalendarIcon", figmaName: "Icon/Calendar", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: CalendarIcon },
   { name: "CameraIcon", figmaName: "Icon/Camera", defaultWeight: "fill", weights: ["fill"], component: CameraIcon },
   { name: "ChatBubbleDotsIcon", figmaName: "Icon/ChatBubbleDots", defaultWeight: "regular", weights: ["regular", "fill"], component: ChatBubbleDotsIcon },
   { name: "ChatbubblesIcon", figmaName: "Icon/Chatbubbles", defaultWeight: "fill", weights: ["fill"], component: ChatbubblesIcon },
