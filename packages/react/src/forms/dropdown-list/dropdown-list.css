@@ -113,6 +113,51 @@
     color: var(--umc-color-icon-brand-strong-600);
   }
 
+  .umc-dropdown-item[data-leading-icon] {
+    --umc-dropdown-item-leading-icon-size: 16px;
+
+    justify-content: flex-start;
+    gap: var(--umc-spacing-gap-6);
+    padding-inline-start: var(--umc-spacing-padding-12);
+  }
+
+  .umc-dropdown-item__leading-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    color: var(--umc-color-icon-neutral-stronger-700);
+  }
+
+  .umc-dropdown-item__leading-icon > svg {
+    width: var(--umc-dropdown-item-leading-icon-size);
+    height: var(--umc-dropdown-item-leading-icon-size);
+  }
+
+  .umc-dropdown-item[data-size="md"] .umc-dropdown-item__leading-icon {
+    align-self: flex-start;
+    height: 22px;
+  }
+
+  .umc-dropdown-item[data-size="md"][data-leading-icon]:not(
+      :has(.umc-dropdown-item__caption)
+    )
+    .umc-dropdown-item__leading-icon {
+    align-self: center;
+  }
+
+  .umc-dropdown-item[data-leading-icon] .umc-dropdown-item__content {
+    flex: 1 1 auto;
+  }
+
+  .umc-dropdown-item:is([data-selected], [data-checked])
+    .umc-dropdown-item__leading-icon {
+    color: var(--umc-color-icon-brand-medium-500);
+  }
+
+  .umc-dropdown-item[data-disabled] .umc-dropdown-item__leading-icon {
+    color: var(--umc-color-icon-disabled);
+  }
+
   .umc-dropdown-item[data-layout="inline"] {
     --umc-dropdown-item-active-shadow-color: #d3d8d81a;
     --umc-dropdown-item-inline-caption-font-size: 10px;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { CopyIcon, EditIcon, TrashIcon } from "@umc-product/icons"
 import { Button, Menu } from "@umc-product/react"
 import { fn, userEvent, within } from "storybook/test"
 
@@ -58,6 +59,27 @@ export const InlineCaption: Story = {
       { label: "CSV", caption: ".csv", onClick: fn() },
       { label: "엑셀", caption: ".xlsx", onClick: fn() },
       { label: "PDF", caption: ".pdf", onClick: fn(), disabled: true },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole("button"))
+    await userEvent.keyboard("{ArrowDown}")
+  },
+}
+
+export const LeadingIcon: Story = {
+  tags: ["!autodocs"],
+  args: {
+    size: "md",
+    items: [
+      { label: "수정", leadingIcon: <EditIcon />, onClick: fn() },
+      { label: "복제", leadingIcon: <CopyIcon />, onClick: fn() },
+      {
+        label: "삭제",
+        leadingIcon: <TrashIcon />,
+        onClick: fn(),
+        disabled: true,
+      },
     ],
   },
   play: async ({ canvasElement }) => {

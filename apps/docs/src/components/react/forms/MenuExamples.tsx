@@ -1,5 +1,6 @@
 "use client"
 
+import { CopyIcon, EditIcon, ShareIcon, TrashIcon } from "@umc-product/icons"
 import { Button, Menu, Select, type SelectProps } from "@umc-product/react"
 import { useState } from "react"
 
@@ -103,6 +104,34 @@ export function MenuInline() {
   )
 }
 
+export function MenuLeadingIcon() {
+  return (
+    <div className="umc-example" data-spec-id="menu-item-leading-icon">
+      {(["sm", "md"] as const).map((size) => (
+        <Menu
+          key={size}
+          size={size}
+          trigger={
+            <Button variant="weak" color="neutral" size="sm">
+              {size}
+            </Button>
+          }
+          items={[
+            { label: "수정", leadingIcon: <EditIcon /> },
+            { label: "복제", leadingIcon: <CopyIcon /> },
+            { label: "공유", caption: "링크 복사", leadingIcon: <ShareIcon /> },
+            {
+              label: "삭제(준비 중)",
+              leadingIcon: <TrashIcon />,
+              disabled: true,
+            },
+          ]}
+        />
+      ))}
+    </div>
+  )
+}
+
 export function MenuAlign() {
   return (
     <div className="umc-example justify-between">
@@ -124,7 +153,6 @@ export function MenuAlign() {
 }
 
 const ITEM_SIZES = { Xs: "xs", Sm: "sm", Md: "md" } as const
-const ITEM_LAYOUTS = { Default: "default", Inline: "inline" } as const
 const LIST_SIZES = { Sm: "sm", Md: "md" } as const
 
 type ItemSize = (typeof ITEM_SIZES)[keyof typeof ITEM_SIZES]
@@ -175,17 +203,27 @@ export function MenuListAllVariants() {
 
 const disabledFlag = (disabled: boolean) => (disabled ? true : undefined)
 
-const menuItemCodeOf = (size: ItemSize, disabled: boolean) =>
+const captionOf = (caption: boolean) => (caption ? ITEM_CAPTION : undefined)
+
+const menuItemCodeOf = (size: ItemSize, disabled: boolean, caption: boolean) =>
   componentCodeOf(Menu, {
     size,
     trigger: CODE_PLACEHOLDER,
-    items: [{ label: ITEM_LABEL, disabled: disabledFlag(disabled) }],
+    items: [
+      {
+        label: ITEM_LABEL,
+        caption: captionOf(caption),
+        disabled: disabledFlag(disabled),
+      },
+    ],
   })
 
-const selectedItemCodeOf = (size: ItemSize) =>
+const selectedItemCodeOf = (size: ItemSize, caption: boolean) =>
   componentCodeOf(Select, {
     itemSize: size,
-    options: [{ value: ITEM_VALUE, label: ITEM_LABEL }],
+    options: [
+      { value: ITEM_VALUE, label: ITEM_LABEL, caption: captionOf(caption) },
+    ],
     value: ITEM_VALUE,
   })
 
@@ -214,6 +252,7 @@ const inlineSelectedItemCodeOf = () =>
 type ItemPreviewProps = {
   size: ItemSize
   state: string | undefined
+  caption: boolean
 }
 
 const itemStateAttributes = (state: string | undefined) => ({
@@ -222,11 +261,15 @@ const itemStateAttributes = (state: string | undefined) => ({
   "data-disabled": presence(state === "Disabled"),
 })
 
-function DefaultDropdownItemPreview({ size, state }: ItemPreviewProps) {
+function DefaultDropdownItemPreview({
+  size,
+  state,
+  caption,
+}: ItemPreviewProps) {
   const code =
     state === "Selected"
-      ? selectedItemCodeOf(size)
-      : menuItemCodeOf(size, state === "Disabled")
+      ? selectedItemCodeOf(size, caption)
+      : menuItemCodeOf(size, state === "Disabled", caption)
   return (
     <div className="umc-dropdown-list w-[160px]" {...codeAttributeOf(code)}>
       <div
@@ -235,7 +278,12 @@ function DefaultDropdownItemPreview({ size, state }: ItemPreviewProps) {
         data-layout="default"
         {...itemStateAttributes(state)}
       >
-        <span className="umc-dropdown-item__content">{ITEM_LABEL}</span>
+        <span className="umc-dropdown-item__content">
+          {ITEM_LABEL}
+          {caption && (
+            <span className="umc-dropdown-item__caption">{ITEM_CAPTION}</span>
+          )}
+        </span>
         {state === "Selected" && (
           <span className="umc-dropdown-item__indicator">
             <LegacyCheckGlyph />
@@ -277,8 +325,9 @@ function DropdownItemPreview({ variant }: { variant: FigmaVariant }) {
   const props: ItemPreviewProps = {
     size: lookup(ITEM_SIZES, variant, "Size"),
     state: variant.props["State"],
+    caption: variant.props["Type"] === "Caption",
   }
-  return lookup(ITEM_LAYOUTS, variant, "Layout") === "inline" ? (
+  return props.caption && props.size === "xs" ? (
     <InlineDropdownItemPreview {...props} />
   ) : (
     <DefaultDropdownItemPreview {...props} />
@@ -289,11 +338,11 @@ export function DropdownItemAllVariants() {
   return (
     <VariantGrid
       set="dropdown-item"
-      sections={["Layout"]}
+      sections={["Type"]}
       rows={["State"]}
       columns={["Size"]}
       order={{
-        Layout: ["Default", "Inline"],
+        Type: ["Default", "Caption"],
         State: ["Default", "Hover", "Selected", "Disabled"],
         Size: ["Xs", "Sm", "Md"],
       }}
