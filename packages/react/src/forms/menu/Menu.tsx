@@ -3,11 +3,14 @@
 import { Menu as BaseUIMenu } from "@base-ui/react"
 import type { ReactElement, ReactNode } from "react"
 
+import { rendersSomething } from "../../internal/renders-something.ts"
+
 export type MenuItemDef = {
   label: ReactNode
   caption?: ReactNode
   onClick?: () => void
   disabled?: boolean
+  leadingIcon?: ReactNode
 }
 
 type MenuLayoutProps =
@@ -25,6 +28,11 @@ export type MenuProps = MenuLayoutProps & {
 type MenuItemContentProps = {
   item: Pick<MenuItemDef, "label" | "caption">
 }
+
+const LEADING_ICON_SIZES: ReadonlySet<MenuProps["size"]> = new Set(["sm", "md"])
+
+const presence = (condition: boolean): "" | undefined =>
+  condition ? "" : undefined
 
 function DefaultMenuItemContent({ item }: MenuItemContentProps) {
   return (
@@ -59,18 +67,29 @@ export function Menu({
 }: MenuProps) {
   const ItemContent =
     layout === "inline" ? InlineMenuItemContent : DefaultMenuItemContent
-  const menuItems = items.map((item, index) => (
-    <BaseUIMenu.Item
-      key={index}
-      disabled={item.disabled}
-      onClick={item.onClick}
-      className="umc-dropdown-item"
-      data-size={size}
-      data-layout={layout}
-    >
-      <ItemContent item={item} />
-    </BaseUIMenu.Item>
-  ))
+  const supportsLeadingIcon = LEADING_ICON_SIZES.has(size)
+  const menuItems = items.map((item, index) => {
+    const leadingIcon = supportsLeadingIcon ? item.leadingIcon : undefined
+    const hasLeadingIcon = rendersSomething(leadingIcon)
+    return (
+      <BaseUIMenu.Item
+        key={index}
+        disabled={item.disabled}
+        onClick={item.onClick}
+        className="umc-dropdown-item"
+        data-size={size}
+        data-layout={layout}
+        data-leading-icon={presence(hasLeadingIcon)}
+      >
+        {hasLeadingIcon && (
+          <span className="umc-dropdown-item__leading-icon" aria-hidden="true">
+            {leadingIcon}
+          </span>
+        )}
+        <ItemContent item={item} />
+      </BaseUIMenu.Item>
+    )
+  })
 
   return (
     <BaseUIMenu.Root>

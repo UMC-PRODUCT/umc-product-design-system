@@ -10,6 +10,15 @@ const FIGMA_ICON = `<svg preserveAspectRatio="none" overflow="visible" style="di
 </g>
 </svg>`
 
+const MASKED_STROKE_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon/Bookmark">
+<mask id="stroke0_0_6" fill="white">
+<path d="M5 5H19V21Z"/>
+</mask>
+<path d="M5 5H19V21Z" stroke-width="3.2" stroke="#3F4141" mask="url(#stroke0_0_6)"/>
+</g>
+</svg>`
+
 const CLIPPED_PICTOGRAM = `<svg preserveAspectRatio="none" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Pictogram/GraduationCap" clip-path="url(#clip0_0_8)">
 <path id="Union" d="M24 16.6Z" fill="#02746C"/>
@@ -84,6 +93,19 @@ describe("transformSvg", () => {
     expect(jsx).toContain('clipPath="url(#half-thin-clip0_0_9)"')
     expect(jsx).toContain('<clipPath id="half-thin-clip0_0_9">')
     expect(jsx).toContain('fill="white"')
+  })
+
+  it("mask 요소의 색은 그림이 아니라 가림 값이라 그대로 둔다", () => {
+    const result = transformSvg(parseSvg(MASKED_STROKE_ICON), {
+      idPrefix: "bookmark-regular",
+      mapColor: () => ({ style: "var(--umc-color-white)" }),
+    })
+    const jsx = renderJsx(result.children)
+    expect(jsx).toContain(
+      '<mask id="bookmark-regular-stroke0_0_6" fill="white">',
+    )
+    expect(jsx).toContain('mask="url(#bookmark-regular-stroke0_0_6)"')
+    expect(result.colors).toEqual(["#3f4141"])
   })
 
   it("색 치환 결과가 style이면 style 객체로 렌더한다", () => {

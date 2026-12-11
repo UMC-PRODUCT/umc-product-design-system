@@ -8,12 +8,13 @@ import {
   MenuAlign,
   MenuDefault,
   MenuInline,
+  MenuLeadingIcon,
   MenuListAllVariants,
   MenuSizes,
   MenuWithTitle,
 } from "../../../../components/react/forms/MenuExamples.tsx"
 
-목록 항목은 `Menu Item/Text Only`입니다. `Select`가 값을 고르는 목록이라면 `Menu`는 수정, 삭제 같은 동작을 고릅니다. 고른 상태를 남기지 않으므로 체크 표시가 없습니다.
+목록 항목은 `Menu Item`입니다. `Select`가 값을 고르는 목록이라면 `Menu`는 수정, 삭제 같은 동작을 고릅니다. 고른 상태를 남기지 않으므로 체크 표시가 없습니다.
 
 ```tsx
 import { Button, Menu } from "@umc-product/react"
@@ -51,6 +52,16 @@ import { Button, Menu } from "@umc-product/react"
 
 <MenuInline client:visible />
 
+## 앞 아이콘
+
+항목에 `leadingIcon`을 넘기면 레이블 앞에 16px 아이콘이 붙습니다. 동작을 아이콘으로 한 번 더 알려 줄 때 씁니다. 아이콘 색은 항목 상태를 따라 기본은 진한 회색, 고른 항목은 브랜드 색, 비활성 항목은 옅은 회색이 됩니다. 화면 낭독기는 아이콘을 건너뛰고 레이블만 읽습니다.
+
+- `size="sm"`과 `size="md"`에서만 그립니다. `size="xs"`에서는 넘겨도 그리지 않습니다.
+- 캡션이 있는 Md 항목은 아이콘을 레이블 줄에 맞춥니다.
+- 한 목록 안에서는 모든 항목에 아이콘을 주거나 모두 빼야 레이블 시작 위치가 맞습니다.
+
+<MenuLeadingIcon client:visible />
+
 ## 정렬
 
 `align`은 목록을 버튼의 어느 끝에 맞출지 정합니다. 기본값 `"start"`는 버튼 왼쪽 끝에 맞춰 오른쪽으로 펼치고, `"end"`는 버튼 오른쪽 끝에 맞춰 왼쪽으로 펼칩니다. 카드나 표 행의 오른쪽 끝 버튼처럼 목록이 버튼 오른쪽 끝을 넘으면 안 될 때 `"end"`를 씁니다. 화면 가장자리에 자리가 모자라면 어느 값이든 반대쪽 끝에 맞춰 열립니다.
@@ -59,7 +70,7 @@ import { Button, Menu } from "@umc-product/react"
 
 ## 모든 변형
 
-`Menu List` 변형 2개와 `Menu Item/Text Only` 변형 16개를 그렸습니다. 목록은 열려 있을 때만 보이므로 펼친 모습을 고정해 그렸습니다. 항목은 Select 목록과 헤더 프로필 메뉴의 기수 목록도 같이 씁니다. Selected 칸의 코드는 고른 상태를 남기는 Select로 보여 줍니다. 칸에 마우스를 올리면 코드가 보입니다. hover와 포커스 같은 상태는 켜 둔 모습입니다.
+`Menu List` 변형 2개와 `Menu Item` 변형 20개를 그렸습니다. 표의 `Type=Caption`은 Md에서 레이블 아래 캡션, Xs에서 같은 줄 오른쪽 캡션(`layout="inline"`)입니다. 목록은 열려 있을 때만 보이므로 펼친 모습을 고정해 그렸습니다. 항목은 Select 목록과 헤더 프로필 메뉴의 기수 목록도 같이 씁니다. Selected 칸의 코드는 고른 상태를 남기는 Select로 보여 줍니다. 칸에 마우스를 올리면 코드가 보입니다. hover와 포커스 같은 상태는 켜 둔 모습입니다.
 
 <MenuListAllVariants />
 
@@ -67,15 +78,15 @@ import { Button, Menu } from "@umc-product/react"
 
 ## props
 
-| prop      | 타입                    | 기본값      | 설명                                      |
-| --------- | ----------------------- | ----------- | ----------------------------------------- |
-| `trigger` | `ReactElement`          | 없음        | 목록을 여는 요소. 버튼 요소여야 함        |
-| `items`   | `MenuItemDef[]`         | 없음        | `label`, `caption`, `onClick`, `disabled` |
-| `title`   | `ReactNode`             | 없음        | 항목 위에 두는 타이틀                     |
-| `size`    | `"xs" \| "sm" \| "md"`  | `"sm"`      | 항목 크기와 목록 최소 폭                  |
-| `layout`  | `"default" \| "inline"` | `"default"` | 캡션 자리. `inline`은 `size="xs"`에서만   |
-| `align`   | `"start" \| "end"`      | `"start"`   | 목록을 맞출 버튼 끝. `end`는 오른쪽 끝    |
+| prop      | 타입                    | 기본값      | 설명                                                     |
+| --------- | ----------------------- | ----------- | -------------------------------------------------------- |
+| `trigger` | `ReactElement`          | 없음        | 목록을 여는 요소. 버튼 요소여야 함                       |
+| `items`   | `MenuItemDef[]`         | 없음        | `label`, `caption`, `leadingIcon`, `onClick`, `disabled` |
+| `title`   | `ReactNode`             | 없음        | 항목 위에 두는 타이틀                                    |
+| `size`    | `"xs" \| "sm" \| "md"`  | `"sm"`      | 항목 크기와 목록 최소 폭                                 |
+| `layout`  | `"default" \| "inline"` | `"default"` | 캡션 자리. `inline`은 `size="xs"`에서만                  |
+| `align`   | `"start" \| "end"`      | `"start"`   | 목록을 맞출 버튼 끝. `end`는 오른쪽 끝                   |
 
 ## 알아 둘 점
 
-- 삭제처럼 위험한 동작을 구분하는 항목 스타일과 항목 아이콘은 아직 없습니다.
+- 삭제처럼 위험한 동작을 구분하는 항목 스타일은 아직 없습니다.

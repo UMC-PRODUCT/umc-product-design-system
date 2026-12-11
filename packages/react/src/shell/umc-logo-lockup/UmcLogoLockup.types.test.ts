@@ -3,9 +3,12 @@ import { describe, expectTypeOf, it } from "vitest"
 import { type UmcLogoLockupProps } from "./UmcLogoLockup.tsx"
 
 describe("UmcLogoLockupProps", () => {
-  it("operation과 activity는 generation이 있어야 한다", () => {
+  it("operation, activity, recruiting은 generation이 있어야 한다", () => {
     expectTypeOf<{
       context: "operation"
+    }>().not.toMatchTypeOf<UmcLogoLockupProps>()
+    expectTypeOf<{
+      context: "recruiting"
     }>().not.toMatchTypeOf<UmcLogoLockupProps>()
     expectTypeOf<{
       context: "activity"

@@ -15,6 +15,7 @@ export function UmcLogoLockupPreview() {
         <UmcLogoLockup context="operation" generation={11} />
       </span>
       <UmcLogoLockup context="activity" generation={11} />
+      <UmcLogoLockup context="recruiting" generation={11} />
       <UmcLogoLockup context="product-tech" />
     </div>
   )

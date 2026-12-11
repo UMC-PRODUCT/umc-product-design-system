@@ -3,7 +3,7 @@ import type { ComponentPropsWithRef } from "react"
 
 import { cx } from "../../internal/cx.ts"
 
-type GenerationContext = "operation" | "activity"
+type GenerationContext = "operation" | "activity" | "recruiting"
 
 export type UmcLogoLockupContextProps =
   | { context?: "main" | "product-tech"; generation?: never }
@@ -17,6 +17,7 @@ type LockupLabel = { title: string; subtitle?: string }
 const GENERATION_CONTEXT_TITLES: Readonly<Record<GenerationContext, string>> = {
   operation: "Operation",
   activity: "Activity",
+  recruiting: "Recruiting",
 }
 
 const ORDINAL_SUFFIXES: Readonly<Record<Intl.LDMLPluralRule, string>> = {
@@ -41,6 +42,7 @@ const labelOf = (props: UmcLogoLockupContextProps): LockupLabel | undefined => {
   switch (props.context) {
     case "operation":
     case "activity":
+    case "recruiting":
       return {
         title: GENERATION_CONTEXT_TITLES[props.context],
         subtitle: isGeneration(props.generation)

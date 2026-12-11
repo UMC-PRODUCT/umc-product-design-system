@@ -121,7 +121,7 @@ export const parseVariant = (variantName: string): Map<string, string> =>
 
 const nameWords = (componentName: string): string[] =>
   componentName
-    .replace(/^(Icon|Pictogram|Logo)[/_]/, "")
+    .replace(/^(Icon|Pictogram|Logo)[/_]/i, "")
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .split(/[\s/_-]+/)
     .filter(Boolean)

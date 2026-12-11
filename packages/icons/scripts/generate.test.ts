@@ -32,6 +32,7 @@ describe("toComponentName", () => {
       "NotificationOffIcon",
     )
     expect(toComponentName("Icon/ThumbsUp", "Icon")).toBe("ThumbsUpIcon")
+    expect(toComponentName("icon/Star", "Icon")).toBe("StarIcon")
     expect(toComponentName("Pictogram/Under-construction", "Pictogram")).toBe(
       "UnderConstructionPictogram",
     )
