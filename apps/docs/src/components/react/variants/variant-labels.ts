@@ -8,7 +8,7 @@ const SET_NAME_OVERRIDES: LabelMap = {
   "pagination-bar-dot": "Pagination Bar/Dot",
   "pagination-bar-arrow": "Pagination Bar/Arrow",
   "meue-list": "Menu List",
-  "dropdown-item": "Menu Item/Text Only",
+  "dropdown-item": "Menu Item",
   "bottom-navigation": "App/Bottom Navigation",
 }
 

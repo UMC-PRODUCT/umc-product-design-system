@@ -1,6 +1,7 @@
 import { AddCircleIcon } from "./icons/AddCircleIcon.tsx"
 import { AddIcon } from "./icons/AddIcon.tsx"
 import { BoldIcon } from "./icons/BoldIcon.tsx"
+import { BookmarkIcon } from "./icons/BookmarkIcon.tsx"
 import { CalendarIcon } from "./icons/CalendarIcon.tsx"
 import { CameraIcon } from "./icons/CameraIcon.tsx"
 import { ChatBubbleDotsIcon } from "./icons/ChatBubbleDotsIcon.tsx"
@@ -52,6 +53,7 @@ import { ResetIcon } from "./icons/ResetIcon.tsx"
 import { SearchIcon } from "./icons/SearchIcon.tsx"
 import { SettingIcon } from "./icons/SettingIcon.tsx"
 import { ShareIcon } from "./icons/ShareIcon.tsx"
+import { StarIcon } from "./icons/StarIcon.tsx"
 import { StrikethroughIcon } from "./icons/StrikethroughIcon.tsx"
 import { SubtractCircleIcon } from "./icons/SubtractCircleIcon.tsx"
 import { SubtractionIcon } from "./icons/SubtractionIcon.tsx"
@@ -83,6 +85,7 @@ export {
   AddCircleIcon,
   AddIcon,
   BoldIcon,
+  BookmarkIcon,
   CalendarIcon,
   CameraIcon,
   ChatBubbleDotsIcon,
@@ -134,6 +137,7 @@ export {
   SearchIcon,
   SettingIcon,
   ShareIcon,
+  StarIcon,
   StrikethroughIcon,
   SubtractCircleIcon,
   SubtractionIcon,
@@ -166,7 +170,8 @@ export const iconCatalog = [
   { name: "AddCircleIcon", figmaName: "Icon/Add/Circle", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: AddCircleIcon },
   { name: "AddIcon", figmaName: "Icon/Add", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: AddIcon },
   { name: "BoldIcon", figmaName: "Icon/Bold", defaultWeight: "fill", weights: ["fill"], component: BoldIcon },
-  { name: "CalendarIcon", figmaName: "Icon/Calendar", defaultWeight: "fill", weights: ["fill"], component: CalendarIcon },
+  { name: "BookmarkIcon", figmaName: "Icon/Bookmark", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: BookmarkIcon },
+  { name: "CalendarIcon", figmaName: "Icon/Calendar", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: CalendarIcon },
   { name: "CameraIcon", figmaName: "Icon/Camera", defaultWeight: "fill", weights: ["fill"], component: CameraIcon },
   { name: "ChatBubbleDotsIcon", figmaName: "Icon/ChatBubbleDots", defaultWeight: "regular", weights: ["regular", "fill"], component: ChatBubbleDotsIcon },
   { name: "ChatbubblesIcon", figmaName: "Icon/Chatbubbles", defaultWeight: "fill", weights: ["fill"], component: ChatbubblesIcon },
@@ -217,6 +222,7 @@ export const iconCatalog = [
   { name: "SearchIcon", figmaName: "Icon/Search", defaultWeight: "regular", weights: ["regular"], component: SearchIcon },
   { name: "SettingIcon", figmaName: "Icon/Setting", defaultWeight: "regular", weights: ["regular", "fill"], component: SettingIcon },
   { name: "ShareIcon", figmaName: "Icon/Share", defaultWeight: "regular", weights: ["thin", "regular"], component: ShareIcon },
+  { name: "StarIcon", figmaName: "icon/Star", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: StarIcon },
   { name: "StrikethroughIcon", figmaName: "Icon/Strikethrough", defaultWeight: "fill", weights: ["fill"], component: StrikethroughIcon },
   { name: "SubtractCircleIcon", figmaName: "Icon/Subtract_Circle", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: SubtractCircleIcon },
   { name: "SubtractionIcon", figmaName: "Icon/Subtraction", defaultWeight: "regular", weights: ["thin", "regular", "fill"], component: SubtractionIcon },

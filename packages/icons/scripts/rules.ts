@@ -64,7 +64,14 @@ export const WEIGHT_RULES: Readonly<Record<string, WeightRule>> = {
   Fill: { weight: "fill", status: "accepted", reason: "피그마 Weight=Fill" },
 }
 
-export const VARIANT_NAME_FIXES: Readonly<Record<string, VariantNameFix>> = {}
+export const VARIANT_NAME_FIXES: Readonly<Record<string, VariantNameFix>> = {
+  "Weight=fill": {
+    variantName: "Weight=Fill",
+    status: "accepted",
+    reason:
+      "Calendar의 Fill 변형만 굵기 값을 소문자 fill로 적었다. 다른 아이콘과 같은 Fill로 읽는다",
+  },
+}
 
 export const MODE_RULES: Readonly<Record<string, PictogramMode>> = {
   Light: "light",

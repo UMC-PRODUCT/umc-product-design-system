@@ -6,6 +6,7 @@
 @import "./dialog/dialog.css";
 @import "./panel/panel.css";
 @import "./bottom-sheet/bottom-sheet.css";
+@import "./floating-banner/floating-banner.css";
 
 @layer components {
 }

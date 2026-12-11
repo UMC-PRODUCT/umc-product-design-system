@@ -79,7 +79,7 @@
       "specId": "select-item",
       "interaction": "open",
       "node": "2281:4252",
-      "variant": ".primitve/Meue Item/Text Only, Size=Sm, State=Default",
+      "variant": ".primitve/Meue Item, Size=Sm, State=Default, Type=Default",
       "target": ".umc-dropdown-item:not([data-selected]):not([data-highlighted])",
       "expected": {
         "height": "38px",
@@ -97,7 +97,7 @@
       "specId": "select-item-highlighted",
       "interaction": "open",
       "node": "2281:4259",
-      "variant": ".primitve/Meue Item/Text Only, Size=Sm, State=Hover",
+      "variant": ".primitve/Meue Item, Size=Sm, State=Hover, Type=Default",
       "target": ".umc-dropdown-item[data-highlighted]",
       "expected": {
         "background-color": "#fbfcfc",
@@ -121,7 +121,7 @@
       "specId": "select-item-selected",
       "interaction": "open",
       "node": "2281:4271",
-      "variant": ".primitve/Meue Item/Text Only, Size=Sm, State=Selected",
+      "variant": ".primitve/Meue Item, Size=Sm, State=Selected, Type=Default",
       "target": ".umc-dropdown-item[data-selected]",
       "expected": {
         "background-color": "#f4fbfa",
@@ -181,7 +181,7 @@
       "specId": "select-item-inline-selected",
       "interaction": "open",
       "node": "5641:85581",
-      "variant": ".primitve/Meue Item/Text Only, Size=Xs, State=Selected, Layout=Inline",
+      "variant": ".primitve/Meue Item, Size=Xs, State=Selected, Type=Caption",
       "target": ".umc-dropdown-item[data-layout=\"inline\"][data-selected]",
       "expected": {
         "padding-left": "8px",
@@ -196,7 +196,7 @@
       "specId": "select-item-inline-selected-label",
       "interaction": "open",
       "node": "5641:85582",
-      "variant": ".primitve/Meue Item/Text Only, Size=Xs, State=Selected, Layout=Inline 안의 체크와 레이블 묶음",
+      "variant": ".primitve/Meue Item, Size=Xs, State=Selected, Type=Caption 안의 체크와 레이블 묶음",
       "target": ".umc-dropdown-item[data-layout=\"inline\"][data-selected] .umc-dropdown-item__content",
       "expected": {
         "column-gap": "3px"
@@ -206,7 +206,7 @@
       "specId": "select-item-inline-selected-caption",
       "interaction": "open",
       "node": "5641:85698",
-      "variant": ".primitve/Meue Item/Text Only, Size=Xs, State=Selected, Layout=Inline 안의 caption",
+      "variant": ".primitve/Meue Item, Size=Xs, State=Selected, Type=Caption 안의 caption",
       "target": ".umc-dropdown-item[data-layout=\"inline\"][data-selected] .umc-dropdown-item__caption",
       "expected": {
         "color": "#008a80",

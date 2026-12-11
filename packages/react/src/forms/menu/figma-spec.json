@@ -40,7 +40,7 @@
       "specId": "menu-item",
       "interaction": "open",
       "node": "2281:4252",
-      "variant": ".primitve/Meue Item/Text Only, Size=Sm, State=Default",
+      "variant": ".primitve/Meue Item, Size=Sm, State=Default, Type=Default",
       "target": ".umc-dropdown-item:not([data-highlighted])",
       "expected": {
         "height": "38px",
@@ -58,7 +58,7 @@
       "specId": "menu-item-inline",
       "interaction": "open",
       "node": "5641:85574",
-      "variant": ".primitve/Meue Item/Text Only, Size=Xs, State=Default, Layout=Inline",
+      "variant": ".primitve/Meue Item, Size=Xs, State=Default, Type=Caption",
       "target": ".umc-dropdown-item[data-layout=\"inline\"]:not([data-highlighted])",
       "expected": {
         "padding-top": "4px",
@@ -75,7 +75,7 @@
       "specId": "menu-item-inline-caption",
       "interaction": "open",
       "node": "5641:85683",
-      "variant": ".primitve/Meue Item/Text Only, Size=Xs, State=Default, Layout=Inline 안의 caption",
+      "variant": ".primitve/Meue Item, Size=Xs, State=Default, Type=Caption 안의 caption",
       "target": ".umc-dropdown-item[data-layout=\"inline\"]:not([data-highlighted]) .umc-dropdown-item__caption",
       "expected": {
         "color": "#adadad",

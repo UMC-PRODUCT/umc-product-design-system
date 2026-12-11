@@ -238,7 +238,7 @@ const rewrite = (
     const color = normalizeColor(value)
     if (
       !isColor ||
-      insideDefinition ||
+      childContext ||
       KEPT_COLOR_VALUES.has(color) ||
       color.startsWith("url(")
     ) {

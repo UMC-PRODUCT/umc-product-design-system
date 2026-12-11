@@ -5,7 +5,7 @@
 ## 입력
 
 - 피그마 파일 `U3pRZp6BjQBW5aMljCBwo9`, get_design_context asset download, 받은 날 2026-10-10
-- 노드 164개, 컴포넌트 80개(아이콘 66, 픽토그램 12, 로고 2)
+- 노드 172개, 컴포넌트 82개(아이콘 68, 픽토그램 12, 로고 2)
 
 ## 디자인 팀 확인 요청
 
@@ -76,7 +76,8 @@
 | `Icon/Add/Circle` | `AddCircleIcon` | thin(3060:96211), regular(3060:96217), fill(3060:96223) |
 | `Icon/Add` | `AddIcon` | thin(3060:94161), regular(2505:16969), fill(3060:94171) |
 | `Icon/Bold` | `BoldIcon` | fill(3060:96491) |
-| `Icon/Calendar` | `CalendarIcon` | fill(3060:95765) |
+| `Icon/Bookmark` | `BookmarkIcon` | thin(6895:166120), regular(6903:30124), fill(6903:30126) |
+| `Icon/Calendar` | `CalendarIcon` | thin(3060:95765), regular(6704:28806), fill(6704:28820) |
 | `Icon/Camera` | `CameraIcon` | fill(3095:97340) |
 | `Icon/ChatBubbleDots` | `ChatBubbleDotsIcon` | regular(3060:96575), fill(3060:96559) |
 | `Icon/Chatbubbles` | `ChatbubblesIcon` | fill(3060:95761) |
@@ -127,6 +128,7 @@
 | `Icon/Search` | `SearchIcon` | regular(3331:44045) |
 | `Icon/Setting` | `SettingIcon` | regular(2505:16951), fill(3060:94086) |
 | `Icon/Share` | `ShareIcon` | thin(3060:95562), regular(3060:95564) |
+| `icon/Star` | `StarIcon` | thin(6895:190646), regular(6895:190648), fill(6895:190650) |
 | `Icon/Strikethrough` | `StrikethroughIcon` | fill(3060:96494) |
 | `Icon/Subtract_Circle` | `SubtractCircleIcon` | thin(3060:96406), regular(3060:96412), fill(3060:96418) |
 | `Icon/Subtraction` | `SubtractionIcon` | thin(3060:94325), regular(2505:16987), fill(2505:16990) |

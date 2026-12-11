@@ -49,6 +49,10 @@ const ACTIVITY_HOME_LINK: HeaderHomeLinkProps = {
   context: "activity",
   generation: 11,
 }
+const RECRUITING_HOME_LINK: HeaderHomeLinkProps = {
+  context: "recruiting",
+  generation: 11,
+}
 const PRODUCT_TECH_HOME_LINK: HeaderHomeLinkProps = {
   context: "product-tech",
 }
@@ -121,6 +125,7 @@ export function HeaderHomeLinks() {
             <HeaderDesktop logo={<HeaderHomeLink {...OPERATION_HOME_LINK} />} />
           </div>
           <HeaderDesktop logo={<HeaderHomeLink {...ACTIVITY_HOME_LINK} />} />
+          <HeaderDesktop logo={<HeaderHomeLink {...RECRUITING_HOME_LINK} />} />
           <HeaderDesktop
             logo={<HeaderHomeLink {...PRODUCT_TECH_HOME_LINK} />}
           />
@@ -274,6 +279,7 @@ const HOME_LINK_CONTEXTS = {
   Operation: OPERATION_HOME_LINK,
   Activity: ACTIVITY_HOME_LINK,
   "Product Tech": PRODUCT_TECH_HOME_LINK,
+  Recruiting: RECRUITING_HOME_LINK,
 }
 
 const HOME_LINK_PRIMITIVE_SETS: ReadonlyArray<{

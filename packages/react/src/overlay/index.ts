@@ -23,3 +23,8 @@ export {
   type PanelCloseButtonProps,
   type PanelProps,
 } from "./panel/Panel.tsx"
+export {
+  FloatingBanner,
+  type FloatingBannerActionStyle,
+  type FloatingBannerProps,
+} from "./floating-banner/FloatingBanner.tsx"

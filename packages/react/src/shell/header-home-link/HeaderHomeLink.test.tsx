@@ -46,6 +46,11 @@ describe("HeaderHomeLink", () => {
     expect(screen.getByRole("link")).toHaveAccessibleName("UMC Activity 3rd")
   })
 
+  it("recruiting도 기수 서수를 붙인다", () => {
+    render(<HeaderHomeLink context="recruiting" generation={11} />)
+    expect(screen.getByRole("link")).toHaveAccessibleName("UMC Recruiting 11th")
+  })
+
   it("product-tech는 Product와 Tech 두 줄이다", () => {
     render(<HeaderHomeLink context="product-tech" />)
     expect(screen.getByRole("link")).toHaveAccessibleName("UMC Product Tech")

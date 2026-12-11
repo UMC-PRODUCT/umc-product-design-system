@@ -146,4 +146,62 @@ describe("Menu", () => {
     expect(caption).toHaveClass("umc-dropdown-item__caption")
     expect(caption).toHaveTextContent("2026")
   })
+
+  it("leadingIcon은 Sm, Md 항목 앞에 장식 아이콘으로 그린다", async () => {
+    const user = userEvent.setup()
+    render(
+      <Menu
+        trigger={<button>메뉴</button>}
+        size="md"
+        items={[
+          { label: "저장", leadingIcon: <svg data-testid="icon" /> },
+          { label: "공유" },
+        ]}
+      />,
+    )
+    await user.click(screen.getByText("메뉴"))
+    const icon = await screen.findByTestId("icon")
+    const item = screen.getByRole("menuitem", { name: "저장" })
+    expect(icon.parentElement).toHaveClass("umc-dropdown-item__leading-icon")
+    expect(icon.parentElement).toHaveAttribute("aria-hidden", "true")
+    expect(item).toHaveAttribute("data-leading-icon", "")
+    expect(screen.getByRole("menuitem", { name: "공유" })).not.toHaveAttribute(
+      "data-leading-icon",
+    )
+  })
+
+  it("Xs 항목은 leadingIcon을 그리지 않는다", async () => {
+    const user = userEvent.setup()
+    render(
+      <Menu
+        trigger={<button>메뉴</button>}
+        size="xs"
+        items={[{ label: "저장", leadingIcon: <svg data-testid="icon" /> }]}
+      />,
+    )
+    await user.click(screen.getByText("메뉴"))
+    await screen.findByRole("menuitem", { name: "저장" })
+    expect(screen.queryByTestId("icon")).toBeNull()
+  })
+
+  it("leadingIcon이 null, false, 빈 문자열이면 아이콘 칸을 만들지 않는다", async () => {
+    const user = userEvent.setup()
+    render(
+      <Menu
+        trigger={<button>메뉴</button>}
+        size="md"
+        items={[
+          { label: "저장", leadingIcon: null },
+          { label: "공유", leadingIcon: false },
+          { label: "복제", leadingIcon: "" },
+        ]}
+      />,
+    )
+    await user.click(screen.getByText("메뉴"))
+    for (const name of ["저장", "공유", "복제"]) {
+      const item = await screen.findByRole("menuitem", { name })
+      expect(item).not.toHaveAttribute("data-leading-icon")
+      expect(item.querySelector(".umc-dropdown-item__leading-icon")).toBeNull()
+    }
+  })
 })

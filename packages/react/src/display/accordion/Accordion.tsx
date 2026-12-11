@@ -5,6 +5,7 @@ import { ExpandMoreIcon } from "@umc-product/icons"
 import type { ComponentPropsWithRef, ReactNode } from "react"
 
 import { cx } from "../../internal/cx.ts"
+import { rendersSomething } from "../../internal/renders-something.ts"
 
 export type AccordionValue = string[]
 
@@ -29,12 +30,6 @@ export type AccordionItemProps = {
 }
 
 const DEFAULT_PREFIX = "Q"
-
-const rendersSomething = (node: ReactNode) =>
-  node !== undefined &&
-  node !== null &&
-  node !== "" &&
-  typeof node !== "boolean"
 
 export function Accordion({
   value,
