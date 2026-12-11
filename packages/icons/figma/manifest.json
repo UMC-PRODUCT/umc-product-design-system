@@ -2160,6 +2160,84 @@
         }
       ],
       "status": "ok"
+    },
+    {
+      "nodeId": "6895:166120",
+      "kind": "icon",
+      "componentName": "Icon/Bookmark",
+      "variantName": "Weight=Thin",
+      "files": [
+        {
+          "file": "svg/6895-166120.svg",
+          "sha256": "024e81bee1bd12de3eff37ea73345e0ce546819bb22ca7226a09f84714f756f7"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6903:30124",
+      "kind": "icon",
+      "componentName": "Icon/Bookmark",
+      "variantName": "Weight=Regular",
+      "files": [
+        {
+          "file": "svg/6903-30124.svg",
+          "sha256": "be6945439f06a33f11abf07ca900d71ccc532e0207b6c602a3cfe8a5e9aeea93"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6903:30126",
+      "kind": "icon",
+      "componentName": "Icon/Bookmark",
+      "variantName": "Weight=Fill",
+      "files": [
+        {
+          "file": "svg/6903-30126.svg",
+          "sha256": "84fbac29937ff54c5f6ad36fc000f3f0bcc624f85c6e2664f7c3dd9a96812c43"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6895:190646",
+      "kind": "icon",
+      "componentName": "icon/Star",
+      "variantName": "Weight=Thin",
+      "files": [
+        {
+          "file": "svg/6895-190646.svg",
+          "sha256": "ae1849bb173b89730a188bd316f943ecf3a86b290814b839fe89ed09dc79b7f1"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6895:190648",
+      "kind": "icon",
+      "componentName": "icon/Star",
+      "variantName": "Weight=Regular",
+      "files": [
+        {
+          "file": "svg/6895-190648.svg",
+          "sha256": "a6e5d90d7694d37c5ef14a16f349c289dbc0a77053d5a2268df8a496029f097f"
+        }
+      ],
+      "status": "ok"
+    },
+    {
+      "nodeId": "6895:190650",
+      "kind": "icon",
+      "componentName": "icon/Star",
+      "variantName": "Weight=Fill",
+      "files": [
+        {
+          "file": "svg/6895-190650.svg",
+          "sha256": "912315f824d608b84809aba47bbc2856e59d02b78606a57be46382ea7333de62"
+        }
+      ],
+      "status": "ok"
     }
   ]
 }
