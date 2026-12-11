@@ -13,10 +13,10 @@ export type HeaderHomeLinkProps = UmcLogoLockupContextProps & {
 }
 
 const lockupOf = (props: UmcLogoLockupContextProps) =>
-  props.context === "operation" || props.context === "activity" ? (
-    <UmcLogoLockup context={props.context} generation={props.generation} />
-  ) : (
+  props.generation === undefined ? (
     <UmcLogoLockup context={props.context} />
+  ) : (
+    <UmcLogoLockup context={props.context} generation={props.generation} />
   )
 
 export function HeaderHomeLink(props: HeaderHomeLinkProps) {

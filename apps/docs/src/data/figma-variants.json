@@ -1669,13 +1669,20 @@
       "node": "2732:60555",
       "name": "Web/Header/Home Link",
       "axes": {
-        "Context": ["Main", "Operation", "Activity", "Product Tech"]
+        "Context": [
+          "Main",
+          "Operation",
+          "Activity",
+          "Product Tech",
+          "Recruiting"
+        ]
       },
       "variants": [
         "Context=Main",
         "Context=Operation",
         "Context=Activity",
-        "Context=Product Tech"
+        "Context=Product Tech",
+        "Context=Recruiting"
       ]
     },
     "header-home-link-umc": {

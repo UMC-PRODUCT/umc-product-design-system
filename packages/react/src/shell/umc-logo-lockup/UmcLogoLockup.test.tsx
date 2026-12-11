@@ -58,6 +58,15 @@ describe("UmcLogoLockup", () => {
     expect(screen.getByText(ordinal)).toBeInTheDocument()
   })
 
+  it("recruiting은 Recruiting과 기수 서수를 붙인다", () => {
+    const { container } = render(
+      <UmcLogoLockup context="recruiting" generation={11} />,
+    )
+    const lockup = container.firstElementChild
+    expect(lockup).toHaveAttribute("data-context", "recruiting")
+    expect(lockup).toHaveTextContent("Recruiting 11th")
+  })
+
   it.each([0, -1, 1.5])("기수가 %s이면 서수 줄을 뺀다", (generation) => {
     const { container } = render(
       <UmcLogoLockup context="activity" generation={generation} />,
