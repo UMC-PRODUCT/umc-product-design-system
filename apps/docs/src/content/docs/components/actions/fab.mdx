@@ -1,0 +1,74 @@
+---
+title: Fab
+description: 화면 위에 떠서 자주 쓰는 동작을 여는 라벨 버튼입니다.
+---
+
+import {
+  FabAllVariants,
+  FabBasics,
+  FabSizes,
+  FabToggle,
+} from "../../../../components/react/FabExamples.tsx"
+
+화면 위에 떠 있는 둥근 버튼입니다. 라벨과 앞 아이콘을 함께 두거나 아이콘만 둘 수 있고, 흰색과 브랜드색 두 가지 색을 고릅니다. 질문지 편집 화면에서 아이콘 하나만 쓰는 버튼은 [FloatingActionButton](../floating-action-button/)을 씁니다. 렌더되는 요소는 `<button>`이고 네이티브 `button` 속성을 모두 받습니다.
+
+```tsx
+import { EditIcon } from "@umc-product/icons"
+import { Fab } from "@umc-product/react"
+
+<Fab icon={<EditIcon />} onClick={openEditor}>
+  글쓰기
+</Fab>
+```
+
+<FabBasics client:visible />
+
+## 색과 스타일
+
+`color`의 기본값은 `"white"`입니다. `"primary"`를 고르면 `variant`로 채움(`"fill"`)과 옅은 배경(`"weak"`)을 고를 수 있습니다. 흰색은 채움 하나뿐이라 `variant="weak"`를 넘기면 컴파일되지 않습니다.
+
+## 크기
+
+`size`는 `"md"`(높이 44px)와 `"lg"`(높이 52px) 두 가지입니다. 라벨 없이 아이콘만 두면 높이와 같은 너비의 원이 됩니다.
+
+<FabSizes client:visible />
+
+## 선택과 펼침
+
+흰색 버튼은 `selected`로 켜진 상태를 보여 주고 `aria-pressed`로 알립니다. 필터처럼 켜고 끄는 동작에 씁니다.
+
+`expanded`를 켜면 버튼이 닫기 아이콘만 남긴 원으로 바뀌고 `aria-expanded`로 알립니다. 버튼이 연 메뉴를 다시 닫을 때 씁니다. 라벨은 화면에서 감추지만 버튼 이름으로 남습니다.
+
+<FabToggle client:visible />
+
+## 접근 가능한 이름
+
+라벨이 있으면 라벨이 버튼 이름이 됩니다. 라벨 없이 아이콘만 두면 `aria-label`이나 `aria-labelledby`가 타입에서 필수입니다. 아이콘은 `aria-hidden`으로 숨깁니다.
+
+## 위치
+
+버튼은 놓인 자리에 그려지고 화면에 고정되지 않습니다. 화면 아래에 띄워 두려면 감싼 요소나 `className`으로 `position: fixed`를 줍니다.
+
+## 모든 변형
+
+변형 64개를 모두 그렸습니다. Pressed 칸은 누른 상태를 켜 둔 모습입니다.
+
+<FabAllVariants />
+
+## props
+
+| prop       | 타입                              | 기본값    | 설명                                               |
+| ---------- | --------------------------------- | --------- | -------------------------------------------------- |
+| `color`    | `"white" \| "primary"`            | `"white"` | 버튼 색                                            |
+| `variant`  | `"fill" \| "weak"`                | `"fill"`  | 채움 또는 옅은 배경. `"weak"`는 `"primary"`만 받음 |
+| `size`     | `"md" \| "lg"`                    | `"md"`    | 높이 44px 또는 52px                                |
+| `icon`     | `ReactNode`                       | 없음      | 라벨 앞 아이콘. 라벨이 없으면 필수                 |
+| `children` | `ReactNode`                       | 없음      | 라벨. 없으면 아이콘만 그림                         |
+| `selected` | `boolean`                         | 없음      | 켜진 상태. `"white"`만 받음                        |
+| `expanded` | `boolean`                         | 없음      | 닫기 아이콘으로 바꾸고 `aria-expanded`로 알림      |
+| 나머지     | `ComponentPropsWithRef<"button">` | 없음      | `type`의 기본값은 `"button"`                       |
+
+## 알아 둘 점
+
+- 그림자는 디자인 토큰 `shadow-drop-neutral-2`를 씁니다.
+- 누른 상태는 `:active`로, 비활성은 네이티브 `disabled`로 그립니다.

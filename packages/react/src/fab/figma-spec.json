@@ -1,0 +1,46 @@
+{
+  "component": "Fab",
+  "figmaSection": "6895:167791",
+  "page": "/components/actions/fab/",
+  "figmaDiffers": {},
+  "nodes": [
+    {
+      "specId": "fab-white-default",
+      "node": "6895:167792",
+      "variant": "Color=White, State=Default, Style=Fill, Size=Md, Icon=Left",
+      "target": ".umc-fab",
+      "expected": {
+        "height": "44px",
+        "padding-left": "12px",
+        "padding-right": "16px",
+        "column-gap": "6px",
+        "border-top-left-radius": "999px",
+        "background-color": "#ffffff",
+        "color": "#606262",
+        "font-size": "18px"
+      }
+    },
+    {
+      "specId": "fab-icon",
+      "node": "6895:167792",
+      "variant": "Color=White, State=Default, Style=Fill, Size=Md, Icon=Left",
+      "target": ".umc-fab__icon",
+      "expected": {
+        "width": "20px",
+        "height": "20px"
+      }
+    },
+    {
+      "specId": "fab-lg",
+      "node": "6895:167861",
+      "variant": "Color=White, State=Default, Style=Fill, Size=Lg, Icon=Left",
+      "target": ".umc-fab",
+      "expected": {
+        "height": "52px",
+        "padding-left": "16px",
+        "padding-right": "18px",
+        "font-size": "20px"
+      }
+    }
+  ]
+}
