@@ -1,5 +1,9 @@
 # @umc-product/design-tokens
 
+## 0.16.0 (2026-12-11)
+
+No changes in this release.
+
 ## 0.15.0 (2026-11-29)
 
 ### Minor Changes
