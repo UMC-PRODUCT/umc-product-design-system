@@ -130,6 +130,29 @@ pnpm up "@umc-product/*" --latest
 <!-- releases:start -->
 
 <details open>
+<summary><b>0.16.0</b> · 2026-12-11 · 깨지는 변경 1 · 새 기능 5</summary>
+
+**깨지는 변경**
+
+| 대상                         | 변경사항                                                       | 변경&nbsp;전&nbsp;→&nbsp;변경&nbsp;후                   | 보기 |
+| ---------------------------- | -------------------------------------------------------------- | ------------------------------------------------------- | ---- |
+| 캘린더 아이콘(Icon/Calendar) | 굵기가 Thin, Regular, Fill 세 가지가 되고 기본 굵기가 바뀝니다 | `fill` 하나 → `thin`, `regular`, `fill`, 기본 `regular` |      |
+
+**새 기능**
+
+| 대상                                         | 변경사항                                                              | 변경&nbsp;전&nbsp;→&nbsp;변경&nbsp;후 | 보기                                                                                                                                                                              |
+| -------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 라벨 플로팅 버튼(Fab)                        | 화면 위에 떠서 자주 쓰는 동작을 여는 라벨 버튼이 생깁니다             | 없음 → `Fab`                          | [Fab](https://design.university.neordinary.com/components/actions/fab/)                                                                                                           |
+| 플로팅 배너(Web/Floating Banner)             | 페이지 위에 떠서 화면을 설명하거나 다음 행동을 권하는 배너가 생깁니다 | 없음 → `FloatingBanner`               | [FloatingBanner](https://design.university.neordinary.com/components/overlay/floating-banner/)                                                                                    |
+| 웹 헤더 홈 링크의 맥락(Web/Header/Home Link) | 모집 화면용 Recruiting이 생깁니다                                     | 없음 → `context="recruiting"`         | [HeaderHomeLink](https://design.university.neordinary.com/components/shell/header/) · [UmcLogoLockup](https://design.university.neordinary.com/components/shell/umc-logo-lockup/) |
+| 메뉴 항목(Menu Item)                         | 레이블 앞에 16px 아이콘을 붙일 수 있습니다                            | 없음 → `leadingIcon`                  | [Menu](https://design.university.neordinary.com/components/forms/menu/)                                                                                                           |
+| 북마크, 별 아이콘(Icon/Bookmark, Icon/Star)  | 저장과 즐겨찾기를 나타내는 아이콘 두 개가 생깁니다                    | 없음 → `BookmarkIcon`, `StarIcon`     |                                                                                                                                                                                   |
+
+전문과 대응표: [react](packages/react/CHANGELOG.md#0160-2026-12-11) · [icons](packages/icons/CHANGELOG.md#0160-2026-12-11)
+
+</details>
+
+<details>
 <summary><b>0.15.0</b> · 2026-11-29 · 새 기능 1 · 화면 변화 2</summary>
 
 **새 기능**

@@ -1,5 +1,21 @@
 # @umc-product/react
 
+## 0.16.0 (2026-12-11)
+
+### Minor Changes
+
+- 019c76c: 라벨 플로팅 버튼(Fab): 화면 위에 떠서 자주 쓰는 동작을 여는 라벨 버튼이 생깁니다 (없음 → `Fab`). `color`로 흰색과 브랜드색을, `variant`로 채움과 옅은 배경을, `size`로 높이 44px와 52px를 고릅니다. 라벨 없이 아이콘만 두면 `aria-label`이나 `aria-labelledby` 중 하나가 필수입니다. 흰색 버튼은 `selected`로 켜진 상태를 `aria-pressed`로 알리고, `expanded`를 켜면 닫기 아이콘만 남긴 채 `aria-expanded`로 알립니다. 질문지 편집 화면의 원형 아이콘 버튼 `FloatingActionButton`은 바뀌지 않습니다.
+- e90be84: 플로팅 배너(Web/Floating Banner): 페이지 위에 떠서 화면을 설명하거나 다음 행동을 권하는 배너가 생깁니다 (없음 → `FloatingBanner`). 뒤 화면을 막지 않는 배너라서 사용자가 닫고 하던 일을 이어 갑니다. `actionStyle`로 폭을 채운 버튼(`primary`, 기본), 오른쪽에 나란히 놓인 두 버튼(`secondary`), 확인 텍스트 버튼(`tertiary`) 중 하나를 고르고, `children`은 설명과 버튼 사이 슬롯에 그립니다. 놓일 자리는 화면마다 달라서 `className`으로 정하고, 제목 오른쪽 닫기 버튼은 `headerAction`으로 바꾸거나 뺍니다.
+- 43f114b: 웹 헤더 홈 링크의 맥락(Web/Header/Home Link): 모집 화면용 Recruiting이 생깁니다 (없음 → `context="recruiting"`). `HeaderHomeLink`와 `UmcLogoLockup`에 `context="recruiting"`을 넘기면 로고 옆에 RECRUITING과 기수 서수를 두 줄로 그립니다. Operation, Activity처럼 `generation`을 꼭 넘겨야 하고, 화면 낭독기는 "UMC Recruiting 11th"로 읽습니다.
+- 975fe5c: 메뉴 항목(Menu Item): 레이블 앞에 16px 아이콘을 붙일 수 있습니다 (없음 → `leadingIcon`). `Menu`의 `items` 항목에 `leadingIcon`을 넘기면 Sm, Md 항목에서 레이블 앞에 아이콘을 그리고, 아이콘 색은 기본, 고른 상태, 비활성 상태를 따라 바뀝니다. 넘기지 않으면 지금과 같은 모양이고, `size="xs"` 항목에서는 그리지 않습니다.
+
+### Patch Changes
+
+- Updated dependencies [c3c5ab7]
+- Updated dependencies [45b378c]
+  - @umc-product/icons@0.16.0
+  - @umc-product/design-tokens@0.16.0
+
 ## 0.15.0 (2026-11-29)
 
 ### Minor Changes
