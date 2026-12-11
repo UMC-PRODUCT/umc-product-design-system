@@ -3,6 +3,7 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react"
 
 import { cx } from "../../internal/cx.ts"
+import { rendersSomething } from "../../internal/renders-something.ts"
 
 export type ErrorPageContainerProps = Omit<
   ComponentPropsWithRef<"div">,
@@ -23,12 +24,6 @@ const CONE_SHADE_PATH =
   "M94.6924 9.95436C97.3443 9.62021 100.181 10.9012 101.419 13.7962L164.416 161.083H26.623L28.4854 156.729H94.6924V9.95436Z"
 const CONE_SHEEN_OPACITY = 0.2
 const CONE_SHADE_OPACITY = 0.2
-
-const rendersSomething = (node: ReactNode) =>
-  node !== undefined &&
-  node !== null &&
-  node !== "" &&
-  typeof node !== "boolean"
 
 function UnderConstructionIllustration() {
   const sheenId = useId()
