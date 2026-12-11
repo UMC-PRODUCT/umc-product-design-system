@@ -72,8 +72,10 @@ export function Fab({
   ...props
 }: FabProps) {
   const hasLabel = children !== undefined
+  const hasIcon =
+    icon !== undefined && icon !== null && typeof icon !== "boolean"
   const iconOnly = expanded === true || !hasLabel
-  const visibleIcon = expanded ? <CloseIcon /> : icon
+  const visibleIcon = expanded ? <CloseIcon /> : hasIcon ? icon : undefined
 
   return (
     <button
@@ -84,10 +86,10 @@ export function Fab({
       data-variant={variant}
       data-size={size}
       data-icon-only={presence(iconOnly)}
-      data-leading-icon={presence(!iconOnly && icon !== undefined)}
+      data-leading-icon={presence(!iconOnly && hasIcon)}
       data-expanded={presence(expanded)}
-      aria-pressed={selected}
-      aria-expanded={expanded}
+      aria-pressed={selected ?? props["aria-pressed"]}
+      aria-expanded={expanded ?? props["aria-expanded"]}
     >
       {visibleIcon !== undefined && <FabIcon>{visibleIcon}</FabIcon>}
       {hasLabel && <FabLabel hidden={iconOnly}>{children}</FabLabel>}

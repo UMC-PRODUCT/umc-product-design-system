@@ -108,4 +108,39 @@ describe("Fab", () => {
     expect(button).toHaveClass("umc-fab", "fixed")
     expect(ref.current).toBe(button)
   })
+
+  it("expanded와 selected가 없으면 직접 넘긴 aria-expanded, aria-pressed를 지킨다", () => {
+    render(
+      <Fab aria-expanded aria-controls="actions" aria-pressed="mixed">
+        작업
+      </Fab>,
+    )
+    const button = screen.getByRole("button", { name: "작업" })
+    expect(button).toHaveAttribute("aria-expanded", "true")
+    expect(button).toHaveAttribute("aria-pressed", "mixed")
+    expect(button).toHaveAttribute("aria-controls", "actions")
+  })
+
+  it("expanded={false}는 직접 넘긴 aria-expanded보다 앞선다", () => {
+    render(
+      <Fab expanded={false} aria-expanded>
+        작업
+      </Fab>,
+    )
+    expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false")
+  })
+
+  it("icon이 null이나 false이면 아이콘 칸을 만들지 않는다", () => {
+    render(
+      <>
+        <Fab icon={null}>저장</Fab>
+        <Fab icon={false}>공유</Fab>
+      </>,
+    )
+    for (const name of ["저장", "공유"]) {
+      const button = screen.getByRole("button", { name })
+      expect(button).not.toHaveAttribute("data-leading-icon")
+      expect(button.querySelector(".umc-fab__icon")).toBeNull()
+    }
+  })
 })
