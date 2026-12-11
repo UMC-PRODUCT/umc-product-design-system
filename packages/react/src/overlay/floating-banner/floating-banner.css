@@ -1,0 +1,109 @@
+@layer components {
+  .umc-floating-banner {
+    --umc-floating-banner-bg: var(--umc-color-surface-default);
+    --umc-floating-banner-title-fg: var(--umc-color-text-neutral-default-900);
+    --umc-floating-banner-description-fg: var(
+      --umc-color-text-neutral-medium-600
+    );
+    --umc-floating-banner-width: 340px;
+    --umc-floating-banner-action-height: 40px;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--umc-spacing-gap-24);
+    box-sizing: border-box;
+    width: var(--umc-floating-banner-width);
+    max-width: 100%;
+    padding: var(--umc-spacing-padding-20);
+    border-radius: var(--umc-radius-24);
+    background-color: var(--umc-floating-banner-bg);
+    box-shadow: var(--umc-shadow-drop-neutral-1);
+  }
+
+  .umc-floating-banner__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--umc-spacing-gap-10);
+    padding-block-start: var(--umc-spacing-padding-4);
+    padding-inline: var(--umc-spacing-padding-4);
+  }
+
+  .umc-floating-banner__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--umc-spacing-gap-10);
+  }
+
+  .umc-floating-banner__title {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    color: var(--umc-floating-banner-title-fg);
+    font-family: var(--umc-typography-title-1-semibold-font-family);
+    font-size: var(--umc-typography-title-1-semibold-font-size);
+    font-weight: var(--umc-typography-title-1-semibold-font-weight);
+    line-height: var(--umc-typography-title-1-semibold-line-height);
+    letter-spacing: var(--umc-typography-title-1-semibold-letter-spacing);
+  }
+
+  .umc-floating-banner__heading > :not(.umc-floating-banner__title) {
+    flex: none;
+  }
+
+  .umc-floating-banner__description {
+    margin: 0;
+    color: var(--umc-floating-banner-description-fg);
+    font-family: var(--umc-typography-body-1-medium-font-family);
+    font-size: var(--umc-typography-body-1-medium-font-size);
+    font-weight: var(--umc-typography-body-1-medium-font-weight);
+    line-height: var(--umc-typography-body-1-medium-line-height);
+    letter-spacing: var(--umc-typography-body-1-medium-letter-spacing);
+  }
+
+  .umc-floating-banner__content {
+    min-width: 0;
+  }
+
+  .umc-floating-banner__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .umc-floating-banner[data-action-style="primary"]
+    .umc-floating-banner__actions {
+    flex-direction: column;
+    gap: var(--umc-spacing-gap-8);
+  }
+
+  .umc-floating-banner[data-action-style="primary"]
+    .umc-floating-banner__actions
+    .umc-button:first-child {
+    align-self: stretch;
+  }
+
+  .umc-floating-banner[data-action-style="secondary"]
+    .umc-floating-banner__actions {
+    gap: var(--umc-spacing-gap-12);
+  }
+
+  .umc-floating-banner[data-action-style="secondary"]
+    .umc-floating-banner__actions
+    .umc-button {
+    --umc-button-height: var(--umc-floating-banner-action-height);
+  }
+
+  .umc-floating-banner[data-action-style="tertiary"]
+    .umc-floating-banner__actions {
+    box-sizing: border-box;
+    height: var(--umc-floating-banner-action-height);
+    padding-block: var(--umc-spacing-padding-6);
+    padding-inline: var(--umc-spacing-padding-12);
+  }
+
+  @media (forced-colors: active) {
+    .umc-floating-banner {
+      outline: 1px solid CanvasText;
+    }
+  }
+}

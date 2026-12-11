@@ -1,0 +1,97 @@
+{
+  "component": "FloatingBanner",
+  "figmaSection": "7066:68295",
+  "page": "/components/overlay/floating-banner/",
+  "nodes": [
+    {
+      "specId": "floating-banner-primary",
+      "node": "7066:68316",
+      "variant": "Action Button=Primary",
+      "target": ".umc-floating-banner",
+      "expected": {
+        "width": "340px",
+        "padding-top": "20px",
+        "padding-right": "20px",
+        "padding-bottom": "20px",
+        "padding-left": "20px",
+        "row-gap": "24px",
+        "border-top-left-radius": "24px",
+        "background-color": "#ffffff",
+        "box-shadow~": "0px 4px 16px 0px"
+      }
+    },
+    {
+      "specId": "floating-banner-primary-title",
+      "node": "7066:68319",
+      "variant": "Action Button=Primary",
+      "target": ".umc-floating-banner__title",
+      "expected": {
+        "font-size": "22px",
+        "font-weight": "600",
+        "line-height": "30.8px",
+        "color": "#0f1010"
+      }
+    },
+    {
+      "specId": "floating-banner-primary-description",
+      "node": "7066:68322",
+      "variant": "Action Button=Primary",
+      "target": ".umc-floating-banner__description",
+      "expected": {
+        "font-size": "16px",
+        "font-weight": "500",
+        "line-height": "23.2px",
+        "color": "#606262"
+      }
+    },
+    {
+      "specId": "floating-banner-primary-close",
+      "node": "7066:68320",
+      "variant": "Action Button=Primary",
+      "target": ".umc-floating-banner__heading .umc-icon-button",
+      "expected": {
+        "width": "24px",
+        "height": "24px",
+        "border-top-left-radius": "6px",
+        "background-color": "#ffffff"
+      }
+    },
+    {
+      "specId": "floating-banner-primary-confirm",
+      "node": "I7066:68334;2946:28898",
+      "variant": "Action Button=Primary",
+      "target": ".umc-floating-banner__actions .umc-button:first-child",
+      "expected": {
+        "width": "300px",
+        "height": "48px",
+        "border-top-left-radius": "14px",
+        "background-color": "#008a80"
+      }
+    },
+    {
+      "specId": "floating-banner-secondary-confirm",
+      "node": "3928:61523",
+      "variant": "Action Button=Secondary",
+      "target": ".umc-floating-banner__actions .umc-button:last-child",
+      "expected": {
+        "height": "40px",
+        "border-top-left-radius": "10px",
+        "background-color": "#008a80"
+      }
+    },
+    {
+      "specId": "floating-banner-tertiary-actions",
+      "node": "7066:69987",
+      "variant": "Action Button=Tertiary",
+      "target": ".umc-floating-banner__actions",
+      "expected": {
+        "height": "40px",
+        "padding-left": "12px",
+        "padding-right": "12px"
+      },
+      "figmaDiffers": {
+        "padding-right": "디자인은 바깥 줄에 좌우 12px, 안쪽 버튼 영역에 왼쪽 12px을 겹쳐 준다. 확인 버튼의 오른쪽 끝 위치가 같도록 한 겹의 좌우 12px로 옮겼다"
+      }
+    }
+  ]
+}

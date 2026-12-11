@@ -1,0 +1,91 @@
+---
+title: Floating Banner
+description: 페이지 위에 떠서 화면을 설명하거나 다음 행동을 권하는 배너입니다. 뒤 화면을 막지 않아 배너를 닫고 하던 일을 이어 갑니다.
+---
+
+import {
+  FloatingBannerActionStyles,
+  FloatingBannerAllVariants,
+  FloatingBannerPlacementExample,
+  FloatingBannerPreview,
+} from "../../../../components/react/overlay/FloatingBannerExamples.tsx"
+
+새 기능을 알리거나 화면 쓰는 법을 짧게 안내할 때 씁니다. 꼭 답을 받아야 하는 질문은 [Dialog](../dialog/)로 묻고, 내용이 길면 [Panel](../panel/)을 씁니다.
+
+```tsx
+import { FloatingBanner } from "@umc-product/react"
+
+<FloatingBanner
+  className="fixed bottom-4 left-4"
+  title="권한 변경이 필요하신가요?"
+  description="상단 사이드바에서 권한 전환을 할 수 있어요"
+  confirmLabel="확인"
+>
+  <ContextSwitcher options={views} value={view} onValueChange={setView} />
+</FloatingBanner>
+```
+
+<FloatingBannerPreview client:visible />
+
+## 버튼 배치
+
+`actionStyle`로 버튼 배치를 고릅니다. 기본값은 `primary`입니다.
+
+| `actionStyle` | 버튼                                                             | 쓰는 곳                         |
+| ------------- | ---------------------------------------------------------------- | ------------------------------- |
+| `primary`     | 폭을 채운 md 확인 버튼, 그 아래 `cancelLabel`이 있으면 취소 버튼 | 다음 행동 하나를 분명히 권할 때 |
+| `secondary`   | 오른쪽에 취소, 확인 순서의 40px 버튼                             | 두 선택지를 나란히 보여 줄 때   |
+| `tertiary`    | 오른쪽에 확인 텍스트 버튼 하나                                   | 안내를 읽었다는 확인만 받을 때  |
+
+`tertiary`는 취소 버튼을 받지 않아서 `cancelLabel`을 넘기면 타입 오류가 납니다.
+
+<FloatingBannerActionStyles client:visible />
+
+## 슬롯
+
+`children`은 설명과 버튼 사이에 그립니다. 보기 전환, 짧은 이미지처럼 간단한 콘텐츠만 넣습니다. 내용이 많아 스크롤이 필요하면 [Panel](../panel/)을 씁니다.
+
+## 위치와 열림
+
+배너가 놓일 자리는 화면마다 다릅니다. `FloatingBanner`는 자리를 정하지 않으므로 `className`으로 `fixed`, `absolute`와 좌표를 넘깁니다. 아래 예시는 사이드바가 있는 화면의 왼쪽 아래에 띄운 모습입니다. 확인을 누르면 닫히고, 다시 보기 버튼으로 엽니다.
+
+<FloatingBannerPlacementExample client:visible />
+
+- 처음에는 열려 있습니다. 처음부터 닫아 두려면 `defaultOpen={false}`를 넘기고, 앱이 열림 상태를 쥐려면 `open`과 `onOpenChange`를 함께 넘깁니다.
+- 닫기, 확인, 취소 버튼을 누르면 `onConfirm`이나 `onCancel`을 부른 뒤 닫히고 `onOpenChange(false)`를 알립니다.
+- 뒤 화면을 막지 않습니다. 딤드를 깔지 않고 포커스도 옮기지 않으며, 뒤 화면은 그대로 스크롤됩니다.
+- 기본 폭은 340px이고 부모보다 넓어지지 않습니다. 폭을 바꾸려면 `className="w-[300px]"`처럼 넘깁니다.
+
+## 머리 버튼
+
+제목 오른쪽에는 기본으로 닫기 버튼이 있습니다. 화면 낭독기는 이 버튼을 "닫기"로 읽고, `closeLabel`로 이름을 바꿉니다. 페이지로 크게 보기, 수정처럼 다른 버튼이 필요하면 `headerAction`에 넘기고, 버튼을 빼려면 `headerAction={null}`을 넘깁니다.
+
+## 접근성
+
+- 배너는 모달이 아닌 `dialog`입니다. 제목을 이름으로, 설명을 설명으로 읽습니다.
+- 페이지에 같은 수준의 제목이 있으면 배너 제목(`h2`)과 겹치지 않는지 확인합니다.
+
+## 모든 변형
+
+<FloatingBannerAllVariants />
+
+## props
+
+| prop           | 타입                                     | 기본값      | 설명                                            |
+| -------------- | ---------------------------------------- | ----------- | ----------------------------------------------- |
+| `title`        | `ReactNode`                              | 필수        | 배너 제목. 배너의 접근 가능한 이름              |
+| `confirmLabel` | `ReactNode`                              | 필수        | 확인 버튼 레이블                                |
+| `actionStyle`  | `"primary" \| "secondary" \| "tertiary"` | `"primary"` | 버튼 배치                                       |
+| `cancelLabel`  | `ReactNode`                              | -           | 취소 버튼 레이블. `tertiary`에서는 받지 않음    |
+| `description`  | `ReactNode`                              | -           | 제목 아래 설명 문구                             |
+| `children`     | `ReactNode`                              | -           | 설명과 버튼 사이 슬롯                           |
+| `headerAction` | `ReactNode`                              | 닫기 버튼   | 제목 오른쪽 버튼. `null`이면 그리지 않음        |
+| `closeLabel`   | `string`                                 | `"닫기"`    | 기본 닫기 버튼의 접근 가능한 이름               |
+| `onConfirm`    | `() => void`                             | -           | 확인 버튼을 누르면 호출                         |
+| `onCancel`     | `() => void`                             | -           | 취소 버튼을 누르면 호출                         |
+| `open`         | `boolean`                                | -           | 제어 모드의 열림 상태                           |
+| `defaultOpen`  | `boolean`                                | `true`      | 비제어 모드의 처음 열림 상태                    |
+| `onOpenChange` | `(open: boolean) => void`                | -           | 열림 상태가 바뀌면 호출                         |
+| `className`    | `string`                                 | -           | 배너에 더할 CSS 클래스. 위치와 폭을 여기서 정함 |
+
+이 밖의 `section` 속성은 배너 요소에 그대로 넘어갑니다.

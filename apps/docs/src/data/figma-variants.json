@@ -1376,6 +1376,18 @@
       },
       "variants": ["Type=Weak", "Type=Default"]
     },
+    "web-floating-banner": {
+      "node": "7066:68295",
+      "name": "Web/Floating Banner",
+      "axes": {
+        "Action Button": ["Secondary", "Primary", "Tertiary"]
+      },
+      "variants": [
+        "Action Button=Secondary",
+        "Action Button=Primary",
+        "Action Button=Tertiary"
+      ]
+    },
     "web-dialog": {
       "node": "2281:4348",
       "name": "Web/Dialog",
