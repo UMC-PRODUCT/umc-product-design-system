@@ -70,6 +70,19 @@ describe("SearchField", () => {
     expect(icons[0]).toHaveAttribute("data-placement", "start")
   })
 
+  it.each(["start", "end", "none"] as const)(
+    "dropdown은 iconPlacement=%s를 무시하고 돋보기를 앞에 그린다",
+    (iconPlacement) => {
+      const { container } = render(
+        <SearchField variant="dropdown" iconPlacement={iconPlacement} />,
+      )
+      const icons = [...container.querySelectorAll(".umc-search-field__icon")]
+      expect(icons.map((icon) => icon.getAttribute("data-placement"))).toEqual([
+        "start",
+      ])
+    },
+  )
+
   it("iconPlacement를 input 속성으로 흘리지 않는다", () => {
     render(<SearchField iconPlacement="start" />)
     const input = screen.getByRole("searchbox")

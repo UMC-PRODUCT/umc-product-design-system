@@ -12,17 +12,14 @@ import {
 
 type SearchFieldIconPlacement = "start" | "end" | "none"
 
-type SearchFieldLayoutProps =
-  | { variant?: "default"; iconPlacement?: SearchFieldIconPlacement }
-  | { variant: "dropdown"; iconPlacement?: never }
-
 export type SearchFieldProps = Omit<
   ComponentPropsWithRef<"input">,
   "size" | "type"
-> &
-  SearchFieldLayoutProps & {
-    clearable?: boolean
-  }
+> & {
+  variant?: "default" | "dropdown"
+  iconPlacement?: SearchFieldIconPlacement
+  clearable?: boolean
+}
 
 const SEARCH_LABEL = "검색"
 const CLEAR_LABEL = "검색어 지우기"
