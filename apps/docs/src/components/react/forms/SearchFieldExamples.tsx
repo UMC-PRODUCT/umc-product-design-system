@@ -40,12 +40,6 @@ export function SearchFieldIconPlacement() {
       >
         <SearchField iconPlacement="start" defaultValue="UMC 프로덕트" />
       </div>
-      <div
-        className="w-full max-w-[360px]"
-        data-spec-id="search-field-both search-field-both-end-icon"
-      >
-        <SearchField iconPlacement="both" defaultValue="UMC 프로덕트" />
-      </div>
       <div className="w-full max-w-[360px]" data-spec-id="search-field-none">
         <SearchField iconPlacement="none" defaultValue="UMC 프로덕트" />
       </div>

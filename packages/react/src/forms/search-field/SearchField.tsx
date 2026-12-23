@@ -10,7 +10,7 @@ import {
   useInputFilled,
 } from "../text-field-box-field/input-value.ts"
 
-type SearchFieldIconPlacement = "start" | "end" | "both" | "none"
+type SearchFieldIconPlacement = "start" | "end" | "none"
 
 type SearchFieldLayoutProps =
   | { variant?: "default"; iconPlacement?: SearchFieldIconPlacement }
@@ -45,8 +45,6 @@ export function SearchField({
     inputProps.defaultValue,
   )
   const placement = variant === "dropdown" ? "start" : iconPlacement
-  const showStartIcon = placement === "start" || placement === "both"
-  const showEndIcon = placement === "end" || placement === "both"
   const showClear = clearable && filled && !disabled && !readOnly
 
   return (
@@ -56,7 +54,7 @@ export function SearchField({
       data-icon-placement={placement}
       data-disabled={disabled ? "" : undefined}
     >
-      {showStartIcon && (
+      {placement === "start" && (
         <SearchIcon
           className="umc-search-field__icon"
           data-placement="start"
@@ -87,7 +85,7 @@ export function SearchField({
           <RemoveCircleIcon weight="fill" size={24} />
         </button>
       )}
-      {showEndIcon && (
+      {placement === "end" && (
         <SearchIcon
           className="umc-search-field__icon"
           data-placement="end"

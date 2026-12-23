@@ -30,7 +30,7 @@ import { SearchField } from "@umc-product/react"
 
 ## 돋보기 위치
 
-`iconPlacement="start"`를 넘기면 돋보기가 검색어 앞에 놓입니다. 웹 화면에서는 주로 기본값인 뒤쪽을, 모바일 화면에서는 주로 앞쪽을 씁니다. 양쪽에 모두 두려면 `both`, 빼려면 `none`을 넘깁니다.
+`iconPlacement="start"`를 넘기면 돋보기가 검색어 앞에 놓입니다. 웹 화면에서는 주로 기본값인 뒤쪽을, 모바일 화면에서는 주로 앞쪽을 씁니다. 돋보기를 빼려면 `none`을 넘깁니다.
 
 <SearchFieldIconPlacement client:visible />
 
@@ -50,8 +50,8 @@ import { SearchField } from "@umc-product/react"
 
 네이티브 `input` 속성을 받습니다(`type`은 `search`로 고정).
 
-| prop            | 타입                                   | 기본값      | 설명                                                                |
-| --------------- | -------------------------------------- | ----------- | ------------------------------------------------------------------- |
-| `variant`       | `"default" \| "dropdown"`              | `"default"` | 모양                                                                |
-| `iconPlacement` | `"start" \| "end" \| "both" \| "none"` | `"end"`     | 돋보기 위치. `variant="dropdown"`에서는 항상 앞쪽이라 받지 않습니다 |
-| `clearable`     | `boolean`                              | `true`      | 값이 있을 때 지우기 버튼                                            |
+| prop            | 타입                         | 기본값      | 설명                                                                |
+| --------------- | ---------------------------- | ----------- | ------------------------------------------------------------------- |
+| `variant`       | `"default" \| "dropdown"`    | `"default"` | 모양                                                                |
+| `iconPlacement` | `"start" \| "end" \| "none"` | `"end"`     | 돋보기 위치. `variant="dropdown"`에서는 항상 앞쪽이라 받지 않습니다 |
+| `clearable`     | `boolean`                    | `true`      | 값이 있을 때 지우기 버튼                                            |

@@ -9,14 +9,18 @@ describe("SearchFieldProps 타입", () => {
     >()
   })
 
-  it("iconPlacement는 기본 모양에서 start, end, both, none을 받는다", () => {
+  it("iconPlacement는 기본 모양에서 start, end, none을 받는다", () => {
     expectTypeOf<{
-      iconPlacement: "start" | "end" | "both" | "none"
+      iconPlacement: "start" | "end" | "none"
     }>().toExtend<SearchFieldProps>()
     expectTypeOf<{
       variant: "default"
       iconPlacement: "end"
     }>().toExtend<SearchFieldProps>()
+  })
+
+  it("돋보기를 양쪽에 두는 값은 받지 않는다", () => {
+    expectTypeOf<{ iconPlacement: "both" }>().not.toExtend<SearchFieldProps>()
   })
 
   it("dropdown은 iconPlacement를 받지 않는다", () => {

@@ -49,7 +49,6 @@ describe("SearchField", () => {
     { iconPlacement: undefined, placements: ["end"] },
     { iconPlacement: "start", placements: ["start"] },
     { iconPlacement: "end", placements: ["end"] },
-    { iconPlacement: "both", placements: ["start", "end"] },
     { iconPlacement: "none", placements: [] },
   ] as const)(
     "iconPlacement=$iconPlacement이면 돋보기를 $placements 자리에 그린다",

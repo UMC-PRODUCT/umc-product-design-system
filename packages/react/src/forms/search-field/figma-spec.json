@@ -89,26 +89,6 @@
       }
     },
     {
-      "specId": "search-field-both",
-      "node": "2621:35609",
-      "variant": "State=Typing, Type=Default, Show Pre-Search Icon=true, Show Suf-Search Icon=true",
-      "target": ".umc-search-field",
-      "expected": {
-        "height": "44px",
-        "padding-left": "16px"
-      }
-    },
-    {
-      "specId": "search-field-both-end-icon",
-      "node": "3407:71619",
-      "variant": "Icon/Search 22 (Suf)",
-      "target": ".umc-search-field__icon[data-placement=\"end\"]",
-      "expected": {
-        "width": "22px",
-        "height": "22px"
-      }
-    },
-    {
       "specId": "search-field-none",
       "node": "2621:35609",
       "variant": "State=Typing, Type=Default, Show Pre-Search Icon=false, Show Suf-Search Icon=false",
