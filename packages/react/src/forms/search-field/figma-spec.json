@@ -36,11 +36,11 @@
     {
       "specId": "search-field-icon",
       "node": "2621:35608",
-      "variant": "Icon/Search 24 (Suf)",
+      "variant": "Icon/Search 22 (Suf)",
       "target": ".umc-search-field__icon",
       "expected": {
-        "width": "24px",
-        "height": "24px",
+        "width": "22px",
+        "height": "22px",
         "color": "#adadad"
       }
     },
@@ -101,11 +101,11 @@
     {
       "specId": "search-field-both-end-icon",
       "node": "3407:71619",
-      "variant": "Icon/Search 24 (Suf)",
+      "variant": "Icon/Search 22 (Suf)",
       "target": ".umc-search-field__icon[data-placement=\"end\"]",
       "expected": {
-        "width": "24px",
-        "height": "24px"
+        "width": "22px",
+        "height": "22px"
       }
     },
     {

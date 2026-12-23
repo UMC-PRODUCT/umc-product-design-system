@@ -91,7 +91,7 @@ export function SearchField({
         <SearchIcon
           className="umc-search-field__icon"
           data-placement="end"
-          size={24}
+          size={22}
         />
       )}
     </div>
