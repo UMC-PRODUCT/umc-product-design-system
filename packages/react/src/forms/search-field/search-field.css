@@ -43,19 +43,28 @@
 
   .umc-search-field__icon {
     flex: 0 0 auto;
-    order: 3;
     color: var(--umc-color-icon-neutral-weak-400);
   }
 
   .umc-search-field[data-variant="dropdown"] .umc-search-field__icon {
-    order: 0;
     width: 16px;
     height: 16px;
   }
 
+  .umc-search-field[data-variant="default"]
+    .umc-search-field__icon[data-placement="start"] {
+    margin-inline-end: var(--umc-spacing-gap-4);
+  }
+
+  .umc-search-field[data-variant="default"]:is(
+      [data-icon-placement="start"],
+      [data-icon-placement="none"]
+    ):has(.umc-search-field__clear) {
+    padding-inline-end: var(--umc-spacing-padding-10);
+  }
+
   .umc-search-field__input {
     flex: 1 1 auto;
-    order: 1;
     min-width: 0;
     margin: 0;
     padding: 0;
@@ -92,7 +101,6 @@
     align-items: center;
     align-self: stretch;
     justify-content: center;
-    order: 2;
     margin: 0;
     padding-block: 0;
     padding-inline: var(--umc-spacing-padding-6);

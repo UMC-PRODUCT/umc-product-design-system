@@ -432,6 +432,10 @@ UMC Learning 파일(`WWaat5valEhnd2bpA4zebl`) "UPMS 이용가이드" 페이지�
 
 placeholder(#9ca3a3)와 입력 글자(#161919)는 2기 변수 `teal-gray-400`, `teal-gray-900`입니다. 같은 단계의 3기 토큰 `--umc-color-text-placeholder`(#adadad), `--umc-color-text-neutral-default-900`(#0f1010)로 바꿨습니다.
 
+- 뒤쪽 돋보기의 오른쪽 여백은 피그마에서 기본 상태 16px, `State=Typing` 14px입니다. 입력을 시작할 때 돋보기가 2px 움직이지 않도록 16px로 맞췄습니다.
+- `Show Pre-Search Icon`과 `Show Suf-Search Icon`을 함께 켠 모양은 제공하지 않습니다. `iconPlacement`는 `start`, `end`, `none` 중 하나입니다.
+- `OS=iOS` 변형(유리 질감 검색창)은 코드로 옮기지 않습니다.
+
 ### select
 
 - 목록이 열리면 아래 화살표를 180도 돌립니다. 피그마는 `Up Chevron` 아이콘을 따로 둡니다.

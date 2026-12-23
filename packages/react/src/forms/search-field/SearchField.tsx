@@ -10,11 +10,14 @@ import {
   useInputFilled,
 } from "../text-field-box-field/input-value.ts"
 
+type SearchFieldIconPlacement = "start" | "end" | "none"
+
 export type SearchFieldProps = Omit<
   ComponentPropsWithRef<"input">,
   "size" | "type"
 > & {
   variant?: "default" | "dropdown"
+  iconPlacement?: SearchFieldIconPlacement
   clearable?: boolean
 }
 
@@ -23,6 +26,7 @@ const CLEAR_LABEL = "검색어 지우기"
 
 export function SearchField({
   variant = "default",
+  iconPlacement = "end",
   clearable = true,
   disabled,
   readOnly,
@@ -37,15 +41,23 @@ export function SearchField({
     inputProps.value,
     inputProps.defaultValue,
   )
+  const placement = variant === "dropdown" ? "start" : iconPlacement
   const showClear = clearable && filled && !disabled && !readOnly
 
   return (
     <div
       className={cx("umc-search-field", className)}
       data-variant={variant}
+      data-icon-placement={placement}
       data-disabled={disabled ? "" : undefined}
     >
-      <SearchIcon className="umc-search-field__icon" size={24} />
+      {placement === "start" && (
+        <SearchIcon
+          className="umc-search-field__icon"
+          data-placement="start"
+          size={24}
+        />
+      )}
       <input
         {...inputProps}
         ref={mergeRefs(inputRef, ref)}
@@ -69,6 +81,13 @@ export function SearchField({
         >
           <RemoveCircleIcon weight="fill" size={24} />
         </button>
+      )}
+      {placement === "end" && (
+        <SearchIcon
+          className="umc-search-field__icon"
+          data-placement="end"
+          size={22}
+        />
       )}
     </div>
   )

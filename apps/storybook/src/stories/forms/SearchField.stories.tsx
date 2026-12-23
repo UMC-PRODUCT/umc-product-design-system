@@ -15,6 +15,7 @@ const meta = {
     placeholder: "검색어를 입력하세요",
     defaultValue: "",
     variant: "default",
+    iconPlacement: "end",
     clearable: true,
     disabled: false,
     readOnly: false,
