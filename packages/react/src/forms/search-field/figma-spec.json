@@ -36,7 +36,7 @@
     {
       "specId": "search-field-icon",
       "node": "2621:35608",
-      "variant": "Icon/Search 24",
+      "variant": "Icon/Search 24 (Suf)",
       "target": ".umc-search-field__icon",
       "expected": {
         "width": "24px",
@@ -63,8 +63,7 @@
       "expected": {
         "height": "44px",
         "padding-left": "16px",
-        "padding-right": "16px",
-        "column-gap": "8px"
+        "padding-right": "16px"
       }
     },
     {
@@ -75,13 +74,44 @@
       "expected": {
         "width": "24px",
         "height": "24px",
-        "order": "0"
+        "margin-right": "4px",
+        "color": "#adadad"
       }
     },
     {
       "specId": "search-field-start-typing",
       "node": "2621:35609",
       "variant": "State=Typing, Type=Default, Show Pre-Search Icon=true, Show Suf-Search Icon=false",
+      "target": ".umc-search-field",
+      "expected": {
+        "padding-left": "16px",
+        "padding-right": "10px"
+      }
+    },
+    {
+      "specId": "search-field-both",
+      "node": "2621:35609",
+      "variant": "State=Typing, Type=Default, Show Pre-Search Icon=true, Show Suf-Search Icon=true",
+      "target": ".umc-search-field",
+      "expected": {
+        "height": "44px",
+        "padding-left": "16px"
+      }
+    },
+    {
+      "specId": "search-field-both-end-icon",
+      "node": "3407:71619",
+      "variant": "Icon/Search 24 (Suf)",
+      "target": ".umc-search-field__icon[data-placement=\"end\"]",
+      "expected": {
+        "width": "24px",
+        "height": "24px"
+      }
+    },
+    {
+      "specId": "search-field-none",
+      "node": "2621:35609",
+      "variant": "State=Typing, Type=Default, Show Pre-Search Icon=false, Show Suf-Search Icon=false",
       "target": ".umc-search-field",
       "expected": {
         "padding-left": "16px",

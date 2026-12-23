@@ -45,6 +45,32 @@ describe("SearchField", () => {
     expect(input).toHaveValue("")
   })
 
+  it.each([
+    { iconPlacement: undefined, placements: ["end"] },
+    { iconPlacement: "start", placements: ["start"] },
+    { iconPlacement: "end", placements: ["end"] },
+    { iconPlacement: "both", placements: ["start", "end"] },
+    { iconPlacement: "none", placements: [] },
+  ] as const)(
+    "iconPlacement=$iconPlacement이면 돋보기를 $placements 자리에 그린다",
+    ({ iconPlacement, placements }) => {
+      const { container } = render(
+        <SearchField iconPlacement={iconPlacement} />,
+      )
+      const icons = container.querySelectorAll(".umc-search-field__icon")
+      expect(
+        Array.from(icons, (icon) => icon.getAttribute("data-placement")),
+      ).toEqual(placements)
+    },
+  )
+
+  it("dropdown은 돋보기를 앞에만 그린다", () => {
+    const { container } = render(<SearchField variant="dropdown" />)
+    const icons = container.querySelectorAll(".umc-search-field__icon")
+    expect(icons).toHaveLength(1)
+    expect(icons[0]).toHaveAttribute("data-placement", "start")
+  })
+
   it("iconPlacement를 input 속성으로 흘리지 않는다", () => {
     render(<SearchField iconPlacement="start" />)
     const input = screen.getByRole("searchbox")

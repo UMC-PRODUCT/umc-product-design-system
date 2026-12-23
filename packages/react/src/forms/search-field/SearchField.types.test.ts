@@ -9,8 +9,10 @@ describe("SearchFieldProps 타입", () => {
     >()
   })
 
-  it("iconPlacement는 기본 모양에서 start 또는 end를 받는다", () => {
-    expectTypeOf<{ iconPlacement: "start" }>().toExtend<SearchFieldProps>()
+  it("iconPlacement는 기본 모양에서 start, end, both, none을 받는다", () => {
+    expectTypeOf<{
+      iconPlacement: "start" | "end" | "both" | "none"
+    }>().toExtend<SearchFieldProps>()
     expectTypeOf<{
       variant: "default"
       iconPlacement: "end"

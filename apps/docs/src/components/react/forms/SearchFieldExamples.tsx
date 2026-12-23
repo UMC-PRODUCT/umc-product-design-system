@@ -22,7 +22,7 @@ export function SearchFieldDefault() {
   )
 }
 
-export function SearchFieldIconStart() {
+export function SearchFieldIconPlacement() {
   return (
     <div className="umc-example umc-example-stack">
       <div
@@ -39,6 +39,15 @@ export function SearchFieldIconStart() {
         data-spec-id="search-field-start-typing"
       >
         <SearchField iconPlacement="start" defaultValue="UMC 프로덕트" />
+      </div>
+      <div
+        className="w-full max-w-[360px]"
+        data-spec-id="search-field-both search-field-both-end-icon"
+      >
+        <SearchField iconPlacement="both" defaultValue="UMC 프로덕트" />
+      </div>
+      <div className="w-full max-w-[360px]" data-spec-id="search-field-none">
+        <SearchField iconPlacement="none" defaultValue="UMC 프로덕트" />
       </div>
     </div>
   )
