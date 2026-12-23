@@ -53,6 +53,18 @@
     height: 16px;
   }
 
+  .umc-search-field[data-icon-placement="start"] {
+    gap: var(--umc-spacing-gap-8);
+  }
+
+  .umc-search-field[data-icon-placement="start"]:has(.umc-search-field__clear) {
+    padding-inline-end: var(--umc-spacing-padding-10);
+  }
+
+  .umc-search-field[data-icon-placement="start"] .umc-search-field__icon {
+    order: 0;
+  }
+
   .umc-search-field__input {
     flex: 1 1 auto;
     order: 1;

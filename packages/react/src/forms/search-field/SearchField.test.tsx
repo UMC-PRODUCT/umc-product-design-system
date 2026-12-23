@@ -35,6 +35,23 @@ describe("SearchField", () => {
     expect(onChange).toHaveBeenCalled()
   })
 
+  it("아이콘을 앞에 두어도 입력과 지우기가 동작한다", async () => {
+    const user = userEvent.setup()
+    render(<SearchField iconPlacement="start" />)
+    const input = screen.getByRole("searchbox")
+    await user.type(input, "검색")
+    expect(input).toHaveValue("검색")
+    await user.click(screen.getByLabelText("검색어 지우기"))
+    expect(input).toHaveValue("")
+  })
+
+  it("iconPlacement를 input 속성으로 흘리지 않는다", () => {
+    render(<SearchField iconPlacement="start" />)
+    const input = screen.getByRole("searchbox")
+    expect(input).not.toHaveAttribute("iconplacement")
+    expect(input.parentElement).toHaveAttribute("data-icon-placement", "start")
+  })
+
   it("disabled 상태에서는 지우기 버튼이 나타나지 않는다", () => {
     render(<SearchField value="테스트" disabled clearable />)
     expect(screen.queryByLabelText("검색어 지우기")).not.toBeInTheDocument()

@@ -56,6 +56,39 @@
       }
     },
     {
+      "specId": "search-field-start",
+      "node": "2621:35606",
+      "variant": "State=Default, Type=Default, Show Pre-Search Icon=true, Show Suf-Search Icon=false",
+      "target": ".umc-search-field",
+      "expected": {
+        "height": "44px",
+        "padding-left": "16px",
+        "padding-right": "16px",
+        "column-gap": "8px"
+      }
+    },
+    {
+      "specId": "search-field-start-icon",
+      "node": "7630:134272",
+      "variant": "Icon/Search 24 (Pre)",
+      "target": ".umc-search-field__icon",
+      "expected": {
+        "width": "24px",
+        "height": "24px",
+        "order": "0"
+      }
+    },
+    {
+      "specId": "search-field-start-typing",
+      "node": "2621:35609",
+      "variant": "State=Typing, Type=Default, Show Pre-Search Icon=true, Show Suf-Search Icon=false",
+      "target": ".umc-search-field",
+      "expected": {
+        "padding-left": "16px",
+        "padding-right": "10px"
+      }
+    },
+    {
       "specId": "search-field-dropdown",
       "node": "2621:35614",
       "variant": "State=Default, Type=with Dropdown List",

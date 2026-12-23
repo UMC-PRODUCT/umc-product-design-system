@@ -10,19 +10,24 @@ import {
   useInputFilled,
 } from "../text-field-box-field/input-value.ts"
 
+type SearchFieldLayoutProps =
+  | { variant?: "default"; iconPlacement?: "start" | "end" }
+  | { variant: "dropdown"; iconPlacement?: never }
+
 export type SearchFieldProps = Omit<
   ComponentPropsWithRef<"input">,
   "size" | "type"
-> & {
-  variant?: "default" | "dropdown"
-  clearable?: boolean
-}
+> &
+  SearchFieldLayoutProps & {
+    clearable?: boolean
+  }
 
 const SEARCH_LABEL = "검색"
 const CLEAR_LABEL = "검색어 지우기"
 
 export function SearchField({
   variant = "default",
+  iconPlacement,
   clearable = true,
   disabled,
   readOnly,
@@ -43,6 +48,7 @@ export function SearchField({
     <div
       className={cx("umc-search-field", className)}
       data-variant={variant}
+      data-icon-placement={iconPlacement}
       data-disabled={disabled ? "" : undefined}
     >
       <SearchIcon className="umc-search-field__icon" size={24} />

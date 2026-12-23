@@ -9,6 +9,21 @@ describe("SearchFieldProps 타입", () => {
     >()
   })
 
+  it("iconPlacement는 기본 모양에서 start 또는 end를 받는다", () => {
+    expectTypeOf<{ iconPlacement: "start" }>().toExtend<SearchFieldProps>()
+    expectTypeOf<{
+      variant: "default"
+      iconPlacement: "end"
+    }>().toExtend<SearchFieldProps>()
+  })
+
+  it("dropdown은 iconPlacement를 받지 않는다", () => {
+    expectTypeOf<{
+      variant: "dropdown"
+      iconPlacement: "start"
+    }>().not.toExtend<SearchFieldProps>()
+  })
+
   it("clearable은 선택적 boolean이다", () => {
     expectTypeOf<SearchFieldProps["clearable"]>().toEqualTypeOf<
       boolean | undefined
