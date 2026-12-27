@@ -1,5 +1,9 @@
 # @umc-product/icons
 
+## 0.17.0 (2026-12-27)
+
+No changes in this release.
+
 ## 0.16.0 (2026-12-11)
 
 ### Minor Changes

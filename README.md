@@ -130,6 +130,25 @@ pnpm up "@umc-product/*" --latest
 <!-- releases:start -->
 
 <details open>
+<summary><b>0.17.0</b> · 2026-12-27 · 새 기능 1 · 화면 변화 1</summary>
+
+**새 기능**
+
+| 대상                    | 변경사항                                   | 변경&nbsp;전&nbsp;→&nbsp;변경&nbsp;후 | 보기                                                                                   |
+| ----------------------- | ------------------------------------------ | ------------------------------------- | -------------------------------------------------------------------------------------- |
+| 검색 입력(Search Field) | 돋보기를 검색어 앞에 두거나 뺄 수 있습니다 | 뒤쪽 고정 → `iconPlacement`로 선택    | [SearchField](https://design.university.neordinary.com/components/forms/search-field/) |
+
+**화면 변화**
+
+| 대상                                  | 변경사항        | 변경&nbsp;전&nbsp;→&nbsp;변경&nbsp;후 | 보기                                                                                   |
+| ------------------------------------- | --------------- | ------------------------------------- | -------------------------------------------------------------------------------------- |
+| 검색 입력의 뒤쪽 돋보기(Search Field) | 조금 작아집니다 | 24px → 22px                           | [SearchField](https://design.university.neordinary.com/components/forms/search-field/) |
+
+전문과 대응표: [react](packages/react/CHANGELOG.md#0170-2026-12-27)
+
+</details>
+
+<details>
 <summary><b>0.16.0</b> · 2026-12-11 · 깨지는 변경 1 · 새 기능 5</summary>
 
 **깨지는 변경**

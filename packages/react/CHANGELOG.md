@@ -1,5 +1,17 @@
 # @umc-product/react
 
+## 0.17.0 (2026-12-27)
+
+### Minor Changes
+
+- ec1a5d3: 검색 입력(Search Field): 돋보기를 검색어 앞에 두거나 뺄 수 있습니다 (뒤쪽 고정 → `iconPlacement`로 선택). `SearchField`의 `iconPlacement`에 `start`(앞), `end`(뒤, 기본), `none`(없음) 중 하나를 넘깁니다. 지우기 버튼은 어느 값에서든 검색어 뒤에 남습니다. `variant="dropdown"`은 돋보기를 항상 앞에 두고 `iconPlacement`를 무시합니다.
+
+### Patch Changes
+
+- fd34dc8: **화면 변화** 검색 입력의 뒤쪽 돋보기(Search Field): 조금 작아집니다 (24px → 22px). `SearchField`의 기본 모양에서 검색어 뒤에 놓이는 돋보기가 바뀝니다. 입력 높이 44px과 `variant="dropdown"`의 16px 돋보기는 그대로입니다.
+- @umc-product/design-tokens@0.17.0
+  - @umc-product/icons@0.17.0
+
 ## 0.16.0 (2026-12-11)
 
 ### Minor Changes
