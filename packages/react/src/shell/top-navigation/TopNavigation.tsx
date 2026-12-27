@@ -15,6 +15,7 @@ export type TopNavigationBackProps = {
 
 type TopNavigationBaseProps = {
   title?: ReactNode
+  search?: never
   back?: TopNavigationBackProps
   onTitleClick?: () => void
   titleExpanded?: boolean
@@ -32,14 +33,29 @@ type TopNavigationCenterAlignProps = {
   subtitle?: ReactNode
 }
 
-export type TopNavigationProps = TopNavigationBaseProps &
-  (TopNavigationStartAlignProps | TopNavigationCenterAlignProps)
+type TopNavigationSearchProps = {
+  search: ReactNode
+  back?: TopNavigationBackProps
+  className?: string
+  title?: never
+  titleAlign?: never
+  subtitle?: never
+  onTitleClick?: never
+  titleExpanded?: never
+  actions?: never
+}
+
+export type TopNavigationProps =
+  | (TopNavigationBaseProps &
+      (TopNavigationStartAlignProps | TopNavigationCenterAlignProps))
+  | TopNavigationSearchProps
 
 export type TopNavigationButtonIconProps = Omit<
   ComponentPropsWithRef<"button">,
   "color"
 > & {
   variant: "icon"
+  size?: "sm" | "md"
   color?: never
   "aria-label": string
   children?: ReactNode
@@ -50,6 +66,7 @@ export type TopNavigationButtonTextProps = Omit<
   "color"
 > & {
   variant: "text"
+  size?: never
   color?: "primary" | "neutral"
   children?: ReactNode
 }
@@ -59,6 +76,7 @@ export type TopNavigationButtonProps =
 
 export function TopNavigationButton({
   variant,
+  size = "md",
   color = "primary",
   className,
   type = "button",
@@ -71,6 +89,7 @@ export function TopNavigationButton({
       type={type}
       className={cx("umc-top-navigation-button", className)}
       data-variant={variant}
+      data-size={variant === "icon" ? size : undefined}
       data-color={variant === "text" ? color : undefined}
     >
       {variant === "icon" ? (
@@ -88,6 +107,7 @@ export function TopNavigation({
   title,
   titleAlign = "start",
   subtitle,
+  search,
   back,
   onTitleClick,
   titleExpanded,
@@ -133,12 +153,27 @@ export function TopNavigation({
     >
       <span className="umc-top-navigation__title-text">{title}</span>
       <span className="umc-top-navigation__title-chevron" aria-hidden="true">
-        <ExpandMoreIcon weight="fill" />
+        <ExpandMoreIcon />
       </span>
     </button>
   ) : (
     <span className="umc-top-navigation__title-text">{title}</span>
   )
+
+  if (search !== undefined) {
+    return (
+      <header
+        className={cx("umc-top-navigation", className)}
+        data-page="search"
+        data-has-back={back !== undefined ? "" : undefined}
+      >
+        {backElement}
+        <div className="umc-top-navigation__search" role="search">
+          {search}
+        </div>
+      </header>
+    )
+  }
 
   return (
     <header

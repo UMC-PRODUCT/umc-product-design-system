@@ -7,7 +7,9 @@
 
     display: flex;
     align-items: center;
-    height: 52px;
+    box-sizing: border-box;
+    height: 50px;
+    padding-block: var(--umc-spacing-padding-6) var(--umc-spacing-padding-4);
     padding-inline-start: var(--umc-spacing-padding-16);
     padding-inline-end: var(--umc-spacing-padding-8);
     background-color: var(--umc-top-navigation-bg);
@@ -15,6 +17,28 @@
 
   .umc-top-navigation[data-has-back] {
     padding-inline: var(--umc-spacing-padding-8);
+  }
+
+  .umc-top-navigation[data-page="search"] {
+    gap: var(--umc-spacing-gap-6);
+    height: 60px;
+    padding-block: var(--umc-spacing-padding-8);
+    padding-inline: var(--umc-spacing-padding-16);
+  }
+
+  .umc-top-navigation[data-page="search"][data-has-back] {
+    padding-inline-start: var(--umc-spacing-padding-12);
+  }
+
+  .umc-top-navigation[data-page="search"] .umc-top-navigation__back-btn {
+    flex: none;
+    margin: calc(var(--umc-spacing-padding-8) * -1);
+  }
+
+  .umc-top-navigation__search {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .umc-top-navigation__leading {
@@ -34,7 +58,10 @@
     display: flex;
     align-items: center;
     flex: none;
-    gap: var(--umc-spacing-gap-4);
+  }
+
+  .umc-top-navigation[data-title-align="start"] .umc-top-navigation__trailing {
+    margin-inline-start: var(--umc-spacing-gap-10);
   }
 
   .umc-top-navigation[data-title-align="center"] .umc-top-navigation__leading,
@@ -56,6 +83,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    min-height: 40px;
     background: none;
     border: none;
     padding: var(--umc-spacing-padding-8);
@@ -65,12 +94,21 @@
     border-radius: var(--umc-radius-8);
   }
 
+  .umc-top-navigation[data-title-align="start"] .umc-top-navigation__back-btn {
+    padding-inline-start: var(--umc-spacing-padding-4);
+  }
+
   .umc-top-navigation__back-icon {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 24px;
     height: 24px;
+  }
+
+  .umc-top-navigation[data-title-align="start"] .umc-top-navigation__back-icon {
+    width: 20px;
+    height: 20px;
   }
 
   .umc-top-navigation__back-icon > svg {
@@ -90,14 +128,23 @@
     white-space: nowrap;
   }
 
+  .umc-top-navigation[data-title-align="start"][data-has-back]
+    .umc-top-navigation__title-text {
+    font-family: var(--umc-typography-title-2-semibold-font-family);
+    font-size: var(--umc-typography-title-2-semibold-font-size);
+    font-weight: var(--umc-typography-title-2-semibold-font-weight);
+    line-height: var(--umc-typography-title-2-semibold-line-height);
+    letter-spacing: var(--umc-typography-title-2-semibold-letter-spacing);
+  }
+
   .umc-top-navigation[data-title-align="center"]
     .umc-top-navigation__title-text {
     max-width: 100%;
-    font-family: var(--umc-typography-title-4-medium-font-family);
-    font-size: var(--umc-typography-title-4-medium-font-size);
-    font-weight: var(--umc-typography-title-4-medium-font-weight);
-    line-height: var(--umc-typography-title-4-medium-line-height);
-    letter-spacing: var(--umc-typography-title-4-medium-letter-spacing);
+    font-family: var(--umc-typography-title-3-medium-font-family);
+    font-size: var(--umc-typography-title-3-medium-font-size);
+    font-weight: var(--umc-font-weight-semibold);
+    line-height: var(--umc-typography-title-3-medium-line-height);
+    letter-spacing: var(--umc-typography-title-3-medium-letter-spacing);
   }
 
   .umc-top-navigation__subtitle {
@@ -120,6 +167,7 @@
     background: none;
     border: none;
     padding: 0;
+    padding-inline-end: var(--umc-spacing-padding-4);
     cursor: pointer;
     overflow: hidden;
     min-width: 0;
@@ -145,6 +193,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
+    min-height: 40px;
     background: none;
     border: none;
     padding: var(--umc-spacing-padding-8);
@@ -156,22 +206,32 @@
     color: var(--umc-top-navigation-icon-color);
   }
 
+  .umc-top-navigation-button[data-variant="icon"][data-size="sm"] {
+    padding-inline: var(--umc-spacing-padding-4);
+  }
+
+  .umc-top-navigation-button[data-variant="text"] {
+    padding-block: 0;
+    padding-inline: var(--umc-spacing-padding-4);
+    font-family: var(--umc-typography-label-3-medium-font-family);
+    font-size: var(--umc-typography-label-3-medium-font-size);
+    font-weight: var(--umc-typography-label-3-medium-font-weight);
+    line-height: var(--umc-typography-label-3-medium-line-height);
+    letter-spacing: var(--umc-typography-label-3-medium-letter-spacing);
+    white-space: nowrap;
+  }
+
   .umc-top-navigation-button[data-variant="text"][data-color="primary"] {
-    font-family: var(--umc-typography-body-3-semibold-font-family);
-    font-size: var(--umc-typography-body-3-semibold-font-size);
-    font-weight: var(--umc-typography-body-3-semibold-font-weight);
-    line-height: var(--umc-typography-body-3-semibold-line-height);
-    letter-spacing: var(--umc-typography-body-3-semibold-letter-spacing);
     color: var(--umc-color-text-brand-default-600);
   }
 
   .umc-top-navigation-button[data-variant="text"][data-color="neutral"] {
-    font-family: var(--umc-typography-body-3-semibold-font-family);
-    font-size: var(--umc-typography-body-3-semibold-font-size);
-    font-weight: var(--umc-typography-body-3-semibold-font-weight);
-    line-height: var(--umc-typography-body-3-semibold-line-height);
-    letter-spacing: var(--umc-typography-body-3-semibold-letter-spacing);
-    color: var(--umc-color-text-neutral-default-900);
+    color: var(--umc-color-text-neutral-medium-600);
+  }
+
+  .umc-top-navigation-button[data-variant][data-variant]:disabled {
+    color: var(--umc-color-text-disabled);
+    cursor: default;
   }
 
   .umc-top-navigation-button__icon {
@@ -180,6 +240,11 @@
     justify-content: center;
     width: 24px;
     height: 24px;
+  }
+
+  .umc-top-navigation-button[data-size="sm"] .umc-top-navigation-button__icon {
+    width: 20px;
+    height: 20px;
   }
 
   .umc-top-navigation-button__icon > svg {
