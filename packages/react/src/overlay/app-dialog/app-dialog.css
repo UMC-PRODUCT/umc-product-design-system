@@ -135,7 +135,9 @@
     padding-inline: var(--umc-spacing-padding-8);
   }
 
-  :where(.umc-app-dialog__popup[data-color="error"])
+  :where(
+      .umc-app-dialog__popup[data-color="error"] > .umc-app-dialog__button-area
+    )
     .umc-text-button[data-color] {
     --umc-text-button-fg: var(--umc-color-text-error);
     --umc-text-button-fg-pressed: var(--umc-color-red-700);

@@ -9,6 +9,7 @@ import {
   type ButtonVariant,
 } from "../../button/Button.tsx"
 import { cx } from "../../internal/cx.ts"
+import { rendersSomething } from "../../internal/renders-something.ts"
 import {
   TextButton,
   type TextButtonColor,
@@ -83,10 +84,10 @@ export function AppDialog({
           <div
             className="umc-app-dialog__text"
             data-layout={hasTwoButtons ? "alert" : "confirm"}
-            data-content={children === undefined ? undefined : ""}
+            data-content={rendersSomething(children) ? "" : undefined}
           >
             <div className="umc-app-dialog__heading">
-              {icon !== undefined && (
+              {rendersSomething(icon) && (
                 <span className="umc-app-dialog__icon" aria-hidden="true">
                   {icon}
                 </span>

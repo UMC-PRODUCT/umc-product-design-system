@@ -129,6 +129,23 @@ describe("AppDialog", () => {
     },
   )
 
+  it.each([null, false, ""])(
+    "icon과 children이 %j이면 빈 자리를 만들지 않는다",
+    (empty) => {
+      render(
+        <AppDialog defaultOpen title="제목" icon={empty} confirmLabel="확인">
+          {empty}
+        </AppDialog>,
+      )
+
+      const heading = screen.getByRole("heading", { name: "제목" })
+      expect(heading.previousElementSibling).toBeNull()
+      expect(heading.closest(".umc-app-dialog__text")).not.toHaveAttribute(
+        "data-content",
+      )
+    },
+  )
+
   it("icon을 제목 앞에 그리고 제목 이름에는 넣지 않는다", () => {
     render(
       <AppDialog
