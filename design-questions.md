@@ -227,14 +227,20 @@ UMC Learning 파일(`WWaat5valEhnd2bpA4zebl`) "UPMS 이용가이드" 페이지�
 2026-10-11에 `App/` 컴포넌트를 웹 모바일 레이아웃용으로 옮기면서 찾은 내용입니다.
 
 1. App/Top Navigation Sub 페이지의 왼쪽 아이콘이 `Icon/Expand_more`(아래 화살표)입니다. 뒤로 가기라면 `Icon/Chevron_Left`가 맞는지, 아래로 내려 닫는 화면의 닫기인지 알려 주세요. 코드는 피그마대로 아래 화살표를 그리고 이름은 "뒤로 가기"로 둡니다. (해결 2026-10-28) 피그마 뒤로 가기 버튼이 `Icon/Chevron_Left`(Fill)로 바뀌어 코드도 `ChevronLeftIcon`을 씁니다.
-2. App/Dialog와 App/Bottom Sheet 제목 색이 `grey950`(`#0d121c`)입니다. 3기 토큰에 없는 색이라 컴포넌트 변수로 씁니다.
+2. App/Dialog와 App/Bottom Sheet 제목 색이 `grey950`(`#0d121c`)입니다. 3기 토큰에 없는 색이라 컴포넌트 변수로 씁니다. (App/Dialog 해결 2026-12-27) App/Dialog 제목이 `Text/Default`(`#0f1010`)로 바뀌어 토큰을 씁니다.
 3. App/Bottom navigation과 App/Bottom Sheet의 iOS, Android 차이는 홈 인디케이터 영역입니다. 웹에서는 운영체제가 주는 안전 영역(`safe-area-inset-bottom`)으로 처리하고 인디케이터는 그리지 않습니다.
 4. 2026-10-15에 App/Bottom navigation의 iOS 변형이 Apple `Tab Bar - iPhone`(리퀴드 글래스) 인스턴스로 바뀌었습니다. iOS 앱은 시스템 탭 바를 쓰는 것으로 보고, 문서의 iOS 칸은 미구현으로 두고 Android 칸만 그립니다. iPhone 브라우저로 여는 모바일 웹 화면에서는 이 컴포넌트를 써도 되는지 알려 주세요.
-5. 2026-10-17에 App/Dialog Confirm 타입의 확인 버튼에 좌우 8px, 상하 4px 여백을 더했습니다. 피그마 `area` 프레임(3928:63088)은 높이가 44px 고정이라 버튼 영역(62px)의 위아래 여백으로 7px씩 넘칩니다. 코드는 요청한 여백대로 버튼 높이를 30px로 두었고, 버튼 영역 높이 62px은 피그마와 같습니다. 눌리는 영역을 44px로 키워야 하면 알려 주세요.
+5. 2026-10-17에 App/Dialog Confirm 타입의 확인 버튼에 좌우 8px, 상하 4px 여백을 더했습니다. 피그마 `area` 프레임(3928:63088)은 높이가 44px 고정이라 버튼 영역(62px)의 위아래 여백으로 7px씩 넘칩니다. 코드는 요청한 여백대로 버튼 높이를 30px로 두었고, 버튼 영역 높이 62px은 피그마와 같습니다. 눌리는 영역을 44px로 키워야 하면 알려 주세요. (해결 2026-12-27) 버튼 영역이 76px로 바뀌어 `area` 44px이 여백 안에 들어갑니다. 코드도 버튼 높이를 44px로 맞췄습니다.
 6. 2026-10-25에 `Button Area` 컴포넌트 여백이 위 16px·아래 10px·좌우 16px로 바뀌었는데, App/Bottom Sheet 안의 Button Area 인스턴스는 Keyboard=Off(2536:12118, 3253:48866)가 위 16px·아래 0·좌우 20px, Keyboard=On(2536:12135)이 위 16px·아래 10px·좌우 20px에 시트 아래 8px입니다. 코드는 시트 안에서 좌우 20px·아래 0을 쓰고(아래는 안전 영역이 대신함) 키보드 상태는 나누지 않습니다. 시트 안 좌우 20px이 의도인지(컴포넌트는 16px), 키보드가 올라왔을 때 아래 18px이 필요한지 알려 주세요. (해결 2026-10-28) 시트 안 Button Area가 아래 10px로 바뀌었고, 시트에서는 좌우 20px을 그대로 쓴다는 답을 받아 코드도 시트 안 아래 10px·좌우 20px으로 맞췄습니다. 같은 날 시트 `Text Container`의 제목-설명 간격도 6px에서 4px로 바뀌어 함께 맞췄습니다. 남은 것: Type=Center, Keyboard=On의 Button Area(3261:49275)만 좌우 16px입니다. 다른 시트처럼 20px이 맞는지 알려 주세요.
 7. 2026-10-28에 App/Top Navigation에 `Subtitle` 스위치가 생겼고 가운데 제목 색이 `#606262`에서 `#0f1010`으로 바뀌었습니다. 부제는 가운데 정렬 변형에만 있어 코드는 `titleAlign="center"`에서만 `subtitle`을 받습니다. 왼쪽 정렬에서도 부제를 쓰는지 알려 주세요.
-8. App/Page Header의 부제(`Body/1-Regular`)가 제목과 같은 `grey950`(`#0d121c`)입니다. 다른 컴포넌트의 부제와 설명은 `color/text/subtle`(teal-grey-600)을 씁니다. 같은 색이 의도인지 알려 주세요.
+8. App/Page Header의 부제(`Body/1-Regular`)가 제목과 같은 `grey950`(`#0d121c`)입니다. 다른 컴포넌트의 부제와 설명은 `color/text/subtle`(teal-grey-600)을 씁니다. 같은 색이 의도인지 알려 주세요. (해결 2026-12-27) 제목은 `Text/Default`(`#0f1010`), 부제는 `Text/Neutral/Medium-600`(`#606262`)으로 나뉘어 코드도 맞췄습니다.
 9. App/Page Header의 내비게이션 줄은 App/Top Navigation 인스턴스에서 제목을 끄고 빈 `Btn Group`(88×44)을 둔 모양입니다. 코드는 `back`이나 `actions`를 넘길 때만 줄을 그리고, 둘 다 없으면 피그마 설명대로 줄 없이 제목과 부제만 둡니다.
+10. 2026-12-27에 App/Dialog, App/Top Navigation, App/Page Header를 새 디자인에 맞췄습니다. 세 컴포넌트의 iOS 변형(리퀴드 글래스)은 코드로 옮기지 않고 변형 스냅샷에도 넣지 않았습니다.
+11. App/Dialog의 `Tone=Title Warning`은 빨간 에러 색입니다. Web/Dialog와 같은 이름을 쓰려고 코드에서는 `color="error"`로 부릅니다. `Style=Weak, Color=Red`의 눌림 색은 없어 `Red-700`을 가정했습니다.
+12. App/Dialog에 Slot Content와 Confirm(버튼 1개)을 함께 쓴 변형이 없습니다. 코드는 콘텐츠가 있으면 버튼 수와 관계없이 글 영역 아래 여백을 0으로 둡니다.
+13. App/Top Navigation 가운데 제목이 `Title/3-Semibold`(18px)를 쓰는데 토큰에는 `Title/3-Medium`만 있습니다. 크기, 행간, 자간이 같아 코드는 `title-3-medium`에 굵기만 Semibold로 바꿔 씁니다. 다음 토큰 동기화에 `title-3-semibold`를 넣으면 바꿉니다.
+14. App/Top Navigation 검색 화면의 뒤로 가기 아이콘은 여백 없는 24px입니다. 코드는 보이는 위치를 지키면서 눌리는 영역만 40px로 넓혔습니다.
+15. 공용 Button의 Weak 색 두 개가 코드와 다릅니다(2026-12-27 확인). Weak Neutral 글자는 피그마 `#3f4141`, 코드 `#606262`이고, Weak Red 배경은 피그마 Red-75(`#ffe7e5`), 코드 Red-100(`#fed7d7`)입니다. App/Dialog의 취소 버튼과 빨간 확인 버튼에도 그대로 보입니다. Button을 쓰는 모든 화면이 바뀌므로 App/Dialog에서만 덮어쓰지 않았고, Button을 새 디자인에 맞출 때 함께 바꿉니다.
 
 ## 앱 셸
 
