@@ -6,70 +6,78 @@
     {
       "specId": "app-dialog-alert",
       "node": "2538:25066",
-      "variant": "Type=Alert",
+      "variant": "Platform=Default, Type=Alert, Tone=Default",
       "target": ".umc-app-dialog__popup",
       "expected": {
-        "width": "311px",
+        "width": "342px",
         "border-top-left-radius": "24px",
         "border-top-right-radius": "24px",
         "border-bottom-left-radius": "24px",
         "border-bottom-right-radius": "24px",
-        "background-color": "#f4f5f5"
+        "background-color": "#ffffff"
       }
     },
     {
       "specId": "app-dialog-alert-title",
       "node": "2538:25066",
-      "variant": "Type=Alert",
+      "variant": "Platform=Default, Type=Alert, Tone=Default",
       "target": ".umc-app-dialog__title",
       "expected": {
         "font-size": "20px",
         "font-weight": "600",
-        "line-height": "28px"
+        "line-height": "28px",
+        "color": "#0f1010"
       }
     },
     {
       "specId": "app-dialog-alert-description",
       "node": "2538:25066",
-      "variant": "Type=Alert",
+      "variant": "Platform=Default, Type=Alert, Tone=Default",
       "target": ".umc-app-dialog__description",
       "expected": {
         "font-size": "15px",
         "font-weight": "400",
-        "line-height": "22.5px"
+        "line-height": "22.5px",
+        "color": "#606262"
       }
     },
     {
       "specId": "app-dialog-alert-button-area",
-      "node": "2538:14973",
-      "variant": "Type=Default",
+      "node": "2538:14976",
+      "variant": "Platform=Default, Style=Default, Color=Brand",
       "target": ".umc-app-dialog__button-area[data-variant='default']",
       "expected": {
         "padding-top": "16px",
         "padding-left": "16px",
         "padding-right": "16px",
         "padding-bottom": "16px",
-        "column-gap": "10px"
+        "column-gap": "10px",
+        "height": "80px"
       }
     },
     {
       "specId": "app-dialog-alert-cancel-button",
-      "node": "2538:14973",
-      "variant": "Type=Default 취소 버튼",
+      "node": "2538:14976",
+      "variant": "Platform=Default, Style=Default, Color=Brand 안의 취소 버튼",
       "target": ".umc-app-dialog__button-area[data-variant='default'] .umc-button[data-color='neutral']",
       "expected": {
         "height": "48px",
-        "border-top-left-radius": "10px",
-        "font-size": "15px"
+        "border-top-left-radius": "14px",
+        "font-size": "17px",
+        "color": "#606262",
+        "background-color": "#eff0f0"
+      },
+      "figmaDiffers": {
+        "color": "피그마는 #3f4141이다. 공용 Button의 Weak Neutral 글자색이 바뀐 것이라 Button을 맞출 때 함께 바뀐다"
       }
     },
     {
       "specId": "app-dialog-confirm-button-area",
-      "node": "2538:14973",
-      "variant": "Type=Weak",
+      "node": "2538:14999",
+      "variant": "Platform=Default, Style=Weak, Color=Brand",
       "target": ".umc-app-dialog__button-area[data-variant='weak']",
       "expected": {
-        "height": "62px",
+        "height": "76px",
         "padding-top": "16px",
         "padding-left": "16px",
         "padding-right": "16px",
@@ -80,17 +88,59 @@
     {
       "specId": "app-dialog-confirm-button",
       "node": "3928:63088",
-      "variant": "Type=Weak 확인 버튼 area",
+      "variant": "Platform=Default, Style=Weak, Color=Brand 안의 area",
       "target": ".umc-app-dialog__button-area[data-variant='weak'] .umc-text-button",
       "expected": {
-        "height": "30px",
+        "height": "44px",
         "padding-top": "4px",
         "padding-bottom": "4px",
         "padding-left": "8px",
-        "padding-right": "8px"
+        "padding-right": "8px",
+        "font-size": "16px"
+      }
+    },
+    {
+      "specId": "app-dialog-error-title",
+      "node": "7152:105619",
+      "variant": "Platform=Default, Type=Alert, Tone=Title Warning 안의 Title",
+      "target": ".umc-app-dialog__title",
+      "expected": {
+        "color": "#dc3d3d"
+      }
+    },
+    {
+      "specId": "app-dialog-error-confirm-button",
+      "node": "7144:105467",
+      "variant": "Platform=Default, Style=Default, Color=Red 안의 확인 버튼",
+      "target": ".umc-app-dialog__button-area[data-variant='default'] .umc-button[data-color='red']",
+      "expected": {
+        "height": "48px",
+        "background-color": "#fed7d7",
+        "color": "#c21f14"
       },
       "figmaDiffers": {
-        "height": "피그마 area 프레임은 높이 44px 고정이라 버튼 영역(62px)의 위아래 여백으로 7px씩 넘친다. 디자인 팀 요청대로 상하 4px 여백만 줘서 버튼 높이 30px, 버튼 영역 62px로 피그마와 같은 바깥 크기를 맞췄다"
+        "background-color": "피그마는 #ffe7e5(Red-75)이다. 공용 Button의 Weak Red 배경이 바뀐 것이라 Button을 맞출 때 함께 바뀐다"
+      }
+    },
+    {
+      "specId": "app-dialog-error-text-button",
+      "node": "7144:105481",
+      "variant": "Platform=Default, Style=Weak, Color=Red 안의 확인",
+      "target": ".umc-text-button",
+      "expected": {
+        "font-size": "16px",
+        "color": "#dc3d3d"
+      }
+    },
+    {
+      "specId": "app-dialog-content",
+      "node": "7152:106129",
+      "variant": "Platform=Default, Type=Alert · Slot Content, Tone=Default 안의 Text Container",
+      "target": ".umc-app-dialog__text",
+      "expected": {
+        "padding-top": "20px",
+        "padding-bottom": "0px",
+        "row-gap": "6px"
       }
     }
   ]
