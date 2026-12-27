@@ -8,6 +8,8 @@ import {
   AppDialogButtonAreaVariants,
   AppDialogInteractiveAlert,
   AppDialogInteractiveConfirm,
+  AppDialogInteractiveContent,
+  AppDialogInteractiveError,
   AppDialogStaticPreview,
 } from "../../../../components/react/overlay/AppDialogExamples.tsx"
 
@@ -36,21 +38,43 @@ import { AppDialog } from "@umc-product/react"
 
 ## 외형 미리보기
 
-Alert와 Confirm 타입을 고정해 그린 미리보기입니다.
+버튼 수와 색, 콘텐츠 유무에 따라 달라지는 모양입니다. 폭은 342px이고 화면이 좁으면 양옆에 16px을 남기고 줄어듭니다.
 
 <AppDialogStaticPreview />
 
 ## Alert 타입
 
-`cancelLabel`을 넘기면 취소·확인 두 버튼이 가로로 나란히 나옵니다.
+`cancelLabel`을 넘기면 취소·확인 두 버튼이 가로로 나란히 나옵니다. 사용자가 할지 말지 골라야 할 때 씁니다. 버튼은 `Button`의 md 크기(48px)입니다.
 
 <AppDialogInteractiveAlert client:visible />
 
 ## Confirm 타입
 
-`cancelLabel`을 생략하면 확인 버튼 하나가 오른쪽 끝에 놓입니다.
+`cancelLabel`을 생략하면 확인 버튼 하나가 오른쪽 끝에 놓입니다. 알림을 읽었다는 확인만 받을 때 씁니다. 글자만 보이지만 누르는 영역의 높이는 44px입니다.
 
 <AppDialogInteractiveConfirm client:visible />
+
+## 색
+
+`color`는 확인 버튼 색을 정하고, `error`일 때는 제목과 아이콘까지 빨갛게 그립니다. 기본값은 `brand`이고 값의 이름과 뜻은 웹 [Dialog](../dialog/)와 같습니다.
+
+| `color`   | 확인 버튼(Alert) | 확인 버튼(Confirm) | 제목·아이콘 |
+| --------- | ---------------- | ------------------ | ----------- |
+| `brand`   | `fill` `brand`   | `brand`            | 기본 색     |
+| `neutral` | `fill` `neutral` | `neutral`          | 기본 색     |
+| `error`   | `weak` `red`     | 빨강               | 빨강        |
+
+삭제처럼 되돌릴 수 없는 결정을 물을 때 `error`를 씁니다. 아래 [모든 변형](#모든-변형) 표에서는 `Title Warning` 칸이 `error`입니다.
+
+`icon`에 넘긴 그래픽은 제목 앞 24px 자리에 그립니다. 화면 낭독기는 이 자리를 건너뛰므로 전할 뜻은 제목에 담습니다.
+
+<AppDialogInteractiveError client:visible />
+
+## 콘텐츠
+
+`children`을 넘기면 설명과 버튼 사이에 콘텐츠를 그립니다. 짧은 요약이나 입력 하나처럼 스크롤이 필요 없는 내용을 넣습니다.
+
+<AppDialogInteractiveContent client:visible />
 
 ## 모든 변형
 
@@ -62,17 +86,19 @@ Alert와 Confirm 타입을 고정해 그린 미리보기입니다.
 
 ## props
 
-| prop           | 타입                      | 기본값 | 설명                                     |
-| -------------- | ------------------------- | ------ | ---------------------------------------- |
-| `title`        | `ReactNode`               | 필수   | 다이얼로그 제목                          |
-| `confirmLabel` | `ReactNode`               | 필수   | 확인 버튼 레이블                         |
-| `cancelLabel`  | `ReactNode`               | -      | 넘기면 Alert 타입, 생략하면 Confirm 타입 |
-| `onConfirm`    | `() => void`              | -      | 확인 버튼 클릭 시 호출                   |
-| `onCancel`     | `() => void`              | -      | 취소 버튼 클릭 시 호출                   |
-| `description`  | `ReactNode`               | -      | 제목 아래 설명 문구                      |
-| `children`     | `ReactNode`               | -      | 설명 아래 추가 콘텐츠                    |
-| `trigger`      | `ReactElement`            | -      | 다이얼로그를 여는 트리거 요소            |
-| `open`         | `boolean`                 | -      | 제어 모드에서 열림 상태                  |
-| `defaultOpen`  | `boolean`                 | -      | 비제어 모드 초기 상태                    |
-| `onOpenChange` | `(open: boolean) => void` | -      | 열림 상태 변경 콜백                      |
-| `className`    | `string`                  | -      | 팝업 루트에 추가할 CSS 클래스            |
+| prop           | 타입                              | 기본값    | 설명                                     |
+| -------------- | --------------------------------- | --------- | ---------------------------------------- |
+| `title`        | `ReactNode`                       | 필수      | 다이얼로그 제목                          |
+| `confirmLabel` | `ReactNode`                       | 필수      | 확인 버튼 레이블                         |
+| `cancelLabel`  | `ReactNode`                       | -         | 넘기면 Alert 타입, 생략하면 Confirm 타입 |
+| `onConfirm`    | `() => void`                      | -         | 확인 버튼 클릭 시 호출                   |
+| `onCancel`     | `() => void`                      | -         | 취소 버튼 클릭 시 호출                   |
+| `color`        | `"brand" \| "neutral" \| "error"` | `"brand"` | 확인 버튼과 제목 색                      |
+| `icon`         | `ReactNode`                       | -         | 제목 앞 24px 그래픽                      |
+| `description`  | `ReactNode`                       | -         | 제목 아래 설명 문구                      |
+| `children`     | `ReactNode`                       | -         | 설명 아래 추가 콘텐츠                    |
+| `trigger`      | `ReactElement`                    | -         | 다이얼로그를 여는 트리거 요소            |
+| `open`         | `boolean`                         | -         | 제어 모드에서 열림 상태                  |
+| `defaultOpen`  | `boolean`                         | -         | 비제어 모드 초기 상태                    |
+| `onOpenChange` | `(open: boolean) => void`         | -         | 열림 상태 변경 콜백                      |
+| `className`    | `string`                          | -         | 팝업 루트에 추가할 CSS 클래스            |

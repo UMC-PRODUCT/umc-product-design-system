@@ -1,15 +1,20 @@
 "use client"
 
-import { TopNavigation, TopNavigationButton } from "@umc-product/react"
 import {
+  SearchField,
+  TopNavigation,
+  TopNavigationButton,
+} from "@umc-product/react"
+import {
+  ExpandMoreIcon,
   MenuIcon,
   NotificationIcon,
   SearchIcon,
   SettingIcon,
 } from "@umc-product/icons"
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 
-import type { FigmaVariant } from "../variants/figma-variants.ts"
+import { lookup, type FigmaVariant } from "../variants/figma-variants.ts"
 import { VariantGrid } from "../variants/VariantGrid.tsx"
 import { PreviewLinks } from "./PreviewLinks.tsx"
 
@@ -84,12 +89,74 @@ export function TopNavigationSubtitle() {
   )
 }
 
+export function TopNavigationSubStart() {
+  return (
+    <div className="umc-example umc-example-flush">
+      <PreviewLinks>
+        <div
+          className={PHONE_FRAME}
+          data-spec-id="top-navigation-sub-left-title top-navigation-sub-left-back"
+        >
+          <TopNavigation
+            title="공지 상세"
+            back={{ href: "/notices" }}
+            actions={makeActions(true)}
+          />
+        </div>
+      </PreviewLinks>
+    </div>
+  )
+}
+
+export function TopNavigationSearch() {
+  return (
+    <div className="umc-example umc-example-flush">
+      <PreviewLinks>
+        <div className={PHONE_FRAME} data-spec-id="top-navigation-search">
+          <TopNavigation
+            back={{ href: "/notices" }}
+            search={
+              <SearchField
+                iconPlacement="start"
+                placeholder="제목, 내용, 작성자 검색"
+              />
+            }
+          />
+        </div>
+      </PreviewLinks>
+    </div>
+  )
+}
+
+export function TopNavigationTextButtons() {
+  return (
+    <div className="umc-example">
+      <div data-spec-id="top-navigation-text-button">
+        <TopNavigationButton variant="text">완료</TopNavigationButton>
+      </div>
+      <div data-spec-id="top-navigation-text-button-neutral">
+        <TopNavigationButton variant="text" color="neutral">
+          취소
+        </TopNavigationButton>
+      </div>
+      <div data-spec-id="top-navigation-text-button-disabled">
+        <TopNavigationButton variant="text" disabled>
+          완료
+        </TopNavigationButton>
+      </div>
+    </div>
+  )
+}
+
 export function TopNavigationDropdown() {
   const [open, setOpen] = useState(false)
   return (
     <div className="umc-example umc-example-flush">
       <PreviewLinks>
-        <div className={PHONE_FRAME}>
+        <div
+          className={PHONE_FRAME}
+          data-spec-id="top-navigation-dropdown-chevron"
+        >
           <TopNavigation
             title="서울 캠퍼스"
             onTitleClick={() => setOpen((prev) => !prev)}
@@ -102,67 +169,84 @@ export function TopNavigationDropdown() {
   )
 }
 
-function TopNavigationCell({ variant }: { variant: FigmaVariant }) {
-  const isMain = variant.props["Page Type"] === "Main"
-  const isCenter = variant.props["Title Alignment"] === "Center"
-  const hasBack = !isMain
-  const hasDropdown = variant.props["Icon"] === "Dropdown"
+const PAGE_CELLS: Readonly<Record<string, () => ReactNode>> = {
+  Default: () => <TopNavigation title="홈" actions={makeActions(true)} />,
+  Dropdown: () => (
+    <TopNavigation
+      title="홈"
+      onTitleClick={() => {}}
+      actions={makeActions(true)}
+    />
+  ),
+  "Left Title": () => (
+    <TopNavigation
+      title="상세 페이지"
+      back={{ href: "/prev" }}
+      actions={makeActions(true)}
+    />
+  ),
+  "Center Title": () => (
+    <TopNavigation
+      title="상세 페이지"
+      titleAlign="center"
+      subtitle="부제"
+      back={{ href: "/prev" }}
+      actions={makeActions(false)}
+    />
+  ),
+}
 
+function TopNavigationCell({ variant }: { variant: FigmaVariant }) {
+  if (variant.props["Page Type"] === "Search") {
+    return (
+      <div className={VARIANT_PHONE_FRAME}>
+        <TopNavigation
+          back={{ href: "/prev" }}
+          search={<SearchField iconPlacement="start" placeholder="검색" />}
+        />
+      </div>
+    )
+  }
   return (
     <div className={VARIANT_PHONE_FRAME}>
-      {isCenter ? (
-        <TopNavigation
-          title="상세 페이지"
-          titleAlign="center"
-          subtitle="부제"
-          back={hasBack ? { href: "/prev" } : undefined}
-          actions={makeActions(false)}
-        />
-      ) : (
-        <TopNavigation
-          title={isMain ? "홈" : "상세 페이지"}
-          back={hasBack ? { href: "/prev" } : undefined}
-          onTitleClick={hasDropdown ? () => {} : undefined}
-          actions={makeActions(isMain && !hasDropdown)}
-        />
-      )}
+      {lookup(PAGE_CELLS, variant, "Type")()}
     </div>
   )
 }
 
-function TopNavigationButtonCell({ variant }: { variant: FigmaVariant }) {
-  const type = variant.props["Type"]
-
-  if (type === "Icon") {
-    return (
+const BUTTON_CELLS: Readonly<Record<string, (disabled: boolean) => ReactNode>> =
+  {
+    "Icon-S": () => (
+      <TopNavigationButton variant="icon" size="sm" aria-label="더 보기">
+        <ExpandMoreIcon />
+      </TopNavigationButton>
+    ),
+    "Icon-M": () => (
       <TopNavigationButton variant="icon" aria-label="검색">
         <SearchIcon />
       </TopNavigationButton>
-    )
-  }
-
-  if (type === "Text-Primary") {
-    return (
-      <TopNavigationButton variant="text" color="primary">
+    ),
+    "Slot-S": () => (
+      <TopNavigationButton variant="icon" size="sm" aria-label="설정">
+        <SettingIcon />
+      </TopNavigationButton>
+    ),
+    "Slot-M": () => (
+      <TopNavigationButton variant="icon" aria-label="설정">
+        <SettingIcon />
+      </TopNavigationButton>
+    ),
+    "Text-Primary": (disabled) => (
+      <TopNavigationButton variant="text" disabled={disabled}>
         완료
       </TopNavigationButton>
-    )
-  }
-
-  if (type === "Text-Neutral") {
-    return (
-      <TopNavigationButton variant="text" color="neutral">
+    ),
+    "Text-Neutral": (disabled) => (
+      <TopNavigationButton variant="text" color="neutral" disabled={disabled}>
         취소
       </TopNavigationButton>
-    )
+    ),
   }
-
-  return (
-    <TopNavigationButton variant="icon" aria-label="슬롯">
-      <SettingIcon />
-    </TopNavigationButton>
-  )
-}
 
 export function TopNavigationAllVariants() {
   return (
@@ -170,16 +254,21 @@ export function TopNavigationAllVariants() {
       <>
         <VariantGrid
           set="top-navigation"
-          sections={["Page Type"]}
-          rows={["Title Alignment"]}
-          columns={["Icon"]}
+          rows={["Page Type", "Type"]}
+          columns={[]}
           render={(variant) => <TopNavigationCell variant={variant} />}
         />
         <VariantGrid
           set="top-navigation-button"
           rows={["Type"]}
-          columns={[]}
-          render={(variant) => <TopNavigationButtonCell variant={variant} />}
+          columns={["State"]}
+          render={(variant) =>
+            lookup(
+              BUTTON_CELLS,
+              variant,
+              "Type",
+            )(variant.props["State"] === "Disabled")
+          }
         />
       </>
     </PreviewLinks>

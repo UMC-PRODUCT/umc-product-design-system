@@ -35,6 +35,21 @@ describe("TopNavigation types", () => {
     }>().not.toMatchTypeOf<TopNavigationProps>()
   })
 
+  it("search cannot be combined with title or actions", () => {
+    expectTypeOf<{
+      search: string
+      back: object
+    }>().toMatchTypeOf<TopNavigationProps>()
+    expectTypeOf<{
+      search: string
+      title: string
+    }>().not.toMatchTypeOf<TopNavigationProps>()
+    expectTypeOf<{
+      search: string
+      actions: string
+    }>().not.toMatchTypeOf<TopNavigationProps>()
+  })
+
   it("title is optional", () => {
     expectTypeOf<{ back: object }>().toMatchTypeOf<TopNavigationProps>()
   })

@@ -131,6 +131,23 @@ describe("TopNavigation", () => {
     expect(screen.getByLabelText("뒤로 가기")).toBeInTheDocument()
   })
 
+  it("renders search instead of the title area", () => {
+    const { container } = render(
+      <TopNavigation back={{}} search={<input aria-label="검색어" />} />,
+    )
+    expect(screen.getByRole("search")).toContainElement(
+      screen.getByLabelText("검색어"),
+    )
+    expect(screen.getByLabelText("뒤로 가기")).toBeInTheDocument()
+    expect(container.querySelector("header")).toHaveAttribute(
+      "data-page",
+      "search",
+    )
+    expect(
+      container.querySelector(".umc-top-navigation__title"),
+    ).not.toBeInTheDocument()
+  })
+
   it("accepts custom className", () => {
     const { container } = render(
       <TopNavigation title="홈" className="custom-class" />,
@@ -157,6 +174,32 @@ describe("TopNavigationButton", () => {
     )
     const btn = screen.getByRole("button", { name: "검색" })
     expect(btn).toHaveAttribute("data-variant", "icon")
+  })
+
+  it("sets data-size only for icon variant", () => {
+    render(
+      <>
+        <TopNavigationButton variant="icon" aria-label="검색" />
+        <TopNavigationButton variant="icon" size="sm" aria-label="더 보기" />
+        <TopNavigationButton variant="text">완료</TopNavigationButton>
+      </>,
+    )
+    const button = (name: string) => screen.getByRole("button", { name })
+    expect(button("검색")).toHaveAttribute("data-size", "md")
+    expect(button("더 보기")).toHaveAttribute("data-size", "sm")
+    expect(button("완료")).not.toHaveAttribute("data-size")
+  })
+
+  it("does not call onClick when disabled", async () => {
+    const user = userEvent.setup()
+    const handleClick = vi.fn()
+    render(
+      <TopNavigationButton variant="text" disabled onClick={handleClick}>
+        완료
+      </TopNavigationButton>,
+    )
+    await user.click(screen.getByRole("button", { name: "완료" }))
+    expect(handleClick).not.toHaveBeenCalled()
   })
 
   it("sets data-variant=text for text variant", () => {

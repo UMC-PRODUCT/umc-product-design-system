@@ -7,11 +7,14 @@ import {
   TopNavigationAllVariants,
   TopNavigationDefault,
   TopNavigationDropdown,
+  TopNavigationSearch,
+  TopNavigationSubStart,
   TopNavigationSubtitle,
+  TopNavigationTextButtons,
   TopNavigationWithBack,
 } from "../../../../components/react/shell/TopNavigationExamples.tsx"
 
-높이는 52px이며 메인 화면과 서브 화면 두 가지 페이지 유형을 지원합니다. 뒤로 가기 버튼이 있을 때는 양쪽 패딩 8px, 없을 때는 왼쪽 16px · 오른쪽 8px입니다. 제목 정렬은 `start`(기본값) 또는 `center`를 선택합니다. 뒤로 가기 아이콘은 `ChevronLeftIcon`(fill)입니다.
+메인, 서브, 검색 세 가지 페이지 유형을 지원하며 높이는 50px, 검색 화면만 60px입니다. 뒤로 가기 버튼이 있을 때는 양쪽 패딩 8px, 없을 때는 왼쪽 16px · 오른쪽 8px입니다. 제목 정렬은 `start`(기본값) 또는 `center`를 선택합니다. 뒤로 가기 아이콘은 `ChevronLeftIcon`(fill)입니다.
 
 ```tsx
 import { LinkProvider, TopNavigation, TopNavigationButton } from "@umc-product/react"
@@ -37,19 +40,23 @@ export function NoticeTopNav() {
 
 ## 기본
 
-메인 화면 유형입니다. 뒤로 가기 버튼 없이 왼쪽 제목과 오른쪽 액션 영역으로 구성됩니다.
+메인 화면 유형입니다. 뒤로 가기 버튼 없이 왼쪽 제목(Title/1-Semibold, 22px)과 오른쪽 액션 영역으로 구성됩니다.
 
 <TopNavigationDefault client:visible />
 
 ## 뒤로 가기
 
-서브 화면 유형입니다. `back` 을 넘기면 왼쪽에 뒤로 가기 버튼이 생깁니다. `back.href`를 넘기면 링크 엘리먼트로, `back.onClick`만 넘기면 버튼으로 렌더됩니다.
+서브 화면 유형입니다. `back`을 넘기면 왼쪽에 뒤로 가기 버튼이 생깁니다. `back.href`를 넘기면 링크 엘리먼트로, `back.onClick`만 넘기면 버튼으로 렌더됩니다.
 
 <TopNavigationWithBack client:visible />
 
+제목을 왼쪽에 두면 뒤로 가기 아이콘은 20px, 제목은 Title/2-Semibold(20px)로 메인 화면보다 작아집니다.
+
+<TopNavigationSubStart client:visible />
+
 ## 부제
 
-가운데 정렬에서는 `subtitle`로 제목 아래에 부제를 붙입니다. 제목은 Title/4-Medium, 부제는 Caption/3-Regular(12px, teal-grey-500)입니다. `subtitle`은 `titleAlign="center"`일 때만 받습니다.
+가운데 정렬에서는 `subtitle`로 제목 아래에 부제를 붙입니다. 제목은 18px Semibold, 부제는 Caption/3-Regular(12px, teal-grey-500)입니다. `subtitle`은 `titleAlign="center"`일 때만 받습니다.
 
 ```tsx
 <TopNavigation
@@ -68,6 +75,25 @@ export function NoticeTopNav() {
 
 <TopNavigationDropdown client:visible />
 
+## 검색
+
+`search`에 검색 입력을 넘기면 제목과 액션 대신 입력이 한 줄을 채웁니다. [Search Field](../../forms/search-field/)를 `iconPlacement="start"`로 넣습니다. `search`를 쓸 때는 `title`, `actions`를 함께 넘길 수 없습니다.
+
+```tsx
+<TopNavigation
+  back={{ href: "/notices" }}
+  search={<SearchField iconPlacement="start" placeholder="제목, 내용, 작성자 검색" />}
+/>
+```
+
+<TopNavigationSearch client:visible />
+
+## 글자 버튼
+
+`actions`에 `TopNavigationButton variant="text"`를 넣으면 저장, 완료 같은 동작을 글자로 보여 줍니다. 아직 누를 수 없는 상태는 `disabled`로 나타냅니다.
+
+<TopNavigationTextButtons />
+
 ## 전체 변형
 
 <TopNavigationAllVariants client:visible />
@@ -76,16 +102,17 @@ export function NoticeTopNav() {
 
 ### TopNavigation
 
-| prop            | 타입                     | 기본값    | 설명                                 |
-| --------------- | ------------------------ | --------- | ------------------------------------ |
-| `title`         | `ReactNode`              | 없음      | 제목 영역 내용. 없으면 비워 둠       |
-| `titleAlign`    | `"start" \| "center"`    | `"start"` | 제목 정렬 방향                       |
-| `subtitle`      | `ReactNode`              | 없음      | 제목 아래 부제. 가운데 정렬 전용     |
-| `back`          | `TopNavigationBackProps` | 없음      | 뒤로 가기 버튼 설정                  |
-| `onTitleClick`  | `() => void`             | 없음      | 제목 클릭 핸들러(드롭다운 트리거)    |
-| `titleExpanded` | `boolean`                | 없음      | 드롭다운 열림 상태 (`aria-expanded`) |
-| `actions`       | `ReactNode`              | 없음      | 오른쪽 액션 슬롯                     |
-| `className`     | `string`                 | 없음      | 루트 엘리먼트 추가 클래스            |
+| prop            | 타입                     | 기본값    | 설명                                    |
+| --------------- | ------------------------ | --------- | --------------------------------------- |
+| `title`         | `ReactNode`              | 없음      | 제목 영역 내용. 없으면 비워 둠          |
+| `titleAlign`    | `"start" \| "center"`    | `"start"` | 제목 정렬 방향                          |
+| `subtitle`      | `ReactNode`              | 없음      | 제목 아래 부제. 가운데 정렬 전용        |
+| `search`        | `ReactNode`              | 없음      | 검색 입력. 넘기면 제목과 액션 대신 그림 |
+| `back`          | `TopNavigationBackProps` | 없음      | 뒤로 가기 버튼 설정                     |
+| `onTitleClick`  | `() => void`             | 없음      | 제목 클릭 핸들러(드롭다운 트리거)       |
+| `titleExpanded` | `boolean`                | 없음      | 드롭다운 열림 상태 (`aria-expanded`)    |
+| `actions`       | `ReactNode`              | 없음      | 오른쪽 액션 슬롯                        |
+| `className`     | `string`                 | 없음      | 루트 엘리먼트 추가 클래스               |
 
 ### TopNavigationBackProps
 
@@ -102,5 +129,8 @@ export function NoticeTopNav() {
 | prop         | 타입                     | 기본값      | 설명                                              |
 | ------------ | ------------------------ | ----------- | ------------------------------------------------- |
 | `variant`    | `"icon" \| "text"`       | 필수        | 버튼 유형                                         |
+| `children`   | `ReactNode`              | 없음        | 아이콘 또는 글자                                  |
+| `size`       | `"sm" \| "md"`           | `"md"`      | 아이콘 크기 20px, 24px (`variant="icon"` 전용)    |
+| `disabled`   | `boolean`                | `false`     | 누를 수 없는 상태                                 |
 | `color`      | `"primary" \| "neutral"` | `"primary"` | 텍스트 색상 (`variant="text"` 전용)               |
 | `aria-label` | `string`                 | 없음        | 아이콘 버튼 접근성 레이블 (`variant="icon"` 필수) |

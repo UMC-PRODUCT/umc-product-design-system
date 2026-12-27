@@ -1368,17 +1368,34 @@
       "node": "2538:25065",
       "name": "App/Dialog",
       "axes": {
-        "Type": ["Alert", "Confirm"]
+        "Platform": ["Default"],
+        "Type": ["Confirm", "Alert", "Alert · Slot Content"],
+        "Tone": ["Default", "Title Warning"]
       },
-      "variants": ["Type=Alert", "Type=Confirm"]
+      "variants": [
+        "Platform=Default, Type=Alert, Tone=Default",
+        "Platform=Default, Type=Alert · Slot Content, Tone=Default",
+        "Platform=Default, Type=Alert, Tone=Title Warning",
+        "Platform=Default, Type=Confirm, Tone=Default",
+        "Platform=Default, Type=Confirm, Tone=Title Warning"
+      ]
     },
     "app-dialog-button-area": {
       "node": "2538:14973",
-      "name": ".primitive/App/Dialog/Button Area",
+      "name": ".primitive/App/Dialog/Action Button Area",
       "axes": {
-        "Type": ["Weak", "Default"]
+        "Platform": ["Default"],
+        "Style": ["Default", "Weak"],
+        "Color": ["Brand", "Neutral", "Red"]
       },
-      "variants": ["Type=Weak", "Type=Default"]
+      "variants": [
+        "Platform=Default, Style=Default, Color=Brand",
+        "Platform=Default, Style=Default, Color=Neutral",
+        "Platform=Default, Style=Default, Color=Red",
+        "Platform=Default, Style=Weak, Color=Brand",
+        "Platform=Default, Style=Weak, Color=Neutral",
+        "Platform=Default, Style=Weak, Color=Red"
+      ]
     },
     "web-floating-banner": {
       "node": "7066:68295",
@@ -1808,39 +1825,52 @@
     },
     "top-navigation": {
       "node": "2555:27386",
-      "name": "App/Top Navigation",
+      "name": "App/Top Navigation(Default)",
       "axes": {
-        "Page Type": ["Main", "Sub"],
-        "Title Alignment": ["Left", "Center"],
-        "Icon": ["Default", "Dropdown", "Left"]
+        "Page Type": ["Main", "Sub", "Search"],
+        "Type": ["Default", "Dropdown", "Left Title", "Center Title"]
       },
       "variants": [
-        "Page Type=Main, Title Alignment=Left, Icon=Default",
-        "Page Type=Main, Title Alignment=Left, Icon=Dropdown",
-        "Page Type=Sub, Title Alignment=Center, Icon=Left",
-        "Page Type=Sub, Title Alignment=Left, Icon=Left"
+        "Page Type=Main, Type=Default",
+        "Page Type=Main, Type=Dropdown",
+        "Page Type=Sub, Type=Left Title",
+        "Page Type=Sub, Type=Center Title",
+        "Page Type=Search, Type=Default"
       ]
     },
     "top-navigation-button": {
       "node": "2559:2990",
-      "name": ".primitive/App/Top Navigation/Button",
+      "name": ".primitive/App/Top Navigation/Button(Default)",
       "axes": {
-        "Type": ["Icon", "Slot", "Text-Primary", "Text-Neutral"]
+        "Type": [
+          "Icon-S",
+          "Icon-M",
+          "Slot-S",
+          "Slot-M",
+          "Text-Primary",
+          "Text-Neutral"
+        ],
+        "State": ["Default", "Disabled"]
       },
       "variants": [
-        "Type=Icon",
-        "Type=Slot",
-        "Type=Text-Primary",
-        "Type=Text-Neutral"
+        "Type=Icon-M, State=Default",
+        "Type=Icon-S, State=Default",
+        "Type=Slot-M, State=Default",
+        "Type=Slot-S, State=Default",
+        "Type=Text-Primary, State=Default",
+        "Type=Text-Primary, State=Disabled",
+        "Type=Text-Neutral, State=Default",
+        "Type=Text-Neutral, State=Disabled"
       ]
     },
     "app-page-header": {
       "node": "5481:67100",
       "name": "App/Page Header",
       "axes": {
+        "Platform": ["Default"],
         "Margin": ["16", "20"]
       },
-      "variants": ["Margin=16", "Margin=20"]
+      "variants": ["Platform=Default, Margin=16", "Platform=Default, Margin=20"]
     },
     "bottom-navigation": {
       "node": "2472:19950",

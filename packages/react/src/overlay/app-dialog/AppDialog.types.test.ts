@@ -13,6 +13,12 @@ describe("AppDialogProps", () => {
     >()
   })
 
+  it("color는 brand, neutral, error만 받는다", () => {
+    expectTypeOf<AppDialogProps["color"]>().toEqualTypeOf<
+      "brand" | "neutral" | "error" | undefined
+    >()
+  })
+
   it("open은 boolean이거나 undefined다", () => {
     expectTypeOf<AppDialogProps["open"]>().toEqualTypeOf<boolean | undefined>()
   })

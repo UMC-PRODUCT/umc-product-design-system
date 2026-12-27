@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import {
+  SearchField,
   TopNavigation,
   TopNavigationButton,
   type TopNavigationProps,
@@ -28,6 +29,7 @@ const meta = {
     title: textControl,
     titleAlign: { control: "inline-radio", options: ["start", "center"] },
     subtitle: hiddenControl,
+    search: hiddenControl,
     subtitleText: {
       name: "subtitle",
       control: "text",
@@ -102,3 +104,49 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Playground: Story = {}
+
+export const Search: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <TopNavigation
+      back={{ href: "/" }}
+      search={
+        <SearchField
+          iconPlacement="start"
+          placeholder="제목, 내용, 작성자 검색"
+        />
+      }
+    />
+  ),
+}
+
+export const TextButtonDisabled: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <TopNavigation
+      title="공지 작성"
+      titleAlign="center"
+      back={{ href: "/" }}
+      actions={
+        <TopNavigationButton variant="text" disabled>
+          완료
+        </TopNavigationButton>
+      }
+    />
+  ),
+}
+
+export const SmallIconButton: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <TopNavigation
+      title="공지 상세"
+      back={{ href: "/" }}
+      actions={
+        <TopNavigationButton variant="icon" size="sm" aria-label="검색">
+          <SearchIcon />
+        </TopNavigationButton>
+      }
+    />
+  ),
+}

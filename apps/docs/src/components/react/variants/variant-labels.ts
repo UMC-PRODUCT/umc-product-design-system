@@ -10,6 +10,8 @@ const SET_NAME_OVERRIDES: LabelMap = {
   "meue-list": "Menu List",
   "dropdown-item": "Menu Item",
   "bottom-navigation": "App/Bottom Navigation",
+  "top-navigation": "App/Top Navigation",
+  "top-navigation-button": "App/Top Navigation/Button",
 }
 
 const SHARED_AXIS_LABELS: LabelMap = {
