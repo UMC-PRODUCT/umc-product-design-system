@@ -22,6 +22,31 @@ export function SearchFieldDefault() {
   )
 }
 
+export function SearchFieldIconPlacement() {
+  return (
+    <div className="umc-example umc-example-stack">
+      <div
+        className="w-full max-w-[360px]"
+        data-spec-id="search-field-start search-field-start-icon"
+      >
+        <SearchField
+          iconPlacement="start"
+          placeholder="프로젝트 이름으로 검색하세요"
+        />
+      </div>
+      <div
+        className="w-full max-w-[360px]"
+        data-spec-id="search-field-start-typing"
+      >
+        <SearchField iconPlacement="start" defaultValue="UMC 프로덕트" />
+      </div>
+      <div className="w-full max-w-[360px]" data-spec-id="search-field-none">
+        <SearchField iconPlacement="none" defaultValue="UMC 프로덕트" />
+      </div>
+    </div>
+  )
+}
+
 export function SearchFieldDropdown() {
   return (
     <div className="umc-example">

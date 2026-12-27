@@ -7,6 +7,7 @@ import {
   SearchFieldAllVariants,
   SearchFieldDefault,
   SearchFieldDropdown,
+  SearchFieldIconPlacement,
 } from "../../../../components/react/forms/SearchFieldExamples.tsx"
 
 테두리 없이 회색 배경에 놓이고 값이 있으면 지우기 버튼이 나타납니다. 보이는 레이블이 없으므로 기본 `aria-label`은 "검색"이고, 맥락에 맞는 이름을 넘기는 편이 좋습니다.
@@ -27,6 +28,12 @@ import { SearchField } from "@umc-product/react"
 
 <SearchFieldDefault client:visible />
 
+## 돋보기 위치
+
+`iconPlacement="start"`를 넘기면 돋보기가 검색어 앞에 놓입니다. 웹 화면에서는 주로 기본값인 뒤쪽을, 모바일 화면에서는 주로 앞쪽을 씁니다. 돋보기를 빼려면 `none`을 넘깁니다.
+
+<SearchFieldIconPlacement client:visible />
+
 ## 목록 위 검색
 
 `variant="dropdown"`을 쓰면 돋보기가 왼쪽에 작게 놓이고 hover와 입력 중에 배경이 짙어집니다. `Select`의 `searchable`이 이 모양을 씁니다.
@@ -43,7 +50,8 @@ import { SearchField } from "@umc-product/react"
 
 네이티브 `input` 속성을 받습니다(`type`은 `search`로 고정).
 
-| prop        | 타입                      | 기본값      | 설명                     |
-| ----------- | ------------------------- | ----------- | ------------------------ |
-| `variant`   | `"default" \| "dropdown"` | `"default"` | 모양                     |
-| `clearable` | `boolean`                 | `true`      | 값이 있을 때 지우기 버튼 |
+| prop            | 타입                         | 기본값      | 설명                                                                |
+| --------------- | ---------------------------- | ----------- | ------------------------------------------------------------------- |
+| `variant`       | `"default" \| "dropdown"`    | `"default"` | 모양                                                                |
+| `iconPlacement` | `"start" \| "end" \| "none"` | `"end"`     | 돋보기 위치. `variant="dropdown"`에서는 무시하고 항상 앞쪽에 둡니다 |
+| `clearable`     | `boolean`                    | `true`      | 값이 있을 때 지우기 버튼                                            |
