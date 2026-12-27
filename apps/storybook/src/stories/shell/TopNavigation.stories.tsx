@@ -135,3 +135,18 @@ export const TextButtonDisabled: Story = {
     />
   ),
 }
+
+export const SmallIconButton: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <TopNavigation
+      title="공지 상세"
+      back={{ href: "/" }}
+      actions={
+        <TopNavigationButton variant="icon" size="sm" aria-label="검색">
+          <SearchIcon />
+        </TopNavigationButton>
+      }
+    />
+  ),
+}
